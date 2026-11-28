@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Post ride view</title>
+    <title>Post ride result</title>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,11 +16,11 @@
 </head>
 <body>
 
-    <div class="container page-with-actions">
+    <div class="container">
 
         <!-- ===== Top bar ===== -->
         <div class="top-bar row">
-            <a href="post-ride-result.html">
+            <a href="post-ride-details.html">
                 <img src="/static/images/icon-back.svg" alt="">
             </a>
             <button type="button">
@@ -28,62 +28,141 @@
             </button>
         </div>
 
-        <main>
-
-            <!-- ===== Status ===== -->
-            <div class="ride-status">
-                <p class="tag tag-yellow status-pill">
-                    <img src="/static/images/icon-tick.svg" alt="">
-                    Accepting requests
-                </p>
-                <p class="status-time">8:00 AM</p>
-                <p class="status-date">
-                    <img src="/static/images/icon-calendar.svg" alt="">
-                    Thursday, Nov 12 · in 6 days
-                </p>
+        <!-- ===== Search summary ===== -->
+        <div class="search-summary">
+            <div class="search-summary-route">
+                <div class="search-summary-stop">
+                    <img src="/static/images/icon-marker.svg" alt="">
+                    Lakeside Apartment
+                </div>
+                <div class="search-summary-stop">
+                    <span class="marker-square search-summary-square"></span>
+                    Sheridan College
+                </div>
             </div>
 
-            <!-- ===== Trip ===== -->
-            <div class="card trip-card">
-                <div class="stop">
-                    <p class="stop-time">8:00</p>
-                    <img class="stop-marker" src="/static/images/icon-marker.svg" alt="">
-                    <div class="row stop-body">
+            <div class="search-summary-when">
+                <p class="search-summary-time">8:00 AM</p>
+                <p class="small-text">Sat, Oct 24</p>
+            </div>
+
+            <a class="btn btn-secondary" href="post-ride.html">Edit</a>
+        </div>
+
+        <main>
+            <h2 class="search-title">4 rides available</h2>
+
+            <div>
+
+                <!-- ===== Ride 1 ===== -->
+                <div class="card search-ride">
+                    <div class="row search-ride-main">
+                        <p>7:45 → 8:20 AM</p>
+                        <p class="search-price">$10<span class="small-text">/ seat</span></p>
+                    </div>
+                    <div class="search-ride-route">
+                        <img src="/static/images/icon-marker.svg" alt="">
+                        Lakeside Apartment
+                        <span class="search-arrow">→</span>
+                        <span class="marker-square search-ride-square"></span>
+                        Sheridan College
+                    </div>
+                    <div class="row search-ride-bottom">
                         <div>
-                            <p>Lakeside Apartment</p>
-                            <p class="tag tag-purple stop-tip">Riders meet you here</p>
+                            <div class="search-driver">
+                                <img src="/static/images/icon-profile.svg" alt="">
+                                Jason
+                                <img src="/static/images/icon-verified.svg" alt="">
+                                <span class="search-rating"><img src="/static/images/icon-star-small.svg" alt="">4.8</span>
+                            </div>
+                            <p class="tag search-seats">3 seats left</p>
                         </div>
-                        <a class="btn btn-secondary" href="#">
-                            Route
-                            <img class="route-arrow" src="/static/images/icon-arrow-right.svg" alt="">
-                        </a>
+                        <a class="btn btn-primary" href="post-ride-view.html">View</a>
                     </div>
                 </div>
 
-                <div class="stop">
-                    <p class="stop-time">8:35</p>
-                    <span class="marker-square stop-square"></span>
-                    <p>Sheridan College</p>
+                <!-- ===== Ride 2 ===== -->
+                <div class="card search-ride">
+                    <div class="row search-ride-main">
+                        <p>8:00 → 8:35 AM</p>
+                        <p class="search-price">$12<span class="small-text">/ seat</span></p>
+                    </div>
+                    <div class="search-ride-route">
+                        <img src="/static/images/icon-marker.svg" alt="">
+                        Oakville GO Station
+                        <span class="search-arrow">→</span>
+                        <span class="marker-square search-ride-square"></span>
+                        Sheridan College
+                    </div>
+                    <div class="row search-ride-bottom">
+                        <div>
+                            <div class="search-driver">
+                                <img src="/static/images/icon-profile.svg" alt="">
+                                Steven
+                                <img src="/static/images/icon-verified.svg" alt="">
+                                <span class="search-rating"><img src="/static/images/icon-star-small.svg" alt="">4.9</span>
+                            </div>
+                            <p class="tag search-seats">2 seats left</p>
+                        </div>
+                        <a class="btn btn-primary" href="post-ride-view.html">View</a>
+                    </div>
                 </div>
 
-                <!-- Grey line between the two stops -->
-                <span class="trip-line"></span>
-            </div>
+                <!-- ===== Ride 3 ===== -->
+                <div class="card search-ride">
+                    <div class="row search-ride-main">
+                        <p>8:10 → 8:40 AM</p>
+                        <p class="search-price">$11<span class="small-text">/ seat</span></p>
+                    </div>
+                    <div class="search-ride-route">
+                        <img src="/static/images/icon-marker.svg" alt="">
+                        Kerr St &amp; Speers Rd
+                        <span class="search-arrow">→</span>
+                        <span class="marker-square search-ride-square"></span>
+                        Sheridan College
+                    </div>
+                    <div class="row search-ride-bottom">
+                        <div>
+                            <div class="search-driver">
+                                <img src="/static/images/icon-profile.svg" alt="">
+                                Amanda Liu
+                                <img src="/static/images/icon-verified.svg" alt="">
+                                <span class="search-rating"><img src="/static/images/icon-star-small.svg" alt="">5.0</span>
+                            </div>
+                            <p class="tag search-seats search-seats-low">1 seat left</p>
+                        </div>
+                        <a class="btn btn-primary" href="post-ride-view.html">View</a>
+                    </div>
+                </div>
 
-            <!-- ===== Seats ===== -->
-            <p class="post-seats-title">SEATS</p>
-            <div class="row">
-                <p class="label">3 seats · $12 each</p>
-                <p class="small-text">0 requests</p>
-            </div>
+                <!-- ===== Ride 4 ===== -->
+                <div class="card search-ride">
+                    <div class="row search-ride-main">
+                        <p>8:30 → 9:05 AM</p>
+                        <p class="search-price">$9<span class="small-text">/ seat</span></p>
+                    </div>
+                    <div class="search-ride-route">
+                        <img src="/static/images/icon-marker.svg" alt="">
+                        Bronte Village
+                        <span class="search-arrow">→</span>
+                        <span class="marker-square search-ride-square"></span>
+                        Sheridan College
+                    </div>
+                    <div class="row search-ride-bottom">
+                        <div>
+                            <div class="search-driver">
+                                <img src="/static/images/icon-profile.svg" alt="">
+                                Mark
+                                <img src="/static/images/icon-verified.svg" alt="">
+                                <span class="search-rating"><img src="/static/images/icon-star-small.svg" alt="">4.7</span>
+                            </div>
+                            <p class="tag search-seats">3 seats left</p>
+                        </div>
+                        <a class="btn btn-primary" href="post-ride-view.html">View</a>
+                    </div>
+                </div>
 
-            <!-- ===== Cancel link ===== -->
-            <div class="bottom-actions">
-                <p class="bottom-links">
-                    <a class="link-cancel" href="#">Cancel ride</a>
-                </p>
             </div>
-
         </main>
 
     </div>
@@ -95,14 +174,14 @@
             Home
         </a>
         <a class="tab" href="search-results.html">
-            <span class="tab-icon"><img src="/static/images/icon-search.svg" alt=""></span>
+            <span class="tab-icon"><img src="/static/images/icon-search-active.svg" alt=""></span>
             Find
         </a>
-        <a class="tab" href="post-ride.html">
-            <span class="tab-icon"><img src="/static/images/icon-add-active.svg" alt=""></span>
+        <a class="tab active" href="post-ride.html">
+            <span class="tab-icon"><img src="/static/images/icon-add.svg" alt=""></span>
             Post
         </a>
-        <a class="tab active" href="#">
+        <a class="tab" href="#">
             <span class="tab-icon"><img src="/static/images/icon-activity.svg" alt=""></span>
             Activity
         </a>

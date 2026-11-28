@@ -1,17 +1,23 @@
 /* =============================================
+   Sheridan Ride - Page styles
+   Only things used on one page live here.
+   Shared parts (cards, buttons, icons...) are in design-system.css
+   ============================================= */
+
+
+/* =============================================
    Home page (home.html)
    ============================================= */
 
-/* Route card, date & time fields are in design-system.css */
-
-/* ===== Header ===== */
 .home-header {
     margin-bottom: 8px;
 }
 
-/* ===== Search button ===== */
+/* "Search rides" button: a bit bigger, not bold */
 .home-search-btn {
     margin-bottom: 16px;
+    font-size: 17px;
+    font-weight: 400;
 }
 
 /* ===== Quick actions ===== */
@@ -23,36 +29,36 @@
     overflow-x: auto;
 }
 
+/* Icon + text always on one line; chips never shrink (the row scrolls instead) */
 .home-chip {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 6px;
     padding: 8px 12px;
     font-size: 14px;
-    line-height: 1.4;
+    line-height: 1.4; /* Buttons don't take line-height from the page */
+    white-space: nowrap;
     color: #3a2706;
     background-color: #ffffff;
     border: 1px solid #e8e1cc;
     border-radius: 999px;
 }
 
-/* 16px icon box; each icon keeps its own size, centered */
+/* 16px icon box, icon centered */
 .home-chip-icon {
-    display: inline-block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 16px;
     height: 16px;
-    margin-right: 2px; /* + the space after the icon = 6px */
-    line-height: 16px;
-    font-size: 0; /* So the icon centers in the 16px box */
-    text-align: center;
-    vertical-align: middle;
 }
 
-.home-chip-icon img {
-    vertical-align: middle;
-}
-
-/* Text box also uses middle, so its center lines up with the icon's center */
-.home-chip-text {
-    display: inline-block;
-    vertical-align: middle;
+/* Same house as the Home tab, smaller and dark */
+.home-chip-house {
+    width: 15px;
+    height: 15px;
+    background-color: #2d264b;
 }
 
 /* ===== Map ===== */
@@ -65,19 +71,21 @@
 
 
 /* =============================================
-   Search results page (search-results.html, post-ride-result.html)
+   Search results page (search-results.html)
    ============================================= */
 
+.search-top-bar {
+    margin-bottom: 12px;
+}
+
 /* ===== Search summary ===== */
-/* Route, time and Edit button side by side */
+/* Route, time and Edit button side by side (uses .card .card-dark) */
 .search-summary {
     display: flex;
     align-items: center;
     gap: 12px;
     margin-bottom: 11px;
     padding: 12px 16px;
-    border: 1px solid #3a2706;
-    border-radius: 16px;
 }
 
 .search-summary-route {
@@ -89,7 +97,7 @@
     margin-bottom: 8px;
 }
 
-.search-summary-stop img,
+.search-summary-stop .icon,
 .search-summary-square {
     margin: 0 8px 0 2px; /* + the space after = 12px */
 }
@@ -99,84 +107,97 @@
 }
 
 .search-summary-time {
-    font-size: 17px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* Edit button: narrower, not bold */
+.search-summary .btn {
+    padding: 0 10px;
+    font-weight: 400;
 }
 
 /* ===== Ride list ===== */
 .search-title {
     margin-bottom: 12px;
     font-size: 20px;
+    font-weight: 700;
 }
 
+/* One ride (uses .card) */
 .search-ride {
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     padding: 16px;
 }
 
 /* Time on the left, price on the right (uses .row) */
 .search-ride-main {
     align-items: baseline;
-    margin-bottom: 10px;
-    font-size: 17px;
+    margin-bottom: 8px;
+    font-size: 18px;
+    font-weight: 700;
 }
 
 .search-price span {
-    margin-left: 2px;
+    margin-left: 4px;
+    font-size: 14px;
+    font-weight: 400;
+    color: #7a6a4c;
 }
 
 /* From -> To, all in one row */
 .search-ride-route {
     display: flex;
     align-items: center;
-    gap: 6px;
-    margin-bottom: 14px;
-    font-size: 12px;
-}
-
-.search-ride-route img {
-    width: 8px;
-    height: 8px;
+    gap: 4px;
+    margin-bottom: 8px;
+    font-size: 14px;
 }
 
 .search-arrow {
     color: #7a6a4c;
 }
 
-/* Smaller version of .marker-square */
-.search-ride-square {
-    width: 8px;
-    height: 8px;
-    border-radius: 1.5px;
-}
-
-/* Driver + seats on the left, button on the right (uses .row) */
-.search-ride-bottom {
-    align-items: flex-end;
-}
-
 /* Avatar, name, badge, rating in one row */
 .search-driver {
     display: flex;
     align-items: center;
-    gap: 6px;
-    margin-bottom: 10px;
-    font-size: 12px;
+    gap: 4px;
+    margin-bottom: 8px;
+    padding-top: 4px;
+    font-size: 14px;
     color: #7a6a4c;
 }
 
-.search-rating img {
-    margin-right: 2px;
+/* 11px box, 10px icon centered */
+.search-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 11px;
+    height: 11px;
 }
 
-/* Uses .tag */
+.search-avatar .icon {
+    width: 10px;
+    height: 10px;
+}
+
+.search-rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Seats tag on the left, button on the right (uses .row) */
+.search-ride-bottom {
+    align-items: flex-end;
+}
+
+/* Uses .tag + .tag-gray or .tag-purple */
 .search-seats {
-    font-size: 14px;
-    background-color: #ffffff;
-}
-
-/* Only 1 seat left */
-.search-seats-low {
-    background-color: #c9c2f4;
+    padding: 4px 12px;
+    font-weight: 600;
 }
 
 
@@ -193,15 +214,12 @@
 /* ===== Map ===== */
 .confirm-map {
     position: relative;
-    background-color: #f0ece2; /* Map color, fills the sides on wide screens */
 }
 
-/* Wide screens: show the whole map in the middle */
-.confirm-map > img {
+/* Map at full width, keeps its own shape */
+.confirm-map img {
     display: block;
     width: 100%;
-    height: 480px;
-    object-fit: contain;
 }
 
 /* White round button on top of the map */
@@ -227,11 +245,12 @@
 }
 
 /* ===== Bottom panel ===== */
-/* White panel that slides over the bottom of the map */
+/* White panel that slides over the bottom of the map.
+   Every part inside has 12px below it. */
 .confirm-panel {
     position: relative;
     margin-top: -93px;
-    padding: 10px 24px 104px; /* Bottom space for the tab bar */
+    padding: 8px 24px 104px; /* Bottom space for the tab bar */
     background-color: #ffffff;
     border-radius: 24px 24px 0 0;
     box-shadow: 0 -4px 16px rgba(59, 38, 5, 0.1);
@@ -240,62 +259,134 @@
 .grabber {
     width: 36px;
     height: 4px;
-    margin: 0 auto 14px;
+    margin: 0 auto 12px;
     background-color: #e8e1cc;
     border-radius: 2px;
 }
 
 /* Time on the left, price on the right (uses .row) */
 .confirm-headline {
-    margin-bottom: 14px;
-    font-size: 24px;
+    margin-bottom: 12px;
+    font-size: 28px;
+    font-weight: 700;
     line-height: 1.3;
 }
 
-.confirm-headline img {
-    margin: 0 3px;
-}
-
+/* Date · driver + badge */
 .confirm-meta {
-    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 12px;
     font-size: 14px;
     color: #7a6a4c;
 }
 
 .confirm-meta img {
     width: 11px;
+    height: 11px;
 }
 
-/* Route card (uses .stop from design-system.css) */
-.confirm-route {
-    margin-bottom: 14px;
-    padding: 14px 16px;
-}
-
-.confirm-route .stop:first-child {
+/* Route card has 16px below it on other pages, 12px here */
+.confirm-panel .route-card {
     margin-bottom: 12px;
 }
 
-.confirm-route .stop-name {
-    font-size: 14px;
-}
-
-/* ===== Seats ===== */
-/* Label on the left, stepper on the right (uses .row) */
+/* Seats row and payment row (use .row) */
 .confirm-seats {
-    margin-bottom: 14px;
+    margin-bottom: 12px;
 }
 
-/* ===== Payment ===== */
-/* Card on the left, tag on the right (uses .row) */
 .confirm-payment {
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     font-size: 14px;
 }
 
 .confirm-change {
-    margin-left: 2px;
-    text-decoration: none;
+    font-size: 13px;
+    color: #7a6a4c;
+}
+
+
+/* =============================================
+   Ride booked page (ride-booked.html), shown after Confirm
+   ============================================= */
+
+/* Everything centered in the middle of the screen.
+   Bottom padding = 18px empty row + 16px gap in the design */
+.ride-booked {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 628px;
+    padding-bottom: 34px;
+}
+
+/* ===== Header ===== */
+.ride-booked-header {
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+/* Purple circle with the tick icon */
+.ride-booked-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 16px;
+    background-color: #eeebfc;
+    border-radius: 50%;
+}
+
+/* Tick icon at 2x, purple */
+.ride-booked-tick {
+    width: 25px;
+    height: 25px;
+    background-color: #5b4fb5;
+}
+
+.ride-booked-title {
+    margin-bottom: 4px;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.ride-booked-subtitle {
+    font-size: 14px;
+    color: #7a6a4c;
+}
+
+/* ===== Trip (uses .card .trip-card, light border) ===== */
+.ride-booked-trip {
+    margin-bottom: 24px;
+    font-weight: 700;
+}
+
+/* Pickup name centered next to the Route button */
+.ride-booked-trip .stop:first-child,
+.ride-booked-trip .stop-body {
+    align-items: center;
+}
+
+.ride-booked-trip .stop:first-child .stop-time,
+.ride-booked-trip .stop:first-child .stop-marker {
+    align-self: flex-start;
+}
+
+.ride-booked-place {
+    font-size: 18px;
+}
+
+/* All buttons on this page are bold */
+.ride-booked .btn {
+    font-weight: 700;
+}
+
+.ride-booked-actions .btn-primary {
+    margin-bottom: 12px;
 }
 
 
@@ -303,66 +394,116 @@
    Booked ride result page (booked-ride-result.html)
    ============================================= */
 
-/* Status and trip card use shared classes from design-system.css */
+.booked-seats {
+    margin-bottom: 16px;
+    font-size: 14px;
+    font-weight: 600;
+}
 
 /* ===== Driver ===== */
-/* Driver on the left, plate + message on the right (uses .row) */
+/* Driver on the left, plate + message on the right (uses .row .card) */
 .booked-driver {
+    height: 71px;
     margin-bottom: 16px;
     padding: 14px 12px;
-    font-size: 14px;
 }
 
 /* Avatar + name side by side */
 .booked-driver-info {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
 }
 
 .booked-avatar {
-    width: 27px;
-    margin: 0 2px;
+    width: 26px;
+    height: 26px;
+}
+
+.booked-driver-name {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 4px;
+    font-size: 14px;
+    font-weight: 600;
 }
 
 .booked-verified {
     width: 12px;
+    height: 12px;
+}
+
+.booked-car {
+    font-size: 13px;
+    color: #7a6a4c;
+}
+
+.booked-driver-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
 }
 
 .booked-plate {
-    margin-right: 10px;
-    padding: 2px 10px;
-    font-size: 12px;
+    padding: 4px 8px;
+    font-size: 14px;
+    font-weight: 600;
     background-color: #ffffff;
     border: 1px solid #e8e1cc;
     border-radius: 8px;
 }
 
+/* Center the 16px message icon */
+.booked-driver-actions .circle-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.booked-driver-actions .circle-btn .icon {
+    width: 16px;
+    height: 16px;
+}
+
 /* ===== Riders ===== */
 .booked-riders {
-    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
     color: #7a6a4c;
 }
 
-/* Small round avatars that overlap */
+.booked-rider-avatars {
+    display: flex;
+}
+
+/* Small grey circles that overlap */
 .booked-rider-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 22px;
     height: 22px;
     margin-right: -6px;
-    padding: 2px;
     background-color: #f2f2f2;
     border: 2px solid #ffffff;
     border-radius: 50%;
 }
 
-.booked-riders-text {
-    margin-left: 14px;
+.booked-rider-avatar:last-child {
+    margin-right: 0;
 }
 
-/* ===== Buttons (inside .bottom-actions) ===== */
-.booked-calendar-btn img {
-    width: 15px;
-    margin-right: 4px; /* + the space after = 8px */
+.booked-rider-avatar .icon {
+    width: 12px;
+    height: 12px;
+}
+
+/* Cancel booking link (uses .bottom-actions .text-links), a bit lower than other pages */
+.booked-cancel {
+    bottom: 113px;
 }
 
 
@@ -374,13 +515,9 @@
     margin-bottom: 16px;
 }
 
-/* Seats row (uses .row) */
+/* 33px below the date & time fields (16px + 1px + 16px in the design) */
 .post-seats {
-    margin-top: 17px;
-}
-
-.post-price {
-    font-size: 17px;
+    margin-top: 33px;
 }
 
 /* Thin grey line */
@@ -391,24 +528,99 @@
     border: none;
 }
 
-/* Purple box (uses .tag .tag-purple) */
-.post-tip {
-    display: block;
-    margin-top: 16px;
-    padding: 10px 14px;
-    border-radius: 16px;
+.post-price {
+    font-size: 16px;
+    font-weight: 600;
 }
 
 
 /* =============================================
-   Post ride details page (post-ride-details.html, post-ride-view.html)
-   Status, trip card and links use shared classes from design-system.css
+   Post ride details page (post-ride-details.html)
    ============================================= */
 
-/* Small "SEATS" heading */
-.post-seats-title {
-    margin-bottom: 10px;
-    font-size: 10px;
-    letter-spacing: 0.8px;
+/* Seats + price on the left, requests on the right (uses .row) */
+.details-seats {
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+.details-seats-main {
+    font-weight: 600;
+}
+
+.details-requests {
     color: #7a6a4c;
+}
+
+/* Pickup name centered next to the Route button */
+.details-trip .stop-body {
+    align-items: center;
+}
+
+.details-post-btn {
+    margin-bottom: 16px;
+}
+
+
+/* =============================================
+   Your trips page (post-ride-view.html), shown after Post ride
+   ============================================= */
+
+.trips-title {
+    margin-bottom: 16px;
+}
+
+/* ===== Trip card (uses .card, add .card-dark for a new trip) ===== */
+.trips-card {
+    margin-bottom: 16px;
+    padding: 16px;
+}
+
+/* Time on the left, date on the right (uses .row) */
+.trips-card-main {
+    align-items: baseline;
+    margin-bottom: 12px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.trips-card-date {
+    color: #7a6a4c;
+}
+
+/* From / To, one under the other */
+.trips-card-route {
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.trips-card-stop {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.trips-card-stop:first-child {
+    margin-bottom: 4px;
+}
+
+/* Tags on the left, button on the right (uses .row) */
+.trips-card-actions {
+    align-items: flex-end;
+}
+
+.trips-tags {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Uses .tag + .tag-gray or .tag-purple */
+.trips-tag {
+    padding: 4px 8px;
+    font-weight: 700;
+}
+
+.trips-card .btn {
+    font-weight: 700;
 }

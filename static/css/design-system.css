@@ -1,3 +1,18 @@
+/* =============================================
+   Sheridan Ride - Design system
+   Styles shared by more than one page.
+
+   Colours:
+   #3a2706  dark brown   main text, dark borders
+   #7a6a4c  light brown  secondary text
+   #2d264b  navy         icons
+   #e9f029  lime         main buttons, active tab
+   #e8e1cc  beige        light borders, lines
+   #f2f2f2  grey         grey tags
+   #5b4fb5  purple       purple tag text (background #eeebfc)
+   #b74432  red          cancel links
+   ============================================= */
+
 /* ===== Reset ===== */
 * {
     margin: 0;
@@ -7,16 +22,14 @@
 
 body {
     min-width: 390px; /* Min mobile width: 390px */
-    font-family: "Nunito", sans-serif; /* Font for the whole site */
-    font-optical-sizing: auto;
+    font-family: "Nunito", sans-serif;
     font-weight: 400;
-    font-style: normal;
     line-height: 1.4;
     color: #3a2706;
     background-color: #ffffff;
 }
 
-/* Titles are not bold for now */
+/* Titles are not bold unless a class says so */
 h1,
 h2 {
     font-weight: 400;
@@ -34,7 +47,11 @@ button {
     cursor: pointer;
 }
 
-/* ===== Container ===== */
+
+/* =============================================
+   Layout
+   ============================================= */
+
 /* Max page width: 788px, centered */
 .container {
     max-width: 788px;
@@ -42,75 +59,8 @@ button {
     padding: 48px 24px 120px; /* Bottom space for the tab bar */
 }
 
-/* Grey rounded box */
-.card {
-    background-color: #f2f2f2;
-    border-radius: 16px;
-}
-
-/* Small light-brown text (addresses, notes, dates) */
-.small-text {
-    font-size: 12px;
-    color: #7a6a4c;
-}
-
-/* Normal size text label */
-.label {
-    font-size: 14px;
-}
-
-/* Left side and right side in one row */
-.row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-/* ===== Tags ===== */
-/* Use: class="tag tag-purple" */
-.tag {
-    display: inline-block;
-    padding: 4px 10px;
-    font-size: 12px;
-    border-radius: 999px;
-}
-
-.tag-purple {
-    color: #5b4fb5;
-    background-color: #eeebfc;
-}
-
-.tag-yellow {
-    background-color: #e9f029;
-}
-
-/* White round button with a light border */
-.circle-btn {
-    width: 36px;
-    height: 36px;
-    vertical-align: middle;
-    background-color: #ffffff;
-    border: 1px solid #e8e1cc;
-    border-radius: 50%;
-}
-
-/* ===== Top bar (back + bell) ===== */
-.top-bar {
-    margin-bottom: 11px;
-}
-
-.top-bar a,
-.top-bar button {
-    width: 24px;
-    height: 24px;
-    line-height: 24px;
-    text-align: center;
-    background: none;
-    border: none;
-}
-
-/* ===== Buttons fixed at the bottom ===== */
-/* Put class="page-with-actions" on .container
+/* Pages with buttons fixed at the bottom:
+   put class="page-with-actions" on .container
    and wrap the buttons in <div class="bottom-actions"> */
 .page-with-actions {
     padding-bottom: 230px; /* So the buttons don't cover the content */
@@ -125,6 +75,409 @@ button {
     margin: 0 auto;
 }
 
+/* Left side and right side in one row */
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Phone status bar: hidden on wide screens, shown on phones in mobile.css */
+.status-bar {
+    display: none;
+}
+
+
+/* =============================================
+   Text
+   ============================================= */
+
+/* Home greeting */
+.page-title {
+    font-size: 42px;
+    line-height: 1.2;
+}
+
+/* Big bold title ("Post a ride", "Your Trips", big ride times) */
+.title-large {
+    font-size: 35px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* Small light-brown text (addresses, notes, dates) */
+.small-text {
+    font-size: 12px;
+    color: #7a6a4c;
+}
+
+/* List row: label on the left, value or stepper on the right (Confirm ride, Post a ride) */
+.list-label {
+    font-size: 13px;
+    color: #7a6a4c;
+}
+
+.list-hint {
+    margin-top: 4px;
+    font-size: 12px;
+    color: #7a6a4c;
+}
+
+
+/* =============================================
+   Icons
+   Every SVG file is black. The shape comes from the file,
+   the colour comes from background-color.
+   Use: <span class="icon icon-bell"></span>
+   Other colour: set background-color on your own class.
+   ============================================= */
+
+.icon {
+    display: inline-block;
+    flex-shrink: 0;
+    vertical-align: middle;
+    background-color: #2d264b;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+}
+
+.icon-add {
+    width: 15px;
+    height: 15px;
+    background-color: #7a6a4c;
+    -webkit-mask-image: url("/static/images/icon-add.svg");
+    mask-image: url("/static/images/icon-add.svg");
+}
+
+.icon-back {
+    width: 18px;
+    height: 12px;
+    -webkit-mask-image: url("/static/images/icon-back.svg");
+    mask-image: url("/static/images/icon-back.svg");
+}
+
+.icon-battery {
+    width: 27px;
+    height: 13px;
+    background-color: #000000;
+    -webkit-mask-image: url("/static/images/icon-battery.svg");
+    mask-image: url("/static/images/icon-battery.svg");
+}
+
+.icon-bell {
+    width: 18px;
+    height: 22px;
+    -webkit-mask-image: url("/static/images/icon-bell.svg");
+    mask-image: url("/static/images/icon-bell.svg");
+}
+
+.icon-calendar {
+    width: 13px;
+    height: 14px;
+    -webkit-mask-image: url("/static/images/icon-calendar.svg");
+    mask-image: url("/static/images/icon-calendar.svg");
+}
+
+.icon-cellular {
+    width: 19px;
+    height: 12px;
+    background-color: #000000;
+    -webkit-mask-image: url("/static/images/icon-cellular.svg");
+    mask-image: url("/static/images/icon-cellular.svg");
+}
+
+.icon-clock {
+    width: 14px;
+    height: 15px;
+    -webkit-mask-image: url("/static/images/icon-clock.svg");
+    mask-image: url("/static/images/icon-clock.svg");
+}
+
+.icon-home {
+    width: 19px;
+    height: 19px;
+    background-color: #7a6a4c;
+    -webkit-mask-image: url("/static/images/icon-home.svg");
+    mask-image: url("/static/images/icon-home.svg");
+}
+
+.icon-location {
+    width: 12px;
+    height: 15px;
+    -webkit-mask-image: url("/static/images/icon-location.svg");
+    mask-image: url("/static/images/icon-location.svg");
+}
+
+.icon-marker {
+    width: 10px;
+    height: 10px;
+    background-color: #3a2706;
+    -webkit-mask-image: url("/static/images/icon-marker.svg");
+    mask-image: url("/static/images/icon-marker.svg");
+}
+
+.icon-message {
+    width: 14px;
+    height: 14px;
+    -webkit-mask-image: url("/static/images/icon-message.svg");
+    mask-image: url("/static/images/icon-message.svg");
+}
+
+.icon-profile {
+    width: 14px;
+    height: 14px;
+    background-color: #7a6a4c;
+    -webkit-mask-image: url("/static/images/icon-profile.svg");
+    mask-image: url("/static/images/icon-profile.svg");
+}
+
+.icon-refresh {
+    width: 14px;
+    height: 16px;
+    -webkit-mask-image: url("/static/images/icon-refresh.svg");
+    mask-image: url("/static/images/icon-refresh.svg");
+}
+
+.icon-search {
+    width: 19px;
+    height: 19px;
+    background-color: #7a6a4c;
+    -webkit-mask-image: url("/static/images/icon-search.svg");
+    mask-image: url("/static/images/icon-search.svg");
+}
+
+.icon-star {
+    width: 15px;
+    height: 15px;
+    -webkit-mask-image: url("/static/images/icon-star.svg");
+    mask-image: url("/static/images/icon-star.svg");
+}
+
+.icon-star-small {
+    width: 10px;
+    height: 9px;
+    background-color: #7a6a4c;
+    -webkit-mask-image: url("/static/images/icon-star-small.svg");
+    mask-image: url("/static/images/icon-star-small.svg");
+}
+
+.icon-tick {
+    width: 13px;
+    height: 13px;
+    -webkit-mask-image: url("/static/images/icon-tick.svg");
+    mask-image: url("/static/images/icon-tick.svg");
+}
+
+.icon-wifi {
+    width: 17px;
+    height: 12px;
+    background-color: #000000;
+    -webkit-mask-image: url("/static/images/icon-wifi.svg");
+    mask-image: url("/static/images/icon-wifi.svg");
+}
+
+
+/* =============================================
+   Cards
+   ============================================= */
+
+/* White box with a light border. Add .card-dark for a dark border */
+.card {
+    background-color: #ffffff;
+    border: 1px solid #e8e1cc;
+    border-radius: 16px;
+}
+
+.card-dark {
+    border-color: #3a2706;
+}
+
+
+/* =============================================
+   Tags
+   Use: class="tag tag-gray"
+   ============================================= */
+
+.tag {
+    display: inline-block;
+    padding: 4px 10px;
+    font-size: 12px;
+    border-radius: 999px;
+}
+
+.tag-gray {
+    background-color: #f2f2f2;
+}
+
+.tag-purple {
+    color: #5b4fb5;
+    background-color: #eeebfc;
+}
+
+.tag-yellow {
+    background-color: #e9f029;
+}
+
+/* Yellow status tag with a tick ("Accepting requests").
+   width: fit-content keeps it as wide as its text */
+.status-tag {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: fit-content;
+    padding: 4px 8px;
+    font-weight: 600;
+}
+
+/* 12px box, 11px tick icon */
+.status-tag-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 12px;
+    height: 12px;
+}
+
+.status-tag-icon .icon {
+    width: 11px;
+    height: 11px;
+}
+
+
+/* =============================================
+   Buttons
+   Use: class="btn btn-primary"
+   ============================================= */
+
+.btn {
+    display: inline-block;
+    height: 36px;
+    line-height: 34px; /* 36px - 2px border, centers the text */
+    padding: 0 16px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    color: #3a2706;
+    text-decoration: none;
+    white-space: nowrap;
+    border: 1px solid #3a2706;
+    border-radius: 999px;
+}
+
+/* Lime button */
+.btn-primary {
+    background-color: #e9f029;
+}
+
+.btn-primary:hover {
+    background-color: #dde41f;
+}
+
+/* White button */
+.btn-secondary {
+    background-color: #ffffff;
+}
+
+.btn-secondary:hover {
+    background-color: #f2f2f2;
+}
+
+/* Big full-width button */
+.btn-large {
+    display: block;
+    width: 100%;
+    height: 52px;
+    line-height: 50px;
+    font-size: 16px;
+}
+
+/* White round button with a light border */
+.circle-btn {
+    width: 36px;
+    height: 36px;
+    vertical-align: middle;
+    background-color: #ffffff;
+    border: 1px solid #e8e1cc;
+    border-radius: 50%;
+}
+
+/* Text-only links under a big button */
+.text-links {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    font-size: 13px;
+}
+
+.text-links a {
+    color: #7a6a4c;
+    text-decoration: none;
+}
+
+/* Red link, for cancel */
+.text-links .link-cancel {
+    color: #b74432;
+}
+
+
+/* =============================================
+   Top bar (back + bell)
+   44px tall like the design, 24px icons centered
+   ============================================= */
+
+.top-bar {
+    height: 44px;
+    margin-bottom: 16px;
+}
+
+.top-bar a,
+.top-bar button {
+    width: 24px;
+    height: 24px;
+    line-height: 24px;
+    text-align: center;
+    background: none;
+    border: none;
+}
+
+/* Green message in the middle of the top bar ("Your ride is posted") */
+.toast {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #42733c;
+    background-color: #eaf2e7;
+    border: 1px solid #b9d0b3;
+    border-radius: 999px;
+    box-shadow: 0 4px 6px rgba(59, 38, 5, 0.08);
+}
+
+/* 18px box, 16px icon */
+.toast-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+}
+
+.toast-icon .icon {
+    width: 16px;
+    height: 16px;
+}
+
+
+/* =============================================
+   Route markers
+   ============================================= */
+
 /* Dark square = drop-off point */
 .marker-square {
     display: inline-block;
@@ -135,45 +488,17 @@ button {
     border-radius: 2px;
 }
 
-/* Big page title */
-.page-title {
-    font-size: 42px;
-    line-height: 1.2;
+/* 8px markers (search cards, trip cards) */
+.marker-small,
+.marker-square-small {
+    width: 8px;
+    height: 8px;
 }
 
-/* ===== Route card (Home, Post a ride) ===== */
-/* White card with dark border (Home, Post a ride) */
-.route-input {
-    position: relative;
-    margin-bottom: 16px;
-    padding: 14px 16px;
-    background-color: #ffffff;
-    border: 1px solid #3a2706;
-    border-radius: 16px;
-}
-
-.route-input .stop:first-child {
-    margin-bottom: 16px;
-}
-
-.route-input .stop-name {
-    font-size: 16px;
-    font-weight: 600;
-}
-
-.route-input .small-text {
-    margin-top: 4px;
-    font-size: 13px;
-}
-
-/* Marker + text side by side (also used on confirm and booked pages) */
+/* Marker + text side by side */
 .stop {
     display: flex;
     gap: 12px;
-}
-
-.stop:first-child {
-    margin-bottom: 18px;
 }
 
 .stop-marker {
@@ -186,8 +511,41 @@ button {
     margin: 5px 1px;
 }
 
+
+/* =============================================
+   Route card: pickup + drop-off with addresses
+   (Home, Post a ride, Confirm ride)
+   Use: class="card card-dark route-card"
+   ============================================= */
+
+.route-card {
+    margin-bottom: 16px;
+    padding: 12px 16px;
+}
+
+.route-card .stop:first-child {
+    margin-bottom: 12px;
+}
+
 .stop-name {
-    font-size: 17px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.route-card .small-text {
+    margin-top: 4px;
+    font-size: 13px;
+}
+
+/* Home + Post a ride: a bit taller, with a swap button.
+   Use: class="card card-dark route-card route-input" */
+.route-input {
+    position: relative;
+    padding: 14px 16px;
+}
+
+.route-input .stop:first-child {
+    margin-bottom: 16px;
 }
 
 /* Line + swap button in the middle of the card */
@@ -213,97 +571,16 @@ button {
     border: none;
 }
 
-/* ===== Ride status (Booked, Post ride details, Post ride view) ===== */
-/* Tag + big time + date */
-.ride-status {
-    margin: 5px 0 16px; /* .top-bar already has 11px */
+.swap-btn .icon {
+    width: 16px;
+    height: 16px;
 }
 
-/* Uses .tag .tag-yellow */
-.status-pill {
-    margin-bottom: 6px;
-}
 
-.status-pill img {
-    margin-right: 1px; /* + the space after = 5px */
-}
+/* =============================================
+   Date & Time fields (Home, Post a ride)
+   ============================================= */
 
-.status-time {
-    margin-bottom: 6px;
-    font-size: 29px;
-    line-height: 1.3;
-}
-
-.status-date {
-    font-size: 14px;
-    color: #7a6a4c;
-}
-
-.status-date img {
-    margin-right: 2px; /* + the space after = 6px */
-}
-
-/* ===== Trip card with times (Booked, Post ride details, Post ride view) ===== */
-/* Use: class="card trip-card", stops use .stop */
-.trip-card {
-    position: relative;
-    margin-bottom: 16px;
-    padding: 14px 12px;
-    font-size: 14px;
-}
-
-.trip-card .stop:first-child {
-    margin-bottom: 21px;
-}
-
-.stop-time {
-    width: 42px;
-}
-
-/* Text on the left, Route button on the right (uses .row) */
-.stop-body {
-    flex: 1;
-}
-
-/* Purple tip under the place name (uses .tag .tag-purple) */
-.stop-tip {
-    margin-top: 2px;
-}
-
-.route-arrow {
-    width: 10px;
-    margin-left: 1px;
-}
-
-/* Grey line that joins the two markers */
-.trip-line {
-    position: absolute;
-    left: 71px;
-    top: 49px;
-    width: 2px;
-    height: 24px;
-    background-color: #e8e1cc;
-}
-
-/* ===== Text links under the bottom buttons ===== */
-.bottom-links {
-    margin-top: 16px;
-    font-size: 14px;
-    text-align: center;
-}
-
-.bottom-links a {
-    margin: 0 10px;
-    color: #7a6a4c;
-    text-decoration: none;
-}
-
-/* Red link, for cancel */
-.bottom-links .link-cancel {
-    color: #b74432;
-}
-
-/* ===== Date & Time fields (Home, Post a ride) ===== */
 /* Two fields side by side */
 .field-row {
     display: flex;
@@ -311,78 +588,144 @@ button {
     margin-bottom: 16px;
 }
 
-/* Icon + text, centered on the same line */
+/* Icon + text on one line */
 .field {
     flex: 1;
     display: flex;
     align-items: center;
     gap: 12px;
-    height: 52px;
-    padding: 0 16px;
-    font-size: 17px;
+    min-height: 52px;
+    padding: 12px 16px;
+    font-size: 16px;
+    line-height: 1.4; /* Buttons don't take line-height from the page */
     background-color: #ffffff;
-    border: 1px solid #3a2706;
+    border: 1px solid #7a6a4c;
     border-radius: 16px;
 }
 
-/* ===== Stepper (− 1 +) ===== */
-/* Buttons use .circle-btn, just a bit smaller */
+.field .icon {
+    width: 16px;
+    height: 16px;
+}
+
+/* Empty field (e.g. "Departing"): light-brown text */
+.field-placeholder {
+    color: #7a6a4c;
+}
+
+
+/* =============================================
+   Stepper (− 1 +)  (Confirm ride, Post a ride)
+   ============================================= */
+
+.stepper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
 .stepper .circle-btn {
     width: 32px;
     height: 32px;
-    font-size: 17px;
+    font-size: 16px;
+    font-weight: 700;
 }
 
 .stepper-number {
-    margin: 0 14px;
-    font-size: 17px;
+    font-size: 16px;
+    font-weight: 600;
 }
 
-/* ===== Buttons ===== */
-/* Use: class="btn btn-primary" */
-.btn {
-    display: inline-block;
-    height: 36px;
-    line-height: 34px; /* 36px - 2px border, centers the text */
-    padding: 0 16px;
+
+/* =============================================
+   Ride header: status tag + big time + date
+   (Booked ride result, Post ride details)
+   ============================================= */
+
+.ride-header {
+    margin-bottom: 16px;
+}
+
+.ride-header .status-tag,
+.ride-header .title-large {
+    margin-bottom: 4px;
+}
+
+/* Calendar icon + date */
+.ride-header-date {
+    display: flex;
+    align-items: center;
+    gap: 4px;
     font-size: 14px;
-    text-align: center;
-    color: #3a2706;
-    text-decoration: none;
+    color: #7a6a4c;
+}
+
+.ride-header-date .icon {
+    width: 16px;
+    height: 16px;
+}
+
+
+/* =============================================
+   Trip card: times + pickup / drop-off + Route button
+   (Ride booked, Booked ride result, Post ride details)
+   Use: class="card card-dark trip-card"
+   ============================================= */
+
+.trip-card {
+    position: relative;
+    margin-bottom: 16px;
+    padding: 14px 12px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.trip-card .stop:first-child {
+    margin-bottom: 24px;
+}
+
+/* 14px wide marker column */
+.trip-card .stop-marker,
+.trip-card .stop-square {
+    margin: 5px 2px;
+}
+
+.stop-time {
+    width: 42px;
+    height: 20px;
+    line-height: 20px;
+}
+
+/* Place name on the left, Route button on the right (uses .row) */
+.stop-body {
+    flex: 1;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0; /* Lets long names shrink and show "..." */
+}
+
+/* Long names end with "..." */
+.trip-place {
+    overflow: hidden;
     white-space: nowrap;
-    border: 1px solid #3a2706;
-    border-radius: 999px;
+    text-overflow: ellipsis;
 }
 
-/* Yellow button */
-.btn-primary {
-    background-color: #e9f029;
+/* Grey line that joins the two markers */
+.trip-line {
+    position: absolute;
+    left: 72px;
+    top: 47px;
+    width: 2px;
+    height: 24px;
+    background-color: #e8e1cc;
 }
 
-.btn-primary:hover {
-    background-color: #dde41f;
-}
 
-/* White button */
-.btn-secondary {
-    padding: 0 10px;
-    background-color: #ffffff;
-}
+/* =============================================
+   Tab bar (bottom navigation)
+   ============================================= */
 
-.btn-secondary:hover {
-    background-color: #f2f2f2;
-}
-
-/* Big full-width button */
-.btn-large {
-    display: block;
-    width: 100%;
-    height: 52px;
-    line-height: 50px;
-    font-size: 17px;
-}
-
-/* ===== Tab bar ===== */
 .tab-bar {
     position: fixed;
     left: 50%;
@@ -414,10 +757,28 @@ button {
     background-color: #e9f029;
 }
 
-/* 20px tall row for the icon */
+/* 20px tall row, icon centered */
 .tab-icon {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     height: 20px;
-    line-height: 20px;
     margin-bottom: 2px;
+}
+
+/* Light brown icons, dark on the active tab */
+.tab .icon {
+    background-color: #7a6a4c;
+}
+
+.tab.active .icon {
+    background-color: #3a2706;
+}
+
+/* Activity tab = calendar icon, drawn 18 x 18 */
+.tab .icon-calendar {
+    width: 18px;
+    height: 18px;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
 }

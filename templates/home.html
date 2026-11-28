@@ -16,6 +16,16 @@
 </head>
 <body>
 
+    <!-- ===== Phone status bar (mobile only, see mobile.css) ===== -->
+    <div class="status-bar">
+        <span class="status-bar-time">9:41</span>
+        <span class="status-bar-levels">
+            <span class="icon icon-cellular"></span>
+            <span class="icon icon-wifi"></span>
+            <span class="icon icon-battery"></span>
+        </span>
+    </div>
+
     <div class="container">
 
         <!-- ===== Header ===== -->
@@ -26,9 +36,9 @@
         <main>
 
             <!-- ===== Route card ===== -->
-            <div class="route-input">
+            <div class="card card-dark route-card route-input">
                 <div class="stop">
-                    <img class="stop-marker" src="/static/images/icon-marker.svg" alt="">
+                    <span class="icon icon-marker stop-marker"></span>
                     <div>
                         <p class="stop-name">Lakeside Apartment</p>
                         <p class="small-text">144 Front St, Oakville</p>
@@ -47,7 +57,7 @@
                 <div class="route-divider">
                     <span class="route-line"></span>
                     <button class="swap-btn" type="button">
-                        <img src="/static/images/icon-refresh.svg" alt="">
+                        <span class="icon icon-refresh"></span>
                     </button>
                 </div>
             </div>
@@ -55,12 +65,12 @@
             <!-- ===== Date & Time ===== -->
             <div class="field-row">
                 <button class="field" type="button">
-                    <img src="/static/images/icon-calendar.svg" alt="">
+                    <span class="icon icon-calendar"></span>
                     Oct 24, 2026
                 </button>
-                <button class="field" type="button">
-                    <img src="/static/images/icon-clock.svg" alt="">
-                    08:00 AM
+                <button class="field field-placeholder" type="button">
+                    <span class="icon icon-clock"></span>
+                    Departing
                 </button>
             </div>
 
@@ -70,16 +80,16 @@
             <!-- ===== Quick actions ===== -->
             <div class="home-chips">
                 <button class="home-chip" type="button">
-                    <span class="home-chip-icon"><img src="/static/images/icon-home-outline.svg" alt=""></span>
-                    <span class="home-chip-text">Add Home</span>
+                    <span class="home-chip-icon"><span class="icon icon-home home-chip-house"></span></span>
+                    <span>Add Home</span>
                 </button>
                 <button class="home-chip" type="button">
-                    <span class="home-chip-icon"><img src="/static/images/icon-star.svg" alt=""></span>
-                    <span class="home-chip-text">Save Places</span>
+                    <span class="home-chip-icon"><span class="icon icon-star"></span></span>
+                    <span>Save Places</span>
                 </button>
                 <button class="home-chip" type="button">
-                    <span class="home-chip-icon"><img src="/static/images/icon-location.svg" alt=""></span>
-                    <span class="home-chip-text">History</span>
+                    <span class="home-chip-icon"><span class="icon icon-location"></span></span>
+                    <span>History</span>
                 </button>
             </div>
 
@@ -95,19 +105,19 @@
     <!-- ===== Bottom tab bar ===== -->
     <nav class="tab-bar">
         <a class="tab active" href="home.html">
-            <span class="tab-icon"><img src="/static/images/icon-home-active.svg" alt=""></span>
+            <span class="tab-icon"><span class="icon icon-home"></span></span>
             Home
         </a>
         <a class="tab" href="search-results.html">
-            <span class="tab-icon"><img src="/static/images/icon-search.svg" alt=""></span>
+            <span class="tab-icon"><span class="icon icon-search"></span></span>
             Find
         </a>
         <a class="tab" href="post-ride.html">
-            <span class="tab-icon"><img src="/static/images/icon-add.svg" alt=""></span>
+            <span class="tab-icon"><span class="icon icon-add"></span></span>
             Post
         </a>
         <a class="tab" href="#">
-            <span class="tab-icon"><img src="/static/images/icon-activity.svg" alt=""></span>
+            <span class="tab-icon"><span class="icon icon-calendar"></span></span>
             Activity
         </a>
     </nav>

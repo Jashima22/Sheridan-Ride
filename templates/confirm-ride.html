@@ -8,13 +8,23 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="/static/css/design-system.css">
     <link rel="stylesheet" href="/static/css/main.css">
     <link rel="stylesheet" href="/static/css/mobile.css">
 </head>
 <body>
+
+    <!-- ===== Phone status bar (mobile only, see mobile.css) ===== -->
+    <div class="status-bar">
+        <span class="status-bar-time">9:41</span>
+        <span class="status-bar-levels">
+            <span class="icon icon-cellular"></span>
+            <span class="icon icon-wifi"></span>
+            <span class="icon icon-battery"></span>
+        </span>
+    </div>
 
     <div class="confirm-page">
 
@@ -23,10 +33,10 @@
             <img src="/static/images/map.png" alt="">
 
             <a class="map-btn confirm-back-btn" href="search-results.html">
-                <img src="/static/images/icon-back.svg" alt="">
+                <span class="icon icon-back"></span>
             </a>
             <button class="map-btn confirm-bell-btn" type="button">
-                <img src="/static/images/icon-bell.svg" alt="">
+                <span class="icon icon-bell"></span>
             </button>
         </div>
 
@@ -38,21 +48,21 @@
 
                 <!-- Time + price -->
                 <div class="row confirm-headline">
-                    <p>8:00 <img src="/static/images/icon-arrow-right.svg" alt=""> 8:35 AM</p>
-                    <p>$12</p>
+                    <p>7:45 AM</p>
+                    <p>$10</p>
                 </div>
 
                 <p class="confirm-meta">
-                    Sat, Oct 24 · Steven <img src="/static/images/icon-verified.svg" alt=""> · White Honda Civic
+                    Sat, Oct 24 · Jason <img src="/static/images/icon-verified.svg" alt="">
                 </p>
 
                 <!-- Route -->
-                <div class="card confirm-route">
+                <div class="card card-dark route-card">
                     <div class="stop">
-                        <img class="stop-marker" src="/static/images/icon-marker.svg" alt="">
+                        <span class="icon icon-marker stop-marker"></span>
                         <div>
                             <p class="stop-name">Lakeside Apartment</p>
-                            <p class="small-text">144 Front St, Oakville · 5 min walk</p>
+                            <p class="small-text">144 Front St, Oakville</p>
                         </div>
                     </div>
 
@@ -68,8 +78,8 @@
                 <!-- Seats -->
                 <div class="row confirm-seats">
                     <div>
-                        <p class="label">Seats</p>
-                        <p class="small-text">2 left on this ride</p>
+                        <p class="list-label">Seats</p>
+                        <p class="list-hint">3 seats available</p>
                     </div>
                     <div class="stepper">
                         <button class="circle-btn" type="button">−</button>
@@ -80,14 +90,11 @@
 
                 <!-- Payment -->
                 <div class="row confirm-payment">
-                    <p>
-                        Visa •••• 4417
-                        <a class="small-text confirm-change" href="#">Change</a>
-                    </p>
-                    <p class="tag tag-purple">Free cancellation up to 2h before</p>
+                    <p>Visa •••• 4417</p>
+                    <a class="confirm-change" href="#">Change</a>
                 </div>
 
-                <a class="btn btn-primary btn-large" href="booked-ride-result.html">Confirm · $12</a>
+                <a class="btn btn-primary btn-large" href="ride-booked.html">Confirm · $10</a>
             </div>
 
         </main>
@@ -97,19 +104,19 @@
     <!-- ===== Bottom tab bar ===== -->
     <nav class="tab-bar">
         <a class="tab" href="home.html">
-            <span class="tab-icon"><img src="/static/images/icon-home.svg" alt=""></span>
+            <span class="tab-icon"><span class="icon icon-home"></span></span>
             Home
         </a>
         <a class="tab active" href="search-results.html">
-            <span class="tab-icon"><img src="/static/images/icon-search-active.svg" alt=""></span>
+            <span class="tab-icon"><span class="icon icon-search"></span></span>
             Find
         </a>
         <a class="tab" href="post-ride.html">
-            <span class="tab-icon"><img src="/static/images/icon-add.svg" alt=""></span>
+            <span class="tab-icon"><span class="icon icon-add"></span></span>
             Post
         </a>
         <a class="tab" href="#">
-            <span class="tab-icon"><img src="/static/images/icon-activity.svg" alt=""></span>
+            <span class="tab-icon"><span class="icon icon-calendar"></span></span>
             Activity
         </a>
     </nav>

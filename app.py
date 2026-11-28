@@ -24,7 +24,7 @@ def get_db_connection():
 # HOME
 @app.route("/")
 def home():
-    return render_template("index.html")
+    return render_template("home.html")
 
 
 # PASSENGER ROUTES

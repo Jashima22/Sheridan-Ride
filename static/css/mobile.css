@@ -5,14 +5,52 @@
 
 @media (max-width: 599px) {
 
-    /* Less space at the top on phones */
-    .container {
-        padding-top: 24px;
+    /* ===== Phone status bar (9:41, signal, Wi-Fi, battery) ===== */
+    /* 62px tall, sits on top of the page (and over the map on Confirm ride) */
+    .status-bar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        gap: 154px;
+        padding: 21px 24px 19px;
     }
 
-    /* Confirm ride: map fills the whole width */
-    .confirm-map > img {
-        object-fit: cover;
+    /* Time on the left half, icons on the right half, each centered */
+    .status-bar-time,
+    .status-bar-levels {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        justify-content: center;
+        height: 22px;
+    }
+
+    .status-bar-time {
+        padding-top: 1.5px;
+        font-family: -apple-system, "SF Pro Text", "SF Pro", system-ui, sans-serif;
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 22px;
+        color: #000000;
+    }
+
+    .status-bar-levels {
+        gap: 7px;
+        padding: 1px 1px 0 0;
+    }
+
+    /* Page content starts under the status bar (64px, like the design) */
+    .container {
+        padding-top: 64px;
+    }
+
+    /* Confirm ride: map buttons sit under the status bar */
+    .map-btn {
+        top: 66px;
     }
 
 }

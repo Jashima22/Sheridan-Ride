@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ride booked</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/css/design-system.css">
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="stylesheet" href="/static/css/mobile.css">
+</head>
+<body>
+
+    <!-- ===== Phone status bar (mobile only, see mobile.css) ===== -->
+    <div class="status-bar">
+        <span class="status-bar-time">9:41</span>
+        <span class="status-bar-levels">
+            <span class="icon icon-cellular"></span>
+            <span class="icon icon-wifi"></span>
+            <span class="icon icon-battery"></span>
+        </span>
+    </div>
+
+    <div class="container">
+
+        <main class="ride-booked">
+
+            <!-- ===== Header ===== -->
+            <div class="ride-booked-header">
+                <span class="ride-booked-icon">
+                    <span class="icon icon-tick ride-booked-tick"></span>
+                </span>
+                <div>
+                    <h1 class="ride-booked-title">You already booked this ride</h1>
+                    <p class="ride-booked-subtitle">You can find it anytime in Activity.</p>
+                </div>
+            </div>
+
+            <!-- ===== Trip ===== -->
+            <div class="card trip-card ride-booked-trip">
+                <div class="stop">
+                    <p class="stop-time">7:45</p>
+                    <span class="icon icon-marker stop-marker"></span>
+                    <div class="row stop-body">
+                        <p class="trip-place ride-booked-place">Lakeside Apartment</p>
+                        <a class="btn btn-secondary" href="#">Route</a>
+                    </div>
+                </div>
+
+                <div class="stop">
+                    <p class="stop-time">8:20</p>
+                    <span class="marker-square stop-square"></span>
+                    <p class="trip-place ride-booked-place">Sheridan College</p>
+                </div>
+
+                <!-- Grey line between the two stops -->
+                <span class="trip-line"></span>
+            </div>
+
+            <!-- ===== Buttons ===== -->
+            <div class="ride-booked-actions">
+                <a class="btn btn-primary btn-large" href="booked-ride-result.html">See details</a>
+                <a class="btn btn-secondary btn-large" href="search-results.html">Find another ride</a>
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- ===== Bottom tab bar ===== -->
+    <nav class="tab-bar">
+        <a class="tab" href="home.html">
+            <span class="tab-icon"><span class="icon icon-home"></span></span>
+            Home
+        </a>
+        <a class="tab active" href="search-results.html">
+            <span class="tab-icon"><span class="icon icon-search"></span></span>
+            Find
+        </a>
+        <a class="tab" href="post-ride.html">
+            <span class="tab-icon"><span class="icon icon-add"></span></span>
+            Post
+        </a>
+        <a class="tab" href="#">
+            <span class="tab-icon"><span class="icon icon-calendar"></span></span>
+            Activity
+        </a>
+    </nav>
+
+</body>
+</html>

@@ -8,7 +8,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="/static/css/design-system.css">
     <link rel="stylesheet" href="/static/css/main.css">
@@ -16,23 +16,33 @@
 </head>
 <body>
 
+    <!-- ===== Phone status bar (mobile only, see mobile.css) ===== -->
+    <div class="status-bar">
+        <span class="status-bar-time">9:41</span>
+        <span class="status-bar-levels">
+            <span class="icon icon-cellular"></span>
+            <span class="icon icon-wifi"></span>
+            <span class="icon icon-battery"></span>
+        </span>
+    </div>
+
     <div class="container">
 
         <!-- ===== Top bar ===== -->
-        <div class="top-bar row">
+        <div class="top-bar row search-top-bar">
             <a href="home.html">
-                <img src="/static/images/icon-back.svg" alt="">
+                <span class="icon icon-back"></span>
             </a>
             <button type="button">
-                <img src="/static/images/icon-bell.svg" alt="">
+                <span class="icon icon-bell"></span>
             </button>
         </div>
 
         <!-- ===== Search summary ===== -->
-        <div class="search-summary">
+        <div class="card card-dark search-summary">
             <div class="search-summary-route">
                 <div class="search-summary-stop">
-                    <img src="/static/images/icon-marker.svg" alt="">
+                    <span class="icon icon-marker"></span>
                     Lakeside Apartment
                 </div>
                 <div class="search-summary-stop">
@@ -54,29 +64,27 @@
 
             <div>
 
-                <!-- ===== Ride 1 ===== -->
+                <!-- ===== Ride 1 (recommended: lime button) ===== -->
                 <div class="card search-ride">
                     <div class="row search-ride-main">
-                        <p>7:45 → 8:20 AM</p>
-                        <p class="search-price">$10<span class="small-text">/ seat</span></p>
+                        <p>7:45 AM</p>
+                        <p class="search-price">$10<span>/ seat</span></p>
                     </div>
                     <div class="search-ride-route">
-                        <img src="/static/images/icon-marker.svg" alt="">
+                        <span class="icon icon-marker marker-small"></span>
                         Lakeside Apartment
                         <span class="search-arrow">→</span>
-                        <span class="marker-square search-ride-square"></span>
+                        <span class="marker-square marker-square-small"></span>
                         Sheridan College
                     </div>
+                    <div class="search-driver">
+                        <span class="search-avatar"><span class="icon icon-profile"></span></span>
+                        Jason
+                        <img src="/static/images/icon-verified.svg" alt="">
+                        <span class="search-rating"><span class="icon icon-star-small"></span>4.8</span>
+                    </div>
                     <div class="row search-ride-bottom">
-                        <div>
-                            <div class="search-driver">
-                                <img src="/static/images/icon-profile.svg" alt="">
-                                Jason
-                                <img src="/static/images/icon-verified.svg" alt="">
-                                <span class="search-rating"><img src="/static/images/icon-star-small.svg" alt="">4.8</span>
-                            </div>
-                            <p class="tag search-seats">3 seats left</p>
-                        </div>
+                        <p class="tag tag-gray search-seats">3 seats available</p>
                         <a class="btn btn-primary" href="confirm-ride.html">Join trip</a>
                     </div>
                 </div>
@@ -84,81 +92,75 @@
                 <!-- ===== Ride 2 ===== -->
                 <div class="card search-ride">
                     <div class="row search-ride-main">
-                        <p>8:00 → 8:35 AM</p>
-                        <p class="search-price">$12<span class="small-text">/ seat</span></p>
+                        <p>8:00 AM</p>
+                        <p class="search-price">$12<span>/ seat</span></p>
                     </div>
                     <div class="search-ride-route">
-                        <img src="/static/images/icon-marker.svg" alt="">
+                        <span class="icon icon-marker marker-small"></span>
                         Oakville GO Station
                         <span class="search-arrow">→</span>
-                        <span class="marker-square search-ride-square"></span>
+                        <span class="marker-square marker-square-small"></span>
                         Sheridan College
                     </div>
+                    <div class="search-driver">
+                        <span class="search-avatar"><span class="icon icon-profile"></span></span>
+                        Steven
+                        <img src="/static/images/icon-verified.svg" alt="">
+                        <span class="search-rating"><span class="icon icon-star-small"></span>4.9</span>
+                    </div>
                     <div class="row search-ride-bottom">
-                        <div>
-                            <div class="search-driver">
-                                <img src="/static/images/icon-profile.svg" alt="">
-                                Steven
-                                <img src="/static/images/icon-verified.svg" alt="">
-                                <span class="search-rating"><img src="/static/images/icon-star-small.svg" alt="">4.9</span>
-                            </div>
-                            <p class="tag search-seats">2 seats left</p>
-                        </div>
-                        <a class="btn btn-primary" href="confirm-ride.html">Join trip</a>
+                        <p class="tag tag-gray search-seats">2 seats available</p>
+                        <a class="btn btn-secondary" href="confirm-ride.html">Join trip</a>
                     </div>
                 </div>
 
                 <!-- ===== Ride 3 ===== -->
                 <div class="card search-ride">
                     <div class="row search-ride-main">
-                        <p>8:10 → 8:40 AM</p>
-                        <p class="search-price">$11<span class="small-text">/ seat</span></p>
+                        <p>8:10 AM</p>
+                        <p class="search-price">$11<span>/ seat</span></p>
                     </div>
                     <div class="search-ride-route">
-                        <img src="/static/images/icon-marker.svg" alt="">
+                        <span class="icon icon-marker marker-small"></span>
                         Kerr St &amp; Speers Rd
                         <span class="search-arrow">→</span>
-                        <span class="marker-square search-ride-square"></span>
+                        <span class="marker-square marker-square-small"></span>
                         Sheridan College
                     </div>
+                    <div class="search-driver">
+                        <span class="search-avatar"><span class="icon icon-profile"></span></span>
+                        Amanda Liu
+                        <img src="/static/images/icon-verified.svg" alt="">
+                        <span class="search-rating"><span class="icon icon-star-small"></span>5.0</span>
+                    </div>
                     <div class="row search-ride-bottom">
-                        <div>
-                            <div class="search-driver">
-                                <img src="/static/images/icon-profile.svg" alt="">
-                                Amanda Liu
-                                <img src="/static/images/icon-verified.svg" alt="">
-                                <span class="search-rating"><img src="/static/images/icon-star-small.svg" alt="">5.0</span>
-                            </div>
-                            <p class="tag search-seats search-seats-low">1 seat left</p>
-                        </div>
-                        <a class="btn btn-primary" href="confirm-ride.html">Join trip</a>
+                        <p class="tag tag-purple search-seats">1 seat available</p>
+                        <a class="btn btn-secondary" href="confirm-ride.html">Join trip</a>
                     </div>
                 </div>
 
                 <!-- ===== Ride 4 ===== -->
                 <div class="card search-ride">
                     <div class="row search-ride-main">
-                        <p>8:30 → 9:05 AM</p>
-                        <p class="search-price">$9<span class="small-text">/ seat</span></p>
+                        <p>8:30 AM</p>
+                        <p class="search-price">$9<span>/ seat</span></p>
                     </div>
                     <div class="search-ride-route">
-                        <img src="/static/images/icon-marker.svg" alt="">
+                        <span class="icon icon-marker marker-small"></span>
                         Bronte Village
                         <span class="search-arrow">→</span>
-                        <span class="marker-square search-ride-square"></span>
+                        <span class="marker-square marker-square-small"></span>
                         Sheridan College
                     </div>
+                    <div class="search-driver">
+                        <span class="search-avatar"><span class="icon icon-profile"></span></span>
+                        Mark
+                        <img src="/static/images/icon-verified.svg" alt="">
+                        <span class="search-rating"><span class="icon icon-star-small"></span>4.7</span>
+                    </div>
                     <div class="row search-ride-bottom">
-                        <div>
-                            <div class="search-driver">
-                                <img src="/static/images/icon-profile.svg" alt="">
-                                Mark
-                                <img src="/static/images/icon-verified.svg" alt="">
-                                <span class="search-rating"><img src="/static/images/icon-star-small.svg" alt="">4.7</span>
-                            </div>
-                            <p class="tag search-seats">3 seats left</p>
-                        </div>
-                        <a class="btn btn-primary" href="confirm-ride.html">Join trip</a>
+                        <p class="tag tag-gray search-seats">3 seats available</p>
+                        <a class="btn btn-secondary" href="confirm-ride.html">Join trip</a>
                     </div>
                 </div>
 
@@ -170,19 +172,19 @@
     <!-- ===== Bottom tab bar ===== -->
     <nav class="tab-bar">
         <a class="tab" href="home.html">
-            <span class="tab-icon"><img src="/static/images/icon-home.svg" alt=""></span>
+            <span class="tab-icon"><span class="icon icon-home"></span></span>
             Home
         </a>
         <a class="tab active" href="search-results.html">
-            <span class="tab-icon"><img src="/static/images/icon-search-active.svg" alt=""></span>
+            <span class="tab-icon"><span class="icon icon-search"></span></span>
             Find
         </a>
         <a class="tab" href="post-ride.html">
-            <span class="tab-icon"><img src="/static/images/icon-add.svg" alt=""></span>
+            <span class="tab-icon"><span class="icon icon-add"></span></span>
             Post
         </a>
         <a class="tab" href="#">
-            <span class="tab-icon"><img src="/static/images/icon-activity.svg" alt=""></span>
+            <span class="tab-icon"><span class="icon icon-calendar"></span></span>
             Activity
         </a>
     </nav>

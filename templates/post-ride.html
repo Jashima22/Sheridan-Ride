@@ -16,16 +16,26 @@
 </head>
 <body>
 
+    <!-- ===== Phone status bar (mobile only, see mobile.css) ===== -->
+    <div class="status-bar">
+        <span class="status-bar-time">9:41</span>
+        <span class="status-bar-levels">
+            <span class="icon icon-cellular"></span>
+            <span class="icon icon-wifi"></span>
+            <span class="icon icon-battery"></span>
+        </span>
+    </div>
+
     <div class="container page-with-actions">
 
         <main>
 
-            <h1 class="page-title post-title">Post a ride</h1>
+            <h1 class="title-large post-title">Post a ride</h1>
 
             <!-- ===== Route card ===== -->
-            <div class="route-input">
+            <div class="card card-dark route-card route-input">
                 <div class="stop">
-                    <img class="stop-marker" src="/static/images/icon-marker.svg" alt="">
+                    <span class="icon icon-marker stop-marker"></span>
                     <div>
                         <p class="stop-name">Sheridan College</p>
                         <p class="small-text">7899 McLaughlin Rd, Brampton</p>
@@ -44,7 +54,7 @@
                 <div class="route-divider">
                     <span class="route-line"></span>
                     <button class="swap-btn" type="button">
-                        <img src="/static/images/icon-refresh.svg" alt="">
+                        <span class="icon icon-refresh"></span>
                     </button>
                 </div>
             </div>
@@ -52,18 +62,18 @@
             <!-- ===== Date & Time ===== -->
             <div class="field-row">
                 <button class="field" type="button">
-                    <img src="/static/images/icon-calendar.svg" alt="">
+                    <span class="icon icon-calendar"></span>
                     Oct 24, 2026
                 </button>
                 <button class="field" type="button">
-                    <img src="/static/images/icon-clock.svg" alt="">
+                    <span class="icon icon-clock"></span>
                     08:00 AM
                 </button>
             </div>
 
             <!-- ===== Seats ===== -->
             <div class="row post-seats">
-                <p class="label">Seats</p>
+                <p class="list-label">Seats</p>
                 <div class="stepper">
                     <button class="circle-btn" type="button">−</button>
                     <span class="stepper-number">1</span>
@@ -76,13 +86,11 @@
             <!-- ===== Price ===== -->
             <div class="row">
                 <div>
-                    <p class="label">Price per seat</p>
-                    <p class="small-text">Set by distance · 38 km</p>
+                    <p class="list-label">Price per seat</p>
+                    <p class="list-hint">Set by distance · 38 km</p>
                 </div>
                 <p class="post-price">$12</p>
             </div>
-
-            <p class="tag tag-purple post-tip">Tip: similar rides on this route cost $10–14 per seat.</p>
 
             <div class="bottom-actions">
                 <a class="btn btn-primary btn-large" href="post-ride-details.html">Confirm</a>
@@ -95,19 +103,19 @@
     <!-- ===== Bottom tab bar ===== -->
     <nav class="tab-bar">
         <a class="tab" href="home.html">
-            <span class="tab-icon"><img src="/static/images/icon-home.svg" alt=""></span>
+            <span class="tab-icon"><span class="icon icon-home"></span></span>
             Home
         </a>
         <a class="tab" href="search-results.html">
-            <span class="tab-icon"><img src="/static/images/icon-search.svg" alt=""></span>
+            <span class="tab-icon"><span class="icon icon-search"></span></span>
             Find
         </a>
         <a class="tab active" href="post-ride.html">
-            <span class="tab-icon"><img src="/static/images/icon-add-active.svg" alt=""></span>
+            <span class="tab-icon"><span class="icon icon-add"></span></span>
             Post
         </a>
         <a class="tab" href="#">
-            <span class="tab-icon"><img src="/static/images/icon-activity.svg" alt=""></span>
+            <span class="tab-icon"><span class="icon icon-calendar"></span></span>
             Activity
         </a>
     </nav>

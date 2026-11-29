@@ -1,7 +1,6 @@
 /* =============================================
    Sheridan Ride - Page styles
-   Only things used on one page live here.
-   Shared parts (cards, buttons, icons...) are in design-system.css
+   One section per page
    ============================================= */
 
 
@@ -39,26 +38,21 @@
     font-size: 14px;
     line-height: 1.4; /* Buttons don't take line-height from the page */
     white-space: nowrap;
-    color: #3a2706;
-    background-color: #ffffff;
-    border: 1px solid #e8e1cc;
+    color: var(--brown);
+    background-color: var(--white);
+    border: 1px solid var(--beige);
     border-radius: 999px;
 }
 
-/* 16px icon box, icon centered */
-.home-chip-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 16px;
-    height: 16px;
+.home-chip .icon-location {
+    margin: 0 2px;
 }
 
 /* Same house as the Home tab, smaller and dark */
 .home-chip-house {
     width: 15px;
     height: 15px;
-    background-color: #2d264b;
+    background-color: var(--navy);
 }
 
 /* ===== Map ===== */
@@ -67,6 +61,36 @@
     width: 100%;
     height: auto; /* Keep ratio so the whole route shows */
     border-radius: 16px;
+}
+
+@media (min-width: 600px) {
+    .home-header {
+        margin-bottom: 24px;
+    }
+
+    .home-header .page-title {
+        font-size: 35px;
+        font-weight: 700;
+    }
+
+    .page-title-name {
+        display: block;
+    }
+
+    .home-search-btn {
+        font-size: 16px;
+    }
+
+    .home-chips {
+        margin-bottom: 24px;
+    }
+
+    /* shorter map on web */
+    .home-map img {
+        height: 262px;
+        object-fit: cover;
+        object-position: 50% 61%;
+    }
 }
 
 
@@ -142,7 +166,7 @@
     margin-left: 4px;
     font-size: 14px;
     font-weight: 400;
-    color: #7a6a4c;
+    color: var(--light-brown);
 }
 
 /* From -> To, all in one row */
@@ -155,7 +179,7 @@
 }
 
 .search-arrow {
-    color: #7a6a4c;
+    color: var(--light-brown);
 }
 
 /* Avatar, name, badge, rating in one row */
@@ -166,19 +190,10 @@
     margin-bottom: 8px;
     padding-top: 4px;
     font-size: 14px;
-    color: #7a6a4c;
+    color: var(--light-brown);
 }
 
-/* 11px box, 10px icon centered */
-.search-avatar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 11px;
-    height: 11px;
-}
-
-.search-avatar .icon {
+.search-driver .icon-profile {
     width: 10px;
     height: 10px;
 }
@@ -198,6 +213,46 @@
 .search-seats {
     padding: 4px 12px;
     font-weight: 600;
+}
+
+@media (min-width: 600px) {
+    .search-summary {
+        margin-bottom: 24px;
+    }
+
+    .search-summary-route {
+        font-size: 16px;
+    }
+
+    .search-summary-stop {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .search-summary-stop .icon,
+    .search-summary-square {
+        margin: 0 2px;
+    }
+
+    .search-summary-when .small-text {
+        font-size: 14px;
+    }
+
+    .search-title {
+        margin-bottom: 24px;
+    }
+
+    /* 2 columns */
+    .search-rides {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+    }
+
+    .search-ride {
+        margin-bottom: 0;
+    }
 }
 
 
@@ -222,15 +277,15 @@
     width: 100%;
 }
 
-/* White round button on top of the map */
+/* White round button on top of the map, under the status bar */
 .map-btn {
     position: absolute;
-    top: 20px;
+    top: 66px;
     width: 40px;
     height: 40px;
     line-height: 40px;
     text-align: center;
-    background-color: #ffffff;
+    background-color: var(--white);
     border: none;
     border-radius: 50%;
     box-shadow: 0 2px 6px rgba(59, 38, 5, 0.15);
@@ -251,7 +306,7 @@
     position: relative;
     margin-top: -93px;
     padding: 8px 24px 104px; /* Bottom space for the tab bar */
-    background-color: #ffffff;
+    background-color: var(--white);
     border-radius: 24px 24px 0 0;
     box-shadow: 0 -4px 16px rgba(59, 38, 5, 0.1);
 }
@@ -260,7 +315,7 @@
     width: 36px;
     height: 4px;
     margin: 0 auto 12px;
-    background-color: #e8e1cc;
+    background-color: var(--beige);
     border-radius: 2px;
 }
 
@@ -279,7 +334,7 @@
     gap: 4px;
     margin-bottom: 12px;
     font-size: 14px;
-    color: #7a6a4c;
+    color: var(--light-brown);
 }
 
 .confirm-meta img {
@@ -304,7 +359,62 @@
 
 .confirm-change {
     font-size: 13px;
-    color: #7a6a4c;
+    color: var(--light-brown);
+}
+
+@media (min-width: 600px) {
+    .confirm-page {
+        position: relative;
+        max-width: 836px;
+        padding: 48px 24px;
+    }
+
+    .confirm-map {
+        height: 748px;
+        overflow: hidden;
+        background-color: var(--map-bg);
+        border-radius: 16px;
+    }
+
+    .confirm-map img {
+        height: 100%;
+        object-fit: cover;
+        object-position: left top;
+    }
+
+    /* no round buttons on web (back arrow is .web-back) */
+    .map-btn {
+        display: none;
+    }
+
+    /* panel sits on top of the map */
+    .confirm-panel {
+        position: absolute;
+        top: 72px;
+        left: 48px;
+        width: 380px;
+        margin: 0;
+        padding: 24px;
+        border: 1px solid var(--beige);
+        border-radius: 16px;
+        box-shadow: 0 4px 12px rgba(59, 38, 5, 0.08);
+    }
+
+    .grabber {
+        display: none;
+    }
+
+    .confirm-headline,
+    .confirm-meta,
+    .confirm-panel .route-card,
+    .confirm-seats,
+    .confirm-payment {
+        margin-bottom: 16px;
+    }
+
+    .confirm-change {
+        color: var(--brown);
+    }
 }
 
 
@@ -336,7 +446,7 @@
     width: 56px;
     height: 56px;
     margin: 0 auto 16px;
-    background-color: #eeebfc;
+    background-color: var(--light-purple);
     border-radius: 50%;
 }
 
@@ -344,7 +454,7 @@
 .ride-booked-tick {
     width: 25px;
     height: 25px;
-    background-color: #5b4fb5;
+    background-color: var(--purple);
 }
 
 .ride-booked-title {
@@ -356,7 +466,7 @@
 
 .ride-booked-subtitle {
     font-size: 14px;
-    color: #7a6a4c;
+    color: var(--light-brown);
 }
 
 /* ===== Trip (uses .card .trip-card, light border) ===== */
@@ -387,6 +497,21 @@
 
 .ride-booked-actions .btn-primary {
     margin-bottom: 12px;
+}
+
+@media (min-width: 600px) {
+    .ride-booked {
+        width: 100%;
+        max-width: 400px;
+        min-height: calc(100vh - 64px);
+        margin: 0 auto;
+        padding-bottom: 0;
+    }
+
+    .ride-booked-page {
+        padding-top: 0;
+        padding-bottom: 0;
+    }
 }
 
 
@@ -436,7 +561,7 @@
 
 .booked-car {
     font-size: 13px;
-    color: #7a6a4c;
+    color: var(--light-brown);
 }
 
 .booked-driver-actions {
@@ -449,8 +574,8 @@
     padding: 4px 8px;
     font-size: 14px;
     font-weight: 600;
-    background-color: #ffffff;
-    border: 1px solid #e8e1cc;
+    background-color: var(--white);
+    border: 1px solid var(--beige);
     border-radius: 8px;
 }
 
@@ -472,7 +597,7 @@
     align-items: center;
     gap: 12px;
     font-size: 14px;
-    color: #7a6a4c;
+    color: var(--light-brown);
 }
 
 .booked-rider-avatars {
@@ -487,8 +612,8 @@
     width: 22px;
     height: 22px;
     margin-right: -6px;
-    background-color: #f2f2f2;
-    border: 2px solid #ffffff;
+    background-color: var(--grey);
+    border: 2px solid var(--white);
     border-radius: 50%;
 }
 
@@ -504,6 +629,17 @@
 /* Cancel booking link (uses .bottom-actions .text-links), a bit lower than other pages */
 .booked-cancel {
     bottom: 113px;
+}
+
+@media (min-width: 600px) {
+    .booked-avatar {
+        width: 30px;
+        height: 30px;
+    }
+
+    .booked-cancel {
+        bottom: 48px;
+    }
 }
 
 
@@ -524,13 +660,20 @@
 .post-divider {
     height: 1px;
     margin: 16px 0;
-    background-color: #e8e1cc;
+    background-color: var(--beige);
     border: none;
 }
 
 .post-price {
     font-size: 16px;
     font-weight: 600;
+}
+
+@media (min-width: 600px) {
+    /* no line on web */
+    .post-divider {
+        background-color: transparent;
+    }
 }
 
 
@@ -549,7 +692,7 @@
 }
 
 .details-requests {
-    color: #7a6a4c;
+    color: var(--light-brown);
 }
 
 /* Pickup name centered next to the Route button */
@@ -559,6 +702,19 @@
 
 .details-post-btn {
     margin-bottom: 16px;
+}
+
+@media (min-width: 600px) {
+    /* seats row goes under the trip card */
+    .details-page {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .details-seats {
+        order: 1;
+        margin-bottom: 0;
+    }
 }
 
 
@@ -585,7 +741,7 @@
 }
 
 .trips-card-date {
-    color: #7a6a4c;
+    color: var(--light-brown);
 }
 
 /* From / To, one under the other */
@@ -623,4 +779,37 @@
 
 .trips-card .btn {
     font-weight: 700;
+}
+
+@media (min-width: 600px) {
+    /* toast in the middle, back arrow on the left */
+    .top-bar-toast {
+        top: 75px;
+        right: 0;
+        left: 0;
+        width: auto;
+        height: 38px;
+        justify-content: center;
+    }
+
+    .top-bar-toast a {
+        position: absolute;
+        top: 7px;
+        left: 24px;
+    }
+
+    .trips-title {
+        margin-bottom: 24px;
+    }
+
+    /* 2 columns */
+    .trips-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+    }
+
+    .trips-card {
+        margin-bottom: 0;
+    }
 }

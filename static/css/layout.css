@@ -1,0 +1,332 @@
+/* =============================================
+   Sheridan Ride - Layout
+   Container, status bar, tab bar, top nav, back arrows
+   ============================================= */
+
+
+/* ===== Container ===== */
+.container {
+    max-width: 788px;
+    margin: 0 auto;
+    padding: 64px 24px 120px; /* space for status bar and tab bar */
+}
+
+/* Pages with buttons stuck at the bottom */
+.page-with-actions {
+    padding-bottom: 230px;
+}
+
+.bottom-actions {
+    position: fixed;
+    left: 24px;
+    right: 24px;
+    bottom: 120px; /* above the tab bar */
+    max-width: 740px;
+    margin: 0 auto;
+}
+
+@media (min-width: 600px) {
+    .container {
+        max-width: 836px;
+        padding: 48px 24px;
+    }
+
+    .page-with-actions {
+        padding-bottom: 120px;
+    }
+
+    .bottom-actions {
+        bottom: 48px;
+        max-width: 788px;
+    }
+}
+
+
+/* ===== Phone status bar (mobile only) ===== */
+.status-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 45%;
+    padding: 21px 24px 19px;
+}
+
+.status-bar-time,
+.status-bar-levels {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    height: 22px;
+}
+
+.status-bar-time {
+    padding-top: 1.5px;
+    font-family: -apple-system, "SF Pro Text", "SF Pro", system-ui, sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 22px;
+    color: var(--black);
+}
+
+.status-bar-levels {
+    gap: 7px;
+    padding: 1px 1px 0 0;
+}
+
+@media (min-width: 600px) {
+    .status-bar {
+        display: none;
+    }
+}
+
+
+/* ===== Top bar (back + bell) ===== */
+.top-bar {
+    height: 44px;
+    margin-bottom: 16px;
+}
+
+.top-bar a,
+.top-bar button {
+    width: 24px;
+    height: 24px;
+    line-height: 24px;
+    text-align: center;
+    background: none;
+    border: none;
+}
+
+/* web: only the back arrow, top left */
+@media (min-width: 600px) {
+    .top-bar {
+        position: absolute;
+        top: 82px;
+        left: 24px;
+        width: 30px;
+        height: 24px;
+        margin: 0;
+    }
+
+    .top-bar a {
+        width: 30px;
+    }
+
+    .top-bar button {
+        display: none;
+    }
+
+    .top-bar .icon-back {
+        width: 22px;
+        height: 12px;
+    }
+}
+
+
+/* ===== Back arrow (web only) ===== */
+.web-back {
+    display: none;
+}
+
+@media (min-width: 600px) {
+    .web-back {
+        position: absolute;
+        top: 82px;
+        left: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 24px;
+    }
+
+    .web-back .icon-back {
+        width: 22px;
+        height: 12px;
+    }
+}
+
+
+/* ===== Tab bar (mobile only) ===== */
+.tab-bar {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    display: flex;
+    width: 289px;
+    height: 62px;
+    padding: 4px;
+    background-color: rgba(255, 255, 255, 0.82);
+    border: 0.5px solid var(--beige);
+    border-radius: 31px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(10px);
+}
+
+.tab {
+    flex: 1;
+    padding-top: 9px;
+    font-size: 10px;
+    text-align: center;
+    color: var(--light-brown);
+    text-decoration: none;
+    border-radius: 27px;
+}
+
+.tab.active {
+    color: var(--brown);
+    background-color: var(--lime);
+}
+
+/* icon above the text */
+.tab .icon {
+    display: block;
+    margin: 0 auto 3px;
+    background-color: var(--light-brown);
+}
+
+.tab .icon-add {
+    margin: 2px auto 5px;
+}
+
+.tab.active .icon {
+    background-color: var(--brown);
+}
+
+.tab .icon-calendar {
+    width: 18px;
+    height: 18px;
+    margin: 1px auto 3px;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+}
+
+@media (min-width: 600px) {
+    .tab-bar {
+        display: none;
+    }
+}
+
+
+/* ===== Top nav (web only) ===== */
+.top-nav {
+    display: none;
+}
+
+@media (min-width: 600px) {
+    .top-nav {
+        display: flex;
+        align-items: center;
+        height: 64px;
+        background-color: var(--white);
+        border-bottom: 1px solid var(--beige);
+    }
+
+    /* same width on both sides so the links stay in the middle */
+    .top-nav-logo,
+    .top-nav-actions {
+        flex: 1;
+        display: flex;
+        align-items: center;
+    }
+
+    .top-nav-logo {
+        padding-left: 24px;
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--brown);
+        text-decoration: none;
+    }
+
+    .top-nav-links {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .top-nav-link {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 8px 12px;
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--light-brown);
+        text-decoration: none;
+        border-radius: 999px;
+    }
+
+    .top-nav-link.active {
+        color: var(--brown);
+        background-color: var(--lime);
+    }
+
+    .top-nav-link .icon {
+        background-color: var(--light-brown);
+    }
+
+    .top-nav-link.active .icon {
+        background-color: var(--brown);
+    }
+
+    .top-nav-link .icon-home {
+        width: 16px;
+        height: 16px;
+        margin: 0 2px;
+    }
+
+    .top-nav-link .icon-search {
+        width: 18px;
+        height: 18px;
+        margin: 0 1px;
+    }
+
+    .top-nav-link .icon-add {
+        width: 14px;
+        height: 14px;
+        margin: 0 3px;
+    }
+
+    .top-nav-link .icon-calendar {
+        width: 18px;
+        height: 18px;
+        margin: 0 1px;
+        -webkit-mask-size: 100% 100%;
+        mask-size: 100% 100%;
+    }
+
+    .top-nav-actions {
+        justify-content: flex-end;
+        gap: 16px;
+        padding-right: 24px;
+    }
+
+    .top-nav-bell {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        background: none;
+        border: none;
+    }
+
+    /* purple circle with the first letter */
+    .top-nav-avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--purple);
+        background-color: var(--lavender);
+        border-radius: 50%;
+    }
+}

@@ -11,12 +11,46 @@
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="/static/css/design-system.css">
-    <link rel="stylesheet" href="/static/css/main.css">
-    <link rel="stylesheet" href="/static/css/mobile.css">
+    <link rel="stylesheet" href="/static/css/layout.css">
+    <link rel="stylesheet" href="/static/css/pages.css">
 </head>
 <body>
 
-    <!-- ===== Phone status bar (mobile only, see mobile.css) ===== -->
+    <!-- ===== Top nav (web only, see layout.css) ===== -->
+    <nav class="top-nav">
+        <a class="top-nav-logo" href="home.html">Sheridan Ride</a>
+        <div class="top-nav-links">
+            <a class="top-nav-link" href="home.html">
+                <span class="icon icon-home"></span>
+                Home
+            </a>
+            <a class="top-nav-link active" href="search-results.html">
+                <span class="icon icon-search"></span>
+                Find
+            </a>
+            <a class="top-nav-link" href="post-ride.html">
+                <span class="icon icon-add"></span>
+                Post
+            </a>
+            <a class="top-nav-link" href="#">
+                <span class="icon icon-calendar"></span>
+                Activity
+            </a>
+        </div>
+        <div class="top-nav-actions">
+            <button class="top-nav-bell" type="button" aria-label="Notifications">
+                <span class="icon icon-bell"></span>
+            </button>
+            <span class="top-nav-avatar">A</span>
+        </div>
+    </nav>
+
+    <!-- ===== Back arrow (web only, see layout.css) ===== -->
+    <a class="web-back" href="confirm-ride.html" aria-label="Back">
+        <span class="icon icon-back"></span>
+    </a>
+
+    <!-- ===== Phone status bar (mobile only, see layout.css) ===== -->
     <div class="status-bar">
         <span class="status-bar-time">9:41</span>
         <span class="status-bar-levels">
@@ -26,7 +60,7 @@
         </span>
     </div>
 
-    <div class="container">
+    <div class="container ride-booked-page">
 
         <main class="ride-booked">
 
@@ -75,19 +109,19 @@
     <!-- ===== Bottom tab bar ===== -->
     <nav class="tab-bar">
         <a class="tab" href="home.html">
-            <span class="tab-icon"><span class="icon icon-home"></span></span>
+            <span class="icon icon-home"></span>
             Home
         </a>
         <a class="tab active" href="search-results.html">
-            <span class="tab-icon"><span class="icon icon-search"></span></span>
+            <span class="icon icon-search"></span>
             Find
         </a>
         <a class="tab" href="post-ride.html">
-            <span class="tab-icon"><span class="icon icon-add"></span></span>
+            <span class="icon icon-add"></span>
             Post
         </a>
         <a class="tab" href="#">
-            <span class="tab-icon"><span class="icon icon-calendar"></span></span>
+            <span class="icon icon-calendar"></span>
             Activity
         </a>
     </nav>

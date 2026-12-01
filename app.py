@@ -17,14 +17,22 @@ def get_db_connection():
         user=os.getenv("MYSQL_USER"),
         password=os.getenv("MYSQL_PASSWORD"),
         database=os.getenv("MYSQL_DB"),
-        port=int(os.getenv("MYSQL_PORT", "8889"))
+        port=int(os.getenv("MYSQL_PORT"))
     )
 
 
 # HOME
 @app.route("/")
 def home():
-    return render_template("home.html")
+    isLoggedIn = True  # Replace with actual login check
+    isDriver = True  # Replace with actual driver check
+
+    if (isLoggedIn and isDriver):
+        return render_template("post-ride.html")
+    elif (isLoggedIn and not isDriver):
+        return render_template("home.html")
+    else:
+        return render_template("login.html")
 
 
 # PASSENGER ROUTES
@@ -51,12 +59,31 @@ def p_confirmed_rides():
 
 # DRIVER ROUTES
 
-@app.route("/driver/post-ride", methods=["GET", "POST"])
+@app.route("/driver/post-ride", methods=["POST"])
 def d_post_rides():
     if request.method == "POST":
-        return "Ride submitted"
+        #receive post vars
+        start = request.form["start"]
+        end = request.form["end"]
+        date = request.form["date"]
+        time = request.form["time"]
+        seats = request.form["seats"]
 
-    return "Driver - Post a Ride"
+        conn = get_db_connection()
+        cursor = conn.cursor()
+    
+        cursor.execute('''
+                    INSERT INTO `rides` 
+                    (`ride_id`, `driver_id`, `pickup_location`, `dropoff_location`, `ride_date`, `ride_time`, `total_seats`, `available_seats`, `price_per_seat`) 
+                    VALUES (%s, '2', %s, %s, %s, %s, %s, '3', '12');''', 
+                    (None,start, end, date, time, seats)
+                    )
+        conn.commit()
+    
+        cursor.close()
+        conn.close()
+
+    return render_template("post-ride-details.html", start=start, end=end, date=date, time=time, seats=seats)
 
 
 @app.route("/driver/ride/<int:ride_id>")

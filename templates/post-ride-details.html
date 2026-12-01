@@ -75,26 +75,26 @@
                     <span class="icon icon-tick"></span>
                     Accepting requests
                 </p>
-                <p class="title-large">8:00 AM</p>
+                <p class="title-large">{{time}}</p>
                 <p class="ride-header-date">
                     <span class="icon icon-calendar"></span>
-                    Saturday, Oct 24 · in 2 days
+                    {{ date }} · in 2 days
                 </p>
             </div>
 
             <!-- ===== Seats ===== -->
             <div class="row details-seats">
-                <p class="details-seats-main">1 seat · $12 each</p>
+                <p class="details-seats-main">{{seats}} seat · $12 each</p>
                 <p class="details-requests">0 requests</p>
             </div>
 
             <!-- ===== Trip ===== -->
             <div class="card card-dark trip-card details-trip">
                 <div class="stop">
-                    <p class="stop-time">8:00</p>
+                    <p class="stop-time">{{ time }}</p>
                     <span class="icon icon-marker stop-marker"></span>
                     <div class="row stop-body">
-                        <p class="trip-place">Sheridan College</p>
+                        <p class="trip-place">{{ start }}</p>
                         <a class="btn btn-secondary" href="#">Route</a>
                     </div>
                 </div>
@@ -102,7 +102,7 @@
                 <div class="stop">
                     <p class="stop-time">9:00</p>
                     <span class="marker-square stop-square"></span>
-                    <p class="trip-place">Downtown Toronto</p>
+                    <p class="trip-place">{{ end }}</p>
                 </div>
 
                 <!-- Grey line between the two stops -->

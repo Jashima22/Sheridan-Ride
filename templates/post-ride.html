@@ -64,8 +64,7 @@
 
         <main>
 
-            <h1 class="title-large post-title">Post a ride</h1>
-            <form action="/driver/post-ride" method="POST">
+            <!-- <form action="/driver/post-ride" method="POST">
                 <select name="start">
                     <option value="Trafalgar GO">Trafalgar GO</option>
                     <option value="Trafalgar Mall">Trafalgar Mall</option>
@@ -81,71 +80,78 @@
                 <input type="number" name="seats" placeholder="Seats" />
 
                 <input type="submit" />
+            </form> -->
+
+            <h1 class="title-large post-title">Post a ride</h1>
+            <form action="/driver/post-ride" method="POST">
+
+                <!-- ===== Route card ===== -->
+                <div class="card card-dark route-card route-input">
+                    <div class="stop post-stop">
+                        <span class="icon icon-marker stop-marker"></span>
+                        <select class="stop-name post-select" name="start">
+                            <option value="Trafalgar GO">Trafalgar GO</option>
+                            <option value="Trafalgar Mall">Trafalgar Mall</option>
+                        </select>
+                    </div>
+
+                    <div class="stop post-stop">
+                        <span class="marker-square stop-square"></span>
+                        <select class="stop-name post-select" name="end">
+                            <option value="Sheridan GO">Sheridan GO</option>
+                            <option value="Bronte Mall">Bronte Mall</option>
+                        </select>
+                    </div>
+
+                    <!-- Divider line + swap button -->
+                    <div class="route-divider">
+                        <span class="route-line"></span>
+                        <button class="swap-btn" type="button">
+                            <span class="icon icon-refresh"></span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ===== Date & Time ===== -->
+                <div class="field-row">
+                    <div class="field">
+                        <span class="icon icon-calendar"></span>
+                        <input class="post-input" type="date" name="date">
+                    </div>
+                    <div class="field">
+                        <span class="icon icon-clock"></span>
+                        <input class="post-input" type="time" name="time">
+                    </div>
+                </div>
+
+                <!-- ===== Seats ===== -->
+                <div class="row post-seats">
+                    <p class="list-label">Seats</p>
+                    <div class="stepper">
+                        <button class="circle-btn" type="button">−</button>
+                        <span class="stepper-number">1</span>
+                        <button class="circle-btn" type="button">+</button>
+                    </div>
+                </div>
+                <!-- the stepper doesn't work yet, so always send 1 seat -->
+                <input type="hidden" name="seats" value="1">
+
+                <hr class="post-divider">
+
+                <!-- ===== Price ===== -->
+                <div class="row">
+                    <div>
+                        <p class="list-label">Price per seat</p>
+                        <p class="list-hint">Set by distance · 38 km</p>
+                    </div>
+                    <p class="post-price">$12</p>
+                </div>
+
+                <div class="bottom-actions">
+                    <button class="btn btn-primary btn-large" type="submit">Confirm</button>
+                </div>
+
             </form>
-
-            <!-- ===== Route card ===== -->
-            <div class="card card-dark route-card route-input">
-                <div class="stop">
-                    <span class="icon icon-marker stop-marker"></span>
-                    <div>
-                        <p class="stop-name">Sheridan College</p>
-                        <p class="small-text">7899 McLaughlin Rd, Brampton</p>
-                    </div>
-                </div>
-
-                <div class="stop">
-                    <span class="marker-square stop-square"></span>
-                    <div>
-                        <p class="stop-name">Downtown Toronto</p>
-                        <p class="small-text">Union Station</p>
-                    </div>
-                </div>
-
-                <!-- Divider line + swap button -->
-                <div class="route-divider">
-                    <span class="route-line"></span>
-                    <button class="swap-btn" type="button">
-                        <span class="icon icon-refresh"></span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- ===== Date & Time ===== -->
-            <div class="field-row">
-                <button class="field" type="button">
-                    <span class="icon icon-calendar"></span>
-                    Oct 24, 2026
-                </button>
-                <button class="field" type="button">
-                    <span class="icon icon-clock"></span>
-                    {{ start }}
-                </button>
-            </div>
-
-            <!-- ===== Seats ===== -->
-            <div class="row post-seats">
-                <p class="list-label">Seats</p>
-                <div class="stepper">
-                    <button class="circle-btn" type="button">−</button>
-                    <span class="stepper-number">1</span>
-                    <button class="circle-btn" type="button">+</button>
-                </div>
-            </div>
-
-            <hr class="post-divider">
-
-            <!-- ===== Price ===== -->
-            <div class="row">
-                <div>
-                    <p class="list-label">Price per seat</p>
-                    <p class="list-hint">Set by distance · 38 km</p>
-                </div>
-                <p class="post-price">$12</p>
-            </div>
-
-            <div class="bottom-actions">
-                <button class="btn btn-primary btn-large" type="button" onclick="">Confirm</button>
-            </div>
 
         </main>
 

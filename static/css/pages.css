@@ -669,6 +669,33 @@
     font-weight: 600;
 }
 
+/* Icon and dropdown centered on the same line */
+.post-stop {
+    display: flex;
+    align-items: center;
+}
+
+/* Start / end dropdown in the route card, looks like plain text (no arrow) */
+.post-select {
+    height: 24px;
+    -webkit-appearance: none;
+    appearance: none;
+    font-family: inherit;
+    color: inherit;
+    background-color: transparent;
+    border: none;
+}
+
+/* Date / time input inside .field, no box of its own */
+.post-input {
+    flex: 1;
+    font-family: inherit;
+    font-size: 16px;
+    color: inherit;
+    background-color: transparent;
+    border: none;
+}
+
 @media (min-width: 600px) {
     /* no line on web */
     .post-divider {

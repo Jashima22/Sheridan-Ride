@@ -3,12 +3,12 @@ import os
 import mysql.connector
 
 from dotenv import load_dotenv
-from flask import Flask, redirect, request, jsonify, render_template, url_for
+from flask import Flask, redirect, request, jsonify, render_template, url_for , session,render_template_string
 
 load_dotenv()
 
 app = Flask(__name__)
-
+app.secret_key = "sheridan_ride_secret_key"
 
 # Database connection
 def get_db_connection():
@@ -24,16 +24,75 @@ def get_db_connection():
 # HOME
 @app.route("/")
 def home():
-    isLoggedIn = True  # Replace with actual login check
-    isDriver = True  # Replace with actual driver check
+    if "user_id" not in session:
+        return redirect(url_for("login"))
 
-    if (isLoggedIn and isDriver):
-        return render_template("post-ride.html")
-    elif (isLoggedIn and not isDriver):
-        return render_template("home.html")
+    # If logged in but hasn't picked a role yet, send to Screen 2
+    if "role" not in session:
+        return redirect(url_for("choose_role"))
+
+    if session["role"] == 1:
+        # Driver Dashboard (Screen 3 bottom: "Nice to see you, Zheng / Post a new ride")
+        return render_template("post-ride.html", name=session["name"])
     else:
-        return render_template("login.html")
+        # Rider Dashboard (Screen 3 top: "Nice to see you, Ashley / Search rides")
+        return render_template("home.html", name=session["name"])
 
+# LOGIN
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        email = request.form["email"]
+        password = request.form["password"]
+
+        conn = get_db_connection()
+        cursor = conn.cursor(dictionary=True)
+
+        cursor.execute(
+            "SELECT * FROM `users` WHERE `email` = %s AND `password` = %s",
+            (email, password),
+        )
+        user = cursor.fetchone()
+
+        cursor.close()
+        conn.close()
+
+        if user:
+            # User exists! Save identity in session and move to Screen 2 (Choose Role)
+            session["user_id"] = user["user_id"]
+            session["name"] = user["name"]
+            session.pop("role", None)
+            return redirect(url_for("choose_role"))
+        else:
+            return render_template("login.html", error="Invalid email or password")
+
+    return render_template("login.html")
+
+@app.route("/choose-role", methods=["GET", "POST"])
+def choose_role():
+    # Kick back to login if they haven't logged in yet
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    if request.method == "POST":
+        selected_role = int(request.form["role"])  # 1 = Driver, 0 = Rider
+        session["role"] = selected_role
+
+        # Optional: Also update their active role in the MySQL users table
+        conn = get_db_connection()
+        cursor = conn.cursor()
+        cursor.execute(
+            "UPDATE `users` SET `role` = %s WHERE `user_id` = %s",
+            (selected_role, session["user_id"]),
+        )
+        conn.commit()
+        cursor.close()
+        conn.close()
+
+        # Navigate to respective dashboard
+        return redirect(url_for("home"))
+
+    return render_template("choose-role.html", name=session.get("name"))
 
 # PASSENGER ROUTES
 
@@ -115,7 +174,6 @@ def d_cancel_ride(ride_id):
     conn = get_db_connection()
     cursor = conn.cursor()
 
-    cursor.execute("DELETE FROM `ride_bookings` WHERE `ride_id` = %s", (ride_id,))
     cursor.execute("DELETE FROM `rides` WHERE `ride_id` = %s", (ride_id,))
     conn.commit()
 
@@ -140,3 +198,21 @@ def get_users():
     conn.close()
 
     return jsonify(users)
+
+@app.route("/stops")
+def get_stops():
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    cursor.execute("SELECT * FROM stops")
+    stops = cursor.fetchall()
+
+    cursor.close()
+    conn.close()
+
+    return jsonify(stops)
+
+@app.route("/logout")
+def logout():
+    session.clear()
+    return redirect(url_for("home"))

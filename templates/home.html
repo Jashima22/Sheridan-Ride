@@ -68,14 +68,17 @@
 
                 <!-- ===== Route card ===== -->
                 <div class="card card-dark route-card route-input">
-                    <div class="stop post-stop">
+                    <div class="stop post-stop stop-search">
                         <span class="icon icon-marker stop-marker"></span>
-                        <input class="stop-name post-input" type="text" name="start" placeholder="Start">
+                        <input class="stop-name post-input" type="text" id="startInput" name="start" placeholder="Start" autocomplete="off">
+                        <!-- Stops show up here while you type (see stop-search.js) -->
+                        <div class="stop-search-list" id="startOutput"></div>
                     </div>
 
-                    <div class="stop post-stop">
+                    <div class="stop post-stop stop-search">
                         <span class="marker-square stop-square"></span>
-                        <input class="stop-name post-input" type="text" name="end" placeholder="End">
+                        <input class="stop-name post-input" type="text" id="endInput" name="end" placeholder="End" autocomplete="off">
+                        <div class="stop-search-list" id="endOutput"></div>
                     </div>
 
                     <!-- Divider line + swap button -->
@@ -149,5 +152,6 @@
         </a>
     </nav>
 
+    <script src="/static/js/stop-search.js"></script>
 </body>
 </html>

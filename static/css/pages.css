@@ -683,6 +683,7 @@
     color: inherit;
     background-color: transparent;
     border: none;
+    outline: none; /* no blue box when you click it */
 }
 
 @media (min-width: 600px) {

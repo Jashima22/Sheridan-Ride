@@ -14,7 +14,7 @@ stopInput.addEventListener("input", function() {
     const inputValue = stopInput.value.toLowerCase();
 
     const  filteredStops = stops.filter(
-        stop => stop.name.toLowerCase().includes(inputValue)
+        stop => stop.stopName.toLowerCase().includes(inputValue)
     );
 
     //clear output before adding new filtered stops
@@ -24,7 +24,7 @@ stopInput.addEventListener("input", function() {
     //add divs to output for each filtered stop
     filteredStops.forEach(stop => {
         const stopElement = document.createElement("div");
-        stopElement.textContent = stop.name;
+        stopElement.textContent = stop.stopName;
         stopOutput.appendChild(stopElement);
     });
 });

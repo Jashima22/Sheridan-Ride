@@ -3,7 +3,7 @@ import os
 import mysql.connector
 
 from dotenv import load_dotenv
-from flask import Flask, request, jsonify, render_template
+from flask import Flask, redirect, request, jsonify, render_template, url_for
 
 load_dotenv()
 
@@ -62,29 +62,67 @@ def p_confirmed_rides():
 @app.route("/driver/post-ride", methods=["POST"])
 def d_post_rides():
     if request.method == "POST":
-        #receive post vars
+     
         start = request.form["start"]
         end = request.form["end"]
         date = request.form["date"]
         time = request.form["time"]
-        seats = request.form["seats"]
+        seats = int(request.form["seats"])
 
         conn = get_db_connection()
         cursor = conn.cursor()
     
         cursor.execute('''
-                    INSERT INTO `rides` 
-                    (`ride_id`, `driver_id`, `pickup_location`, `dropoff_location`, `ride_date`, `ride_time`, `total_seats`, `available_seats`, `price_per_seat`) 
-                    VALUES (%s, '2', %s, %s, %s, %s, %s, '3', '12');''', 
-                    (None,start, end, date, time, seats)
-                    )
+                    
+        INSERT INTO `rides` 
+    (`ride_id`, `driver_id`, `pickup_location`, `dropoff_location`, `ride_date`, `ride_time`, `total_seats`, `available_seats`, `price_per_seat`, `view_status`) 
+    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s);''', 
+    (None, 2, start, end, date, time, seats, seats, 12, 0)
+)
         conn.commit()
-    
+        ride_id = cursor.lastrowid
+        print("NEW RIDE ID:", ride_id)
         cursor.close()
         conn.close()
 
-    return render_template("post-ride-details.html", start=start, end=end, date=date, time=time, seats=seats)
+    return render_template("post-ride-details.html",ride_id=ride_id, start=start, end=end, date=date, time=time, seats=seats)
 
+@app.route("/driver/publish-ride/<int:ride_id>")
+def d_publish_ride(ride_id):
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    # Change view_status 0 to 1
+    cursor.execute(
+        "UPDATE `rides` SET `view_status` = 1 WHERE `ride_id` = %s",
+        (ride_id,),
+    )
+    conn.commit()
+
+    # Fetch the ride details
+    cursor.execute("SELECT * FROM `rides` WHERE `ride_id` = %s", (ride_id,))
+    ride = cursor.fetchone()
+
+    cursor.close()
+    conn.close()
+
+    return render_template("post-ride-view.html", ride=ride)
+
+
+
+@app.route("/driver/cancel-ride/<int:ride_id>")
+def d_cancel_ride(ride_id):
+    conn = get_db_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("DELETE FROM `ride_bookings` WHERE `ride_id` = %s", (ride_id,))
+    cursor.execute("DELETE FROM `rides` WHERE `ride_id` = %s", (ride_id,))
+    conn.commit()
+
+    cursor.close()
+    conn.close()
+
+    return redirect(url_for("home"))
 
 @app.route("/driver/ride/<int:ride_id>")
 def d_ride_details(ride_id):

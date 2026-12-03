@@ -556,6 +556,7 @@ button {
     font-weight: 400;
     white-space: nowrap;
     overflow: hidden;
+    cursor: pointer; /* hand cursor, so you know you can click it */
 }
 
 .stop-search-list div + div {

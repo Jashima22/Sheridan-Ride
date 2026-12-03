@@ -28,6 +28,13 @@ function stopSearch(inputId, outputId) {
         filteredStops.forEach(stop => {
             const stopElement = document.createElement("div");
             stopElement.textContent = stop.stopName;
+
+            //click a stop: put its name in the input and close the list
+            stopElement.addEventListener("click", function() {
+                stopInput.value = stop.stopName;
+                stopOutput.innerHTML = "";
+            });
+
             stopOutput.appendChild(stopElement);
         });
     });

@@ -1,0 +1,63 @@
+[
+  {
+    "latitude": "43.4690663",
+    "longtitude": "-79.7000411",
+    "stopId": 1,
+    "stopName": "Sheridan College - Trafalgar Campus"
+  },
+  {
+    "latitude": "43.4555638",
+    "longtitude": "-79.6822651",
+    "stopId": 2,
+    "stopName": "Oakville GO Station"
+  },
+  {
+    "latitude": "43.4171754",
+    "longtitude": "-79.7222984",
+    "stopId": 3,
+    "stopName": "Bronte GO Station"
+  },
+  {
+    "latitude": "43.4616012",
+    "longtitude": "-79.6869125",
+    "stopId": 4,
+    "stopName": "Oakville Place"
+  },
+  {
+    "latitude": "43.4503525",
+    "longtitude": "-79.7647379",
+    "stopId": 5,
+    "stopName": "Oakville Trafalgar Memorial Hospital"
+  },
+  {
+    "latitude": "43.4439309",
+    "longtitude": "-79.6709140",
+    "stopId": 6,
+    "stopName": "Oakville Public Library - Central Branch"
+  },
+  {
+    "latitude": "43.4657222",
+    "longtitude": "-79.7495297",
+    "stopId": 7,
+    "stopName": "Sixteen Mile Sports Complex"
+  },
+  {
+    "latitude": "43.4355392",
+    "longtitude": "-79.7390137",
+    "stopId": 8,
+    "stopName": "Glen Abbey Community Centre"
+  },
+  {
+    "latitude": "43.3958991",
+    "longtitude": "-79.7046419",
+    "stopId": 9,
+    "stopName": "Bronte Heritage Waterfront Park"
+  },
+  {
+    "latitude": "43.4833805",
+    "longtitude": "-79.7182747",
+    "stopId": 10,
+    "stopName": "Walmart Supercentre (Hays Blvd)"
+  }
+]
+ 

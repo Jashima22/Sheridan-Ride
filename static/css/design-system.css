@@ -520,6 +520,68 @@ button {
     height: 16px;
 }
 
+/* Stop search dropdown (Home, Post a ride)
+   Use: class="stop stop-search" on the row,
+        class="stop-search-list" on the list (see stop-search.js) */
+.stop-search {
+    position: relative;
+}
+
+/* White box that covers the card below while you type.
+   -17px = card padding (16px) + card border (1px), so it lines up with the card edges */
+.stop-search-list {
+    position: absolute;
+    top: 100%;
+    left: -17px;
+    right: -17px;
+    z-index: 2; /* above the swap button */
+    padding: 10px 16px 14px;
+    background-color: var(--white);
+    border: 1px solid var(--brown);
+    border-top: none;
+    border-radius: 0 0 16px 16px;
+}
+
+/* Hide the box when there is nothing in it */
+.stop-search-list:empty {
+    display: none;
+}
+
+/* One stop: pin + name on one line */
+.stop-search-list div {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 16px;
+    font-weight: 400;
+    white-space: nowrap;
+    overflow: hidden;
+    cursor: pointer; /* hand cursor, so you know you can click it */
+}
+
+.stop-search-list div + div {
+    margin-top: 10px;
+}
+
+/* Line above the first stop */
+.stop-search-list div:first-child {
+    padding-top: 10px;
+    border-top: 1px solid var(--beige);
+}
+
+/* Pin icon (made with CSS because the JS only adds the text) */
+.stop-search-list div::before {
+    content: "";
+    flex-shrink: 0;
+    width: 16px;
+    height: 20px;
+    background-color: var(--navy);
+    -webkit-mask-image: url("/static/images/icon-pin.svg");
+    mask-image: url("/static/images/icon-pin.svg");
+    -webkit-mask-size: contain;
+    mask-size: contain;
+}
+
 
 /* =============================================
    Date & Time fields (Home, Post a ride)

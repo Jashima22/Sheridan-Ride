@@ -64,43 +64,22 @@
 
         <main>
 
-            <!-- <form action="/driver/post-ride" method="POST">
-                <select name="start">
-                    <option value="Trafalgar GO">Trafalgar GO</option>
-                    <option value="Trafalgar Mall">Trafalgar Mall</option>
-                </select>
-
-                <select name="end">
-                    <option value="Sheridan GO">Sheridan GO</option>
-                    <option value="Bronte Mall">Bronte Mall</option>
-                </select>
-                <input type="date" name="date" />
-                <input type="time" name="time" />
-
-                <input type="number" name="seats" placeholder="Seats" />
-
-                <input type="submit" />
-            </form> -->
-
             <h1 class="title-large post-title">Post a ride</h1>
             <form action="/driver/post-ride" method="POST">
 
                 <!-- ===== Route card ===== -->
                 <div class="card card-dark route-card route-input">
-                    <div class="stop post-stop">
+                    <div class="stop post-stop stop-search">
                         <span class="icon icon-marker stop-marker"></span>
-                        <select class="stop-name post-select" name="start">
-                            <option value="Trafalgar GO">Trafalgar GO</option>
-                            <option value="Trafalgar Mall">Trafalgar Mall</option>
-                        </select>
+                        <input class="stop-name post-input" type="text" id="startInput" name="start" placeholder="Start" autocomplete="off">
+                        <!-- Stops show up here while you type (see stop-search.js) -->
+                        <div class="stop-search-list" id="startOutput"></div>
                     </div>
 
-                    <div class="stop post-stop">
+                    <div class="stop post-stop stop-search">
                         <span class="marker-square stop-square"></span>
-                        <select class="stop-name post-select" name="end">
-                            <option value="Sheridan GO">Sheridan GO</option>
-                            <option value="Bronte Mall">Bronte Mall</option>
-                        </select>
+                        <input class="stop-name post-input" type="text" id="endInput" name="end" placeholder="End" autocomplete="off">
+                        <div class="stop-search-list" id="endOutput"></div>
                     </div>
 
                     <!-- Divider line + swap button -->
@@ -177,5 +156,6 @@
         </a>
     </nav>
 
+    <script src="/static/js/stop-search.js"></script>
 </body>
 </html>

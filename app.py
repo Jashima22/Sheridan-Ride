@@ -36,7 +36,7 @@ def home():
         return render_template("post-ride.html", name=session["name"])
     else:
         # Rider Dashboard (Screen 3 top: "Nice to see you, Ashley / Search rides")
-        return render_template("home.html", name=session["name"])
+        return render_template("rider-home.html", name=session["name"])
 
 # LOGIN
 @app.route("/login", methods=["GET", "POST"])

@@ -11,6 +11,7 @@
     --lime-dark: #dde41f;    /* button hover */
     --white: #ffffff;
     --grey: #f2f2f2;         /* grey tags */
+    --light-grey: #f6f6f6;   /* input background */
     --beige: #e8e1cc;        /* light borders, lines */
     --map-bg: #f0ece2;
     --purple: #5b4fb5;       /* purple tag text */
@@ -188,6 +189,21 @@ button {
     height: 15px;
     -webkit-mask-image: url("/static/images/icon-location.svg");
     mask-image: url("/static/images/icon-location.svg");
+}
+
+.icon-lock {
+    width: 16px;
+    height: 16px;
+    background-color: var(--light-brown);
+    -webkit-mask-image: url("/static/images/icon-lock.svg");
+    mask-image: url("/static/images/icon-lock.svg");
+}
+
+.icon-map {
+    width: 16px;
+    height: 16px;
+    -webkit-mask-image: url("/static/images/icon-map.svg");
+    mask-image: url("/static/images/icon-map.svg");
 }
 
 .icon-marker {
@@ -394,6 +410,49 @@ button {
 
 
 /* =============================================
+   Center header: purple circle icon + title + subtitle
+   (Ride booked, Login)
+   Use: class="center-header" with .circle-icon,
+        .center-title and .center-subtitle inside
+   ============================================= */
+
+.center-header {
+    text-align: center;
+}
+
+/* Light purple circle, icon in the middle */
+.circle-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 16px;
+    background-color: var(--light-purple);
+    border-radius: 50%;
+}
+
+/* Icon at 2x, purple */
+.circle-icon .icon {
+    width: 25px;
+    height: 25px;
+    background-color: var(--purple);
+}
+
+.center-title {
+    margin-bottom: 4px;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.center-subtitle {
+    font-size: 14px;
+    color: var(--light-brown);
+}
+
+
+/* =============================================
    Toast: green message ("Your ride is posted")
    ============================================= */
 
@@ -486,6 +545,8 @@ button {
 .route-input {
     position: relative;
     padding: 14px 16px;
+    background-color: var(--light-grey); /* grey card, no border */
+    border: none;
 }
 
 .route-input .stop:first-child {
@@ -527,18 +588,16 @@ button {
     position: relative;
 }
 
-/* White box that covers the card below while you type.
-   -17px = card padding (16px) + card border (1px), so it lines up with the card edges */
+/* Grey box that covers the card below while you type.
+   -16px = card padding (16px), so it lines up with the card edges */
 .stop-search-list {
     position: absolute;
     top: 100%;
-    left: -17px;
-    right: -17px;
+    left: -16px;
+    right: -16px;
     z-index: 2; /* above the swap button */
     padding: 10px 16px 14px;
-    background-color: var(--white);
-    border: 1px solid var(--brown);
-    border-top: none;
+    background-color: var(--light-grey); /* same grey as the card, no border */
     border-radius: 0 0 16px 16px;
 }
 
@@ -597,6 +656,7 @@ button {
 /* Icon + text on one line */
 .field {
     flex: 1;
+    min-width: 0; /* Lets the two fields shrink on small screens */
     display: flex;
     align-items: center;
     gap: 12px;
@@ -604,8 +664,7 @@ button {
     padding: 12px 16px;
     font-size: 16px;
     line-height: 1.4; /* Buttons don't take line-height from the page */
-    background-color: var(--white);
-    border: 1px solid var(--light-brown);
+    background-color: var(--light-grey); /* grey box, no border */
     border-radius: 16px;
 }
 

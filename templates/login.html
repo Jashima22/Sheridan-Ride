@@ -3,9 +3,93 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Log in</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/css/design-system.css">
+    <link rel="stylesheet" href="/static/css/layout.css">
+    <link rel="stylesheet" href="/static/css/pages.css">
 </head>
 <body>
-    <p>Login</p>
+
+    <!-- ===== Top nav (web only, see layout.css) ===== -->
+    <nav class="top-nav">
+        <a class="top-nav-logo" href="rider-home.html">Sheridan Ride</a>
+        <div class="top-nav-links">
+            <a class="top-nav-link active" href="rider-home.html">
+                <span class="icon icon-home"></span>
+                Home
+            </a>
+            <a class="top-nav-link" href="search-results.html">
+                <span class="icon icon-search"></span>
+                Find
+            </a>
+            <a class="top-nav-link" href="post-ride.html">
+                <span class="icon icon-add"></span>
+                Post
+            </a>
+            <a class="top-nav-link" href="#">
+                <span class="icon icon-calendar"></span>
+                Activity
+            </a>
+        </div>
+        <div class="top-nav-actions">
+            <button class="top-nav-bell" type="button" aria-label="Notifications">
+                <span class="icon icon-bell"></span>
+            </button>
+            <span class="top-nav-avatar">A</span>
+        </div>
+    </nav>
+
+    <!-- ===== Phone status bar (mobile only) ===== -->
+    <div class="status-bar">
+        <span class="status-bar-time">9:41</span>
+        <span class="status-bar-levels">
+            <span class="icon icon-cellular"></span>
+            <span class="icon icon-wifi"></span>
+            <span class="icon icon-battery"></span>
+        </span>
+    </div>
+
+    <main class="center-page">
+
+        <!-- ===== Header ===== -->
+        <header class="center-header">
+            <div class="circle-icon">
+                <span class="icon icon-profile"></span>
+            </div>
+            <h1 class="center-title">Welcome back</h1>
+            <p class="center-subtitle">Log in with your Sheridan email.</p>
+        </header>
+
+        <!-- ===== Form ===== -->
+        <form method="POST" action="/login">
+            <label class="login-label" for="email">Email</label>
+            <div class="login-field">
+                <span class="icon icon-message"></span>
+                <input type="email" id="email" name="email"
+                       placeholder="name@sheridancollege.ca" required>
+            </div>
+
+            <label class="login-label" for="password">Password</label>
+            <div class="login-field">
+                <span class="icon icon-lock"></span>
+                <input type="password" id="password" name="password"
+                       placeholder="••••••••" required>
+            </div>
+
+            <button class="btn btn-primary btn-large login-btn" type="submit">Log in</button>
+
+            <div class="text-links login-links">
+                <a href="#">Sign up</a>
+            </div>
+        </form>
+
+    </main>
+
 </body>
 </html>

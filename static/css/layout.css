@@ -42,6 +42,29 @@
 }
 
 
+/* ===== Center page: everything in the middle of the screen
+   (Login, Choose role) ===== */
+.center-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 32px;
+    max-width: 450px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 64px 24px 24px;
+}
+
+@media (min-width: 600px) {
+    /* 64px top nav, content is 480px wide */
+    .center-page {
+        max-width: 528px;
+        min-height: calc(100vh - 64px);
+        padding: 48px 24px;
+    }
+}
+
+
 /* ===== Phone status bar (mobile only) ===== */
 .status-bar {
     position: absolute;

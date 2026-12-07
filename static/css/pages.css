@@ -5,7 +5,7 @@
 
 
 /* =============================================
-   Home page (home.html)
+   Home page (rider-home.html)
    ============================================= */
 
 .home-header {
@@ -432,41 +432,9 @@
     padding-bottom: 34px;
 }
 
-/* ===== Header ===== */
+/* ===== Header (uses .center-header) ===== */
 .ride-booked-header {
     margin-bottom: 24px;
-    text-align: center;
-}
-
-/* Purple circle with the tick icon */
-.ride-booked-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 56px;
-    height: 56px;
-    margin: 0 auto 16px;
-    background-color: var(--light-purple);
-    border-radius: 50%;
-}
-
-/* Tick icon at 2x, purple */
-.ride-booked-tick {
-    width: 25px;
-    height: 25px;
-    background-color: var(--purple);
-}
-
-.ride-booked-title {
-    margin-bottom: 4px;
-    font-size: 24px;
-    font-weight: 700;
-    line-height: 1.3;
-}
-
-.ride-booked-subtitle {
-    font-size: 14px;
-    color: var(--light-brown);
 }
 
 /* ===== Trip (uses .card .trip-card, light border) ===== */
@@ -678,12 +646,32 @@
 /* Date / time input inside .field, no box of its own */
 .post-input {
     flex: 1;
+    min-width: 0; /* Date / time inputs are wide by default, this lets them shrink */
     font-family: inherit;
     font-size: 16px;
     color: inherit;
     background-color: transparent;
     border: none;
     outline: none; /* no blue box when you click it */
+}
+
+/* Hide the browser's own calendar / clock icon (we already show our own).
+   The icon is made invisible and stretched over the whole input,
+   so clicking anywhere on the date or time still opens the picker. */
+.post-input[type="date"],
+.post-input[type="time"] {
+    position: relative;
+    cursor: pointer;
+}
+
+.post-input::-webkit-calendar-picker-indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
 }
 
 @media (min-width: 600px) {
@@ -829,4 +817,155 @@
     .trips-card {
         margin-bottom: 0;
     }
+}
+
+
+/* =============================================
+   Login page (login.html)
+   ============================================= */
+
+/* ===== Form ===== */
+.login-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Grey box: icon (web only) + input */
+.login-field {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 52px;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    background-color: var(--light-grey);
+    border-radius: 16px;
+}
+
+/* Dark outline when you click in the box */
+.login-field:focus-within {
+    outline: 1px solid var(--brown);
+}
+
+/* The mobile design has no icons */
+.login-field .icon {
+    display: none;
+}
+
+.login-field .icon-message {
+    margin: 0 1px;
+}
+
+.login-field input {
+    flex: 1;
+    min-width: 0;
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--brown);
+    background-color: transparent;
+    border: none;
+    outline: none; /* the box shows the outline instead */
+}
+
+.login-field input::placeholder {
+    color: var(--brown);
+}
+
+/* 32px gap above the button (the 16px under the input collapses into it) */
+.login-btn {
+    margin-top: 32px;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.login-links {
+    font-size: 14px;
+}
+
+@media (min-width: 600px) {
+    .login-field .icon {
+        display: inline-block;
+    }
+}
+
+
+/* =============================================
+   Choose role page (choose-role.html), shown after Log in
+   ============================================= */
+
+.role-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+/* Hide the round radio, the whole card is the button */
+.role-radio {
+    display: none;
+}
+
+/* Grey card: icon circle + name + description */
+.role-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background-color: var(--light-grey);
+    border-radius: 16px;
+    cursor: pointer;
+}
+
+/* Light purple circle */
+.role-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    background-color: var(--light-purple);
+    border-radius: 50%;
+}
+
+/* Icons at 1.5x */
+.role-icon .icon-location {
+    width: 17.5px;
+    height: 22.5px;
+}
+
+.role-icon .icon-map {
+    width: 24px;
+    height: 24px;
+}
+
+.role-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.role-name {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.role-desc {
+    font-size: 14px;
+    color: var(--light-brown);
+}
+
+/* Picked card: purple card, white circle */
+.role-radio:checked + .role-card {
+    background-color: var(--light-purple);
+}
+
+.role-radio:checked + .role-card .role-icon {
+    background-color: var(--white);
+}
+
+.role-btn {
+    font-weight: 700;
 }

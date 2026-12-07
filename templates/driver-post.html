@@ -18,17 +18,17 @@
 
     <!-- ===== Top nav (web only, see layout.css) ===== -->
     <nav class="top-nav">
-        <a class="top-nav-logo" href="rider-home.html">Sheridan Ride</a>
+        <a class="top-nav-logo" href="driver-home.html">Sheridan Ride</a>
         <div class="top-nav-links">
-            <a class="top-nav-link" href="rider-home.html">
+            <a class="top-nav-link" href="driver-home.html">
                 <span class="icon icon-home"></span>
                 Home
             </a>
-            <a class="top-nav-link" href="search-results.html">
+            <a class="top-nav-link" href="rider-search-results.html">
                 <span class="icon icon-search"></span>
                 Find
             </a>
-            <a class="top-nav-link active" href="post-ride.html">
+            <a class="top-nav-link active" href="driver-post.html">
                 <span class="icon icon-add"></span>
                 Post
             </a>
@@ -41,12 +41,12 @@
             <button class="top-nav-bell" type="button" aria-label="Notifications">
                 <span class="icon icon-bell"></span>
             </button>
-            <span class="top-nav-avatar">A</span>
+            <span class="avatar">A</span>
         </div>
     </nav>
 
     <!-- ===== Back arrow (web only, see layout.css) ===== -->
-    <a class="web-back" href="rider-home.html" aria-label="Back">
+    <a class="web-back" href="driver-home.html" aria-label="Back">
         <span class="icon icon-back"></span>
     </a>
 
@@ -68,7 +68,7 @@
             <form action="/driver/post-ride" method="POST">
 
                 <!-- ===== Route card ===== -->
-                <div class="card card-dark route-card route-input">
+                <div class="card route-card route-input route-card-outline">
                     <div class="stop post-stop stop-search">
                         <span class="icon icon-marker stop-marker"></span>
                         <input class="stop-name post-input" type="text" id="startInput" name="start" placeholder="Start" autocomplete="off">
@@ -93,18 +93,18 @@
 
                 <!-- ===== Date & Time ===== -->
                 <div class="field-row">
-                    <div class="field">
+                    <div class="field field-outline">
                         <span class="icon icon-calendar"></span>
                         <input class="post-input" type="date" name="date">
                     </div>
-                    <div class="field">
+                    <div class="field field-outline">
                         <span class="icon icon-clock"></span>
                         <input class="post-input" type="time" name="time">
                     </div>
                 </div>
 
                 <!-- ===== Seats ===== -->
-                <div class="row post-seats">
+                <div class="row">
                     <p class="list-label">Seats</p>
                     <div class="stepper">
                         <button class="circle-btn" type="button">−</button>
@@ -138,15 +138,15 @@
 
     <!-- ===== Bottom tab bar ===== -->
     <nav class="tab-bar">
-        <a class="tab" href="rider-home.html">
+        <a class="tab" href="driver-home.html">
             <span class="icon icon-home"></span>
             Home
         </a>
-        <a class="tab" href="search-results.html">
+        <a class="tab" href="rider-search-results.html">
             <span class="icon icon-search"></span>
             Find
         </a>
-        <a class="tab active" href="post-ride.html">
+        <a class="tab active" href="driver-post.html">
             <span class="icon icon-add"></span>
             Post
         </a>

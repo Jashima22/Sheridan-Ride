@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/css/design-system.css">
+    <link rel="stylesheet" href="/static/css/layout.css">
+    <link rel="stylesheet" href="/static/css/pages.css">
+</head>
+<body>
+
+    <!-- ===== Top nav (web only, see layout.css) ===== -->
+    <nav class="top-nav">
+        <a class="top-nav-logo" href="driver-home.html">Sheridan Ride</a>
+        <div class="top-nav-links">
+            <a class="top-nav-link active" href="driver-home.html">
+                <span class="icon icon-home"></span>
+                Home
+            </a>
+            <a class="top-nav-link" href="rider-search-results.html">
+                <span class="icon icon-search"></span>
+                Find
+            </a>
+            <a class="top-nav-link" href="driver-post.html">
+                <span class="icon icon-add"></span>
+                Post
+            </a>
+            <a class="top-nav-link" href="#">
+                <span class="icon icon-calendar"></span>
+                Activity
+            </a>
+        </div>
+        <div class="top-nav-actions">
+            <button class="top-nav-bell" type="button" aria-label="Notifications">
+                <span class="icon icon-bell"></span>
+            </button>
+            <span class="avatar">A</span>
+        </div>
+    </nav>
+
+    <!-- ===== Phone status bar (mobile only, see layout.css) ===== -->
+    <div class="status-bar">
+        <span class="status-bar-time">9:41</span>
+        <span class="status-bar-levels">
+            <span class="icon icon-cellular"></span>
+            <span class="icon icon-wifi"></span>
+            <span class="icon icon-battery"></span>
+        </span>
+    </div>
+
+    <div class="container">
+
+        <main class="driver-home">
+
+            <!-- ===== Header ===== -->
+            <h1 class="title-large driver-title">Nice to see you,<br>Zheng</h1>
+            <h2 class="driver-subtitle">Upcoming ride</h2>
+
+            <!-- ===== Upcoming ride (same card as Your trips) ===== -->
+            <div class="card trips-card">
+                <div class="row trips-card-main">
+                    <p>8:00 AM, TOMORROW</p>
+                    <p class="trips-card-date">Sun, Oct 25</p>
+                </div>
+                <div class="trips-card-route">
+                    <p class="trips-card-stop"><span class="icon icon-marker marker-small"></span>Sheridan College</p>
+                    <p class="trips-card-stop"><span class="marker-square marker-square-small"></span>Downtown Toronto</p>
+                </div>
+                <div class="row trips-card-actions">
+                    <div class="trips-tags">
+                        <p class="tag tag-gray trips-tag">2 requests</p>
+                    </div>
+                    <a class="btn btn-primary" href="driver-post-confirm.html">See details</a>
+                </div>
+            </div>
+
+            <!-- ===== Post a new ride ===== -->
+            <a class="card action-row" href="driver-post.html">
+                <span class="icon-circle">
+                    <span class="icon icon-add"></span>
+                </span>
+                <span class="action-row-text">Post a new ride</span>
+                <span class="icon icon-arrow-right"></span>
+            </a>
+
+        </main>
+
+    </div>
+
+    <!-- ===== Bottom tab bar ===== -->
+    <nav class="tab-bar">
+        <a class="tab active" href="driver-home.html">
+            <span class="icon icon-home"></span>
+            Home
+        </a>
+        <a class="tab" href="rider-search-results.html">
+            <span class="icon icon-search"></span>
+            Find
+        </a>
+        <a class="tab" href="driver-post.html">
+            <span class="icon icon-add"></span>
+            Post
+        </a>
+        <a class="tab" href="#">
+            <span class="icon icon-calendar"></span>
+            Activity
+        </a>
+    </nav>
+
+</body>
+</html>

@@ -24,11 +24,11 @@
                 <span class="icon icon-home"></span>
                 Home
             </a>
-            <a class="top-nav-link" href="search-results.html">
+            <a class="top-nav-link" href="rider-search-results.html">
                 <span class="icon icon-search"></span>
                 Find
             </a>
-            <a class="top-nav-link" href="post-ride.html">
+            <a class="top-nav-link" href="driver-post.html">
                 <span class="icon icon-add"></span>
                 Post
             </a>
@@ -41,14 +41,9 @@
             <button class="top-nav-bell" type="button" aria-label="Notifications">
                 <span class="icon icon-bell"></span>
             </button>
-            <span class="top-nav-avatar">A</span>
+            <span class="avatar">A</span>
         </div>
     </nav>
-
-    <!-- ===== Back arrow (web only, see layout.css) ===== -->
-    <a class="web-back" href="ride-booked.html" aria-label="Back">
-        <span class="icon icon-back"></span>
-    </a>
 
     <!-- ===== Phone status bar (mobile only, see layout.css) ===== -->
     <div class="status-bar">
@@ -64,6 +59,17 @@
 
         <main>
 
+            <!-- ===== Account bar (mobile only, see layout.css) ===== -->
+            <div class="account-bar">
+                <a class="account-link" href="#">
+                    <span class="avatar">A</span>
+                    Ashley
+                </a>
+                <button class="account-bell" type="button" aria-label="Notifications">
+                    <span class="icon icon-bell"></span>
+                </button>
+            </div>
+
             <!-- ===== Status ===== -->
             <div class="ride-header">
                 <p class="title-large">7:45 AM</p>
@@ -74,7 +80,7 @@
             </div>
 
             <!-- ===== Trip ===== -->
-            <div class="card card-dark trip-card">
+            <div class="card trip-card trip-card-grey">
                 <div class="stop">
                     <p class="stop-time">7:45</p>
                     <span class="icon icon-marker stop-marker"></span>
@@ -85,7 +91,7 @@
                 </div>
 
                 <div class="stop">
-                    <p class="stop-time">8:20</p>
+                    <p class="stop-time">8:00</p>
                     <span class="marker-square stop-square"></span>
                     <p class="trip-place">Sheridan College</p>
                 </div>
@@ -129,7 +135,7 @@
 
             <!-- ===== Cancel (pushed to the bottom) ===== -->
             <p class="bottom-actions text-links booked-cancel">
-                <a class="link-cancel" href="#">Cancel booking</a>
+                <a class="link-cancel" href="#cancel-sheet">Cancel booking</a>
             </p>
 
         </main>
@@ -142,11 +148,11 @@
             <span class="icon icon-home"></span>
             Home
         </a>
-        <a class="tab" href="search-results.html">
+        <a class="tab" href="rider-search-results.html">
             <span class="icon icon-search"></span>
             Find
         </a>
-        <a class="tab" href="post-ride.html">
+        <a class="tab" href="driver-post.html">
             <span class="icon icon-add"></span>
             Post
         </a>
@@ -155,6 +161,17 @@
             Activity
         </a>
     </nav>
+
+    <!-- ===== Cancel booking sheet (opens from the Cancel booking link above) ===== -->
+    <div class="sheet-overlay" id="cancel-sheet">
+        <a class="sheet-backdrop" href="#" aria-label="Close"></a>
+        <div class="sheet">
+            <div class="grabber"></div>
+            <h2 class="sheet-title">Cancel booking?</h2>
+            <a class="btn btn-danger btn-large" href="#">Cancel booking</a>
+            <a class="btn btn-secondary btn-large" href="#">Keep booking</a>
+        </div>
+    </div>
 
 </body>
 </html>

@@ -10,6 +10,7 @@
     --lime: #e9f029;         /* main buttons, active tab */
     --lime-dark: #dde41f;    /* button hover */
     --white: #ffffff;
+    --warm-white: #fdfbf2;   /* text on red button */
     --grey: #f2f2f2;         /* grey tags */
     --light-grey: #f6f6f6;   /* input background */
     --beige: #e8e1cc;        /* light borders, lines */
@@ -292,6 +293,27 @@ button {
 
 
 /* =============================================
+   Avatar: purple circle with the first letter
+   (top nav on web, account bar on mobile)
+   Use: <span class="avatar">A</span>
+   ============================================= */
+
+.avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--purple);
+    background-color: var(--lavender);
+    border-radius: 50%;
+}
+
+
+/* =============================================
    Tags
    Use: class="tag tag-gray"
    ============================================= */
@@ -518,12 +540,14 @@ button {
 /* =============================================
    Route card: pickup + drop-off with addresses
    (Home, Post a ride, Confirm ride)
-   Use: class="card card-dark route-card"
+   Use: class="card route-card"
    ============================================= */
 
 .route-card {
     margin-bottom: 16px;
     padding: 12px 16px;
+    background-color: var(--light-grey); /* grey card, no border */
+    border: none;
 }
 
 .route-card .stop:first-child {
@@ -541,12 +565,17 @@ button {
 }
 
 /* Home + Post a ride: a bit taller, with a swap button.
-   Use: class="card card-dark route-card route-input" */
+   Use: class="card route-card route-input" */
 .route-input {
     position: relative;
     padding: 14px 16px;
-    background-color: var(--light-grey); /* grey card, no border */
-    border: none;
+}
+
+/* White card with a dark border instead of grey (Post a ride).
+   Use: class="card route-card route-input route-card-outline" */
+.route-card-outline {
+    background-color: var(--white);
+    border: 1px solid var(--brown);
 }
 
 .route-input .stop:first-child {
@@ -678,6 +707,12 @@ button {
     color: var(--light-brown);
 }
 
+/* White field with a brown border instead of grey (Post a ride) */
+.field-outline {
+    background-color: var(--white);
+    border: 1px solid var(--light-brown);
+}
+
 
 /* =============================================
    Stepper (− 1 +)  (Confirm ride, Post a ride)
@@ -791,4 +826,242 @@ button {
     width: 2px;
     height: 24px;
     background-color: var(--beige);
+}
+
+/* Grey trip card, no border (Already booked, Booked ride)
+   Use: class="card trip-card trip-card-grey" */
+.trip-card-grey {
+    background-color: var(--light-grey);
+    border: none;
+}
+
+/* White Route button with no border.
+   Border is transparent so the button stays 36px tall */
+.trip-card-grey .btn-secondary {
+    border-color: transparent;
+}
+
+/* Tighter spacing, used by the grey card and by .trip-card-compact
+   (white card with the same spacing, e.g. Confirm your ride) */
+
+/* 12px between the two stops (the Route button makes the first row 36px tall) */
+.trip-card-grey .stop:first-child,
+.trip-card-compact .stop:first-child {
+    margin-bottom: 12px;
+}
+
+/* Shorter grey line: from under the circle to the square */
+.trip-card-grey .trip-line,
+.trip-card-compact .trip-line {
+    top: 38px;
+    height: 20px;
+}
+
+
+/* =============================================
+   Trip summary card (Your trips, Driver home)
+   Use: class="card trips-card", add .card-dark for a new trip
+   ============================================= */
+
+.trips-card {
+    margin-bottom: 16px;
+    padding: 16px;
+}
+
+/* Time on the left, date on the right (uses .row) */
+.trips-card-main {
+    align-items: baseline;
+    margin-bottom: 12px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.trips-card-date {
+    color: var(--light-brown);
+}
+
+/* From / To, one under the other */
+.trips-card-route {
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.trips-card-stop {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.trips-card-stop:first-child {
+    margin-bottom: 4px;
+}
+
+/* Tags on the left, button on the right (uses .row) */
+.trips-card-actions {
+    align-items: flex-end;
+}
+
+.trips-tags {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Uses .tag + .tag-gray or .tag-purple */
+.trips-tag {
+    padding: 4px 8px;
+    font-weight: 700;
+}
+
+.trips-card .btn {
+    font-weight: 700;
+}
+
+/* =============================================
+   Icon circle: light purple circle with an icon in the middle
+   (Choose role, Driver home)
+   ============================================= */
+
+.icon-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    background-color: var(--light-purple);
+    border-radius: 50%;
+}
+
+
+/* =============================================
+   Action row: tappable card with icon, text and arrow
+   ("Post a new ride" on Driver home)
+   Use: <a class="card action-row">
+   ============================================= */
+
+.action-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    font-size: 16px;
+    color: var(--brown);
+    text-decoration: none;
+}
+
+/* Text takes the free space, so the arrow goes to the right */
+.action-row-text {
+    flex: 1;
+}
+
+/* Purple + at 1.2x */
+.action-row .icon-add {
+    width: 17.5px;
+    height: 17.5px;
+    background-color: var(--purple);
+}
+
+.icon-arrow-right {
+    width: 15px;
+    height: 10px;
+    margin: 0 2px;
+    -webkit-mask-image: url("/static/images/icon-arrow-right.svg");
+    mask-image: url("/static/images/icon-arrow-right.svg");
+}
+
+
+
+/* =============================================
+   Bottom sheet (Cancel booking)
+   Opens with no JavaScript: a link to href="#cancel-sheet"
+   makes the sheet the :target, so it shows.
+   A link to href="#" closes it again.
+   Use: <div class="sheet-overlay" id="...">
+           <a class="sheet-backdrop" href="#"></a>
+           <div class="sheet"> ... </div>
+        </div>
+   ============================================= */
+
+/* Dark see-through layer over the whole page (hidden until opened) */
+.sheet-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20; /* above the tab bar and status bar */
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.sheet-overlay:target {
+    display: block;
+}
+
+/* Click the dark area to close */
+.sheet-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* White panel at the bottom */
+.sheet {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 8px 24px 58px;
+    background-color: var(--white);
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 -4px 16px rgba(59, 38, 5, 0.1);
+}
+
+/* Small grey bar at the top of a sheet (Confirm ride, Cancel booking) */
+.grabber {
+    width: 36px;
+    height: 4px;
+    margin: 0 auto 12px;
+    background-color: var(--beige);
+    border-radius: 2px;
+}
+
+.sheet-title {
+    margin-bottom: 12px;
+    font-size: 29px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.sheet .btn {
+    font-weight: 700;
+}
+
+.sheet .btn + .btn {
+    margin-top: 12px;
+}
+
+/* Red button for cancel actions */
+.btn-danger {
+    color: var(--warm-white);
+    background-color: var(--red);
+}
+
+@media (min-width: 600px) {
+    .grabber {
+        display: none;
+    }
+
+    /* web: same 788px width as the page, still at the bottom */
+    .sheet {
+        left: 50%;
+        right: auto;
+        width: 788px;
+        max-width: calc(100% - 48px); /* 24px space on each side on small screens */
+        padding: 24px 24px 23px;
+        transform: translateX(-50%); /* move left by half its width = centered */
+    }
 }

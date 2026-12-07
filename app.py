@@ -33,7 +33,7 @@ def home():
 
     if session["role"] == 1:
         # Driver Dashboard (Screen 3 bottom: "Nice to see you, Zheng / Post a new ride")
-        return render_template("post-ride.html", name=session["name"])
+        return render_template("driver-home.html", name=session["name"])
     else:
         # Rider Dashboard (Screen 3 top: "Nice to see you, Ashley / Search rides")
         return render_template("rider-home.html", name=session["name"])
@@ -144,7 +144,7 @@ def d_post_rides():
         cursor.close()
         conn.close()
 
-    return render_template("post-ride-details.html",ride_id=ride_id, start=start, end=end, date=date, time=time, seats=seats)
+    return render_template("driver-post-confirm.html",ride_id=ride_id, start=start, end=end, date=date, time=time, seats=seats)
 
 @app.route("/driver/publish-ride/<int:ride_id>")
 def d_publish_ride(ride_id):

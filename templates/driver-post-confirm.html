@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirm your ride</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/css/design-system.css">
+    <link rel="stylesheet" href="/static/css/layout.css">
+    <link rel="stylesheet" href="/static/css/pages.css">
+</head>
+<body>
+
+    <!-- ===== Top nav (web only, see layout.css) ===== -->
+    <nav class="top-nav">
+        <a class="top-nav-logo" href="driver-home.html">Sheridan Ride</a>
+        <div class="top-nav-links">
+            <a class="top-nav-link" href="driver-home.html">
+                <span class="icon icon-home"></span>
+                Home
+            </a>
+            <a class="top-nav-link" href="rider-search-results.html">
+                <span class="icon icon-search"></span>
+                Find
+            </a>
+            <a class="top-nav-link active" href="driver-post.html">
+                <span class="icon icon-add"></span>
+                Post
+            </a>
+            <a class="top-nav-link" href="#">
+                <span class="icon icon-calendar"></span>
+                Activity
+            </a>
+        </div>
+        <div class="top-nav-actions">
+            <button class="top-nav-bell" type="button" aria-label="Notifications">
+                <span class="icon icon-bell"></span>
+            </button>
+            <span class="avatar">A</span>
+        </div>
+    </nav>
+
+    <!-- ===== Phone status bar (mobile only, see layout.css) ===== -->
+    <div class="status-bar">
+        <span class="status-bar-time">9:41</span>
+        <span class="status-bar-levels">
+            <span class="icon icon-cellular"></span>
+            <span class="icon icon-wifi"></span>
+            <span class="icon icon-battery"></span>
+        </span>
+    </div>
+
+    <div class="container page-with-actions">
+
+        <main>
+
+            <!-- ===== Top bar (on web only the back arrow shows) ===== -->
+            <div class="top-bar row post-confirm-top">
+                <a href="driver-post.html" aria-label="Back">
+                    <span class="icon icon-back"></span>
+                </a>
+                <button type="button" aria-label="Notifications">
+                    <span class="icon icon-bell"></span>
+                </button>
+            </div>
+
+            <!-- ===== Header ===== -->
+            <div class="post-confirm-header">
+                <h1 class="title-large">Confirm your ride</h1>
+                <p class="ride-header-date">
+                    <span class="icon icon-calendar"></span>
+                    {{ date }} · in 2 days
+                </p>
+            </div>
+
+            <p class="post-confirm-seats">{{ seats }} seat · $12 each</p>
+
+            <!-- ===== Trip ===== -->
+            <div class="card card-dark trip-card trip-card-compact">
+                <div class="stop">
+                    <p class="stop-time">{{ time }}</p>
+                    <span class="icon icon-marker stop-marker"></span>
+                    <div class="row stop-body">
+                        <p class="trip-place">{{ start }}</p>
+                        <button class="btn btn-secondary" type="button" onclick="">Route</button>
+                    </div>
+                </div>
+
+                <div class="stop">
+                    <p class="stop-time">8:50</p>
+                    <span class="marker-square stop-square"></span>
+                    <p class="trip-place">{{ end }}</p>
+                </div>
+
+                <!-- Grey line between the two stops -->
+                <span class="trip-line"></span>
+            </div>
+
+            <!-- ===== Button ===== -->
+            <div class="bottom-actions">
+                <a class="btn btn-primary btn-large" href="/driver/publish-ride/{{ ride_id }}">Post ride</a>
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- ===== Bottom tab bar ===== -->
+    <nav class="tab-bar">
+        <a class="tab" href="driver-home.html">
+            <span class="icon icon-home"></span>
+            Home
+        </a>
+        <a class="tab" href="rider-search-results.html">
+            <span class="icon icon-search"></span>
+            Find
+        </a>
+        <a class="tab active" href="driver-post.html">
+            <span class="icon icon-add"></span>
+            Post
+        </a>
+        <a class="tab" href="#">
+            <span class="icon icon-calendar"></span>
+            Activity
+        </a>
+    </nav>
+
+</body>
+</html>

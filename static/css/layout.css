@@ -56,7 +56,7 @@
 }
 
 @media (min-width: 600px) {
-    /* 64px top nav, content is 480px wide */
+    /* content is 480px wide */
     .center-page {
         max-width: 528px;
         min-height: calc(100vh - 64px);
@@ -110,7 +110,7 @@
 
 /* ===== Account bar: avatar + name (mobile only) ===== */
 .account-bar {
-    margin: 7px 0 8px; /* design: 71px from the top, 8px above the page */
+    margin: 7px 0 8px;
 }
 
 .account-link {
@@ -195,7 +195,7 @@
     position: fixed;
     left: 50%;
     bottom: 22px;
-    transform: translateX(-50%); /* move left by half its width = centered */
+    transform: translateX(-50%); /* centered */
     display: flex;
     width: 289px;
     height: 62px;

@@ -106,10 +106,8 @@ button {
 
 /* =============================================
    Icons
-   Every SVG file is black. The shape comes from the file,
-   the colour comes from background-color.
+   The colour comes from background-color.
    Use: <span class="icon icon-back"></span>
-   Other colour: set background-color on your own class.
    ============================================= */
 
 .icon {
@@ -344,7 +342,7 @@ button {
 .btn {
     display: inline-block;
     height: 36px;
-    line-height: 34px; /* 36px - 2px border, centers the text */
+    line-height: 34px; /* text in the middle */
     padding: 0 16px;
     font-size: 14px;
     font-weight: 600;
@@ -385,7 +383,7 @@ button {
 
 /* White round button with a light border */
 .circle-btn {
-    display: inline-flex; /* icon in the middle, also for <a> */
+    display: inline-flex; /* icon in the middle */
     align-items: center;
     justify-content: center;
     width: 36px;
@@ -438,7 +436,7 @@ button {
     border-radius: 50%;
 }
 
-/* Icon at 2x, purple */
+/* Big purple icon */
 .circle-icon .icon {
     width: 25px;
     height: 25px;
@@ -601,8 +599,8 @@ button {
     position: relative;
 }
 
-/* Grey box that covers the card below while you type.
-   -16px = card padding (16px), so it lines up with the card edges */
+/* Grey box under the input while you type.
+   -16px makes it as wide as the card */
 .stop-search-list {
     position: absolute;
     top: 100%;
@@ -641,7 +639,7 @@ button {
     border-top: 1px solid var(--beige);
 }
 
-/* Pin icon (made with CSS because the JS only adds the text) */
+/* Pin icon in front of each stop */
 .stop-search-list div::before {
     content: "";
     flex-shrink: 0;
@@ -813,16 +811,12 @@ button {
     border: none;
 }
 
-/* White Route button with no border.
-   Border is transparent so the button stays 36px tall */
+/* White Route button, no border */
 .trip-card-grey .btn-secondary {
     border-color: transparent;
 }
 
-/* Tighter spacing, used by the grey card and by .trip-card-compact
-   (white card with the same spacing, e.g. Confirm your ride) */
-
-/* 12px between the two stops (the Route button makes the first row 36px tall) */
+/* Less space between the stops (grey card and .trip-card-compact) */
 .trip-card-grey .stop:first-child,
 .trip-card-compact .stop:first-child {
     margin-bottom: 12px;
@@ -933,7 +927,7 @@ button {
     flex: 1;
 }
 
-/* Purple + at 1.2x */
+/* Bigger purple + */
 .action-row .icon-add {
     width: 17.5px;
     height: 17.5px;
@@ -952,9 +946,8 @@ button {
 
 /* =============================================
    Bottom sheet (Cancel booking)
-   Opens with no JavaScript: a link to href="#cancel-sheet"
-   makes the sheet the :target, so it shows.
-   A link to href="#" closes it again.
+   Open it: link to href="#cancel-sheet"
+   Close it: link to href="#"
    Use: <div class="sheet-overlay" id="...">
            <a class="sheet-backdrop" href="#"></a>
            <div class="sheet"> ... </div>
@@ -1040,6 +1033,6 @@ button {
         width: 788px;
         max-width: calc(100% - 48px); /* 24px space on each side on small screens */
         padding: 24px 24px 23px;
-        transform: translateX(-50%); /* move left by half its width = centered */
+        transform: translateX(-50%); /* centered */
     }
 }

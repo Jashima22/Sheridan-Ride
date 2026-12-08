@@ -28,7 +28,7 @@
     overflow-x: auto;
 }
 
-/* Icon + text always on one line; chips never shrink (the row scrolls instead) */
+/* Icon + text on one line */
 .home-chip {
     display: inline-flex;
     flex-shrink: 0;
@@ -123,7 +123,7 @@
 
 .search-summary-stop .icon,
 .search-summary-square {
-    margin: 0 8px 0 2px; /* + the space after = 12px */
+    margin: 0 8px 0 2px; /* space around the icon */
 }
 
 .search-summary-when {
@@ -161,8 +161,7 @@
     border-color: var(--brown);
 }
 
-/* White "Join trip" button with no border.
-   Border is transparent so the button stays 36px tall */
+/* White "Join trip" button, no border */
 .search-ride .btn-secondary {
     border-color: transparent;
 }
@@ -278,7 +277,7 @@
    Confirm ride page (rider-confirm-ride.html)
    ============================================= */
 
-/* Max page width: 788px, centered (no side padding, map goes edge to edge) */
+/* 788px wide, in the middle */
 .confirm-page {
     max-width: 788px;
     margin: 0 auto;
@@ -314,8 +313,7 @@
 }
 
 /* ===== Bottom panel ===== */
-/* White panel that slides over the bottom of the map.
-   Every part inside has 12px below it. */
+/* White panel on top of the bottom of the map */
 .confirm-panel {
     position: relative;
     margin-top: -93px;
@@ -348,7 +346,7 @@
     height: 11px;
 }
 
-/* Route card has 16px below it on other pages, 12px here */
+/* Less space under the route card here */
 .confirm-panel .route-card {
     margin-bottom: 12px;
 }
@@ -424,8 +422,7 @@
    Ride booked page (rider-already-booked.html), shown after Confirm
    ============================================= */
 
-/* Everything centered in the middle of the screen.
-   Bottom padding = 18px empty row + 16px gap in the design */
+/* Everything in the middle of the screen */
 .ride-booked {
     display: flex;
     flex-direction: column;
@@ -492,7 +489,7 @@
 }
 
 /* ===== Driver ===== */
-/* Driver on the left, plate + message on the right (uses .row .card): grey card, no border */
+/* Grey card: driver on the left, plate + message on the right */
 .booked-driver {
     height: 71px;
     margin-bottom: 16px;
@@ -592,7 +589,7 @@
     height: 12px;
 }
 
-/* Cancel booking link (uses .bottom-actions .text-links), a bit lower than other pages */
+/* Cancel booking link, a bit lower here */
 .booked-cancel {
     bottom: 113px;
 }
@@ -639,7 +636,7 @@
 /* Date / time input inside .field, no box of its own */
 .post-input {
     flex: 1;
-    min-width: 0; /* Date / time inputs are wide by default, this lets them shrink */
+    min-width: 0; /* lets it shrink */
     font-family: inherit;
     font-size: 16px;
     color: inherit;
@@ -648,9 +645,8 @@
     outline: none; /* no blue box when you click it */
 }
 
-/* Hide the browser's own calendar / clock icon (we already show our own).
-   The icon is made invisible and stretched over the whole input,
-   so clicking anywhere on the date or time still opens the picker. */
+/* Hide the browser's calendar / clock icon (we show our own).
+   Clicking the input still opens the picker. */
 .post-input[type="date"],
 .post-input[type="time"] {
     position: relative;
@@ -702,7 +698,7 @@
     top: 66px;
     left: 50%;
     z-index: 10;
-    transform: translateX(-50%); /* move left by half its width = centered */
+    transform: translateX(-50%); /* centered */
     white-space: nowrap; /* keep the text on one line */
 }
 
@@ -775,7 +771,7 @@
     color: var(--brown);
 }
 
-/* 32px gap above the button (the 16px under the input collapses into it) */
+/* 32px above the button */
 .login-btn {
     margin-top: 32px;
     margin-bottom: 8px;
@@ -820,7 +816,7 @@
     cursor: pointer;
 }
 
-/* Icons at 1.5x inside the .icon-circle */
+/* Bigger icons in the circle */
 .role-card .icon-location {
     width: 17.5px;
     height: 22.5px;
@@ -863,7 +859,6 @@
 
 /* =============================================
    Driver home page (driver-home.html)
-   Trip card keeps its normal 16px gap below
    ============================================= */
 
 .driver-title {
@@ -1003,8 +998,7 @@
 
 /* =============================================
    Personal info page (account-info.html)
-   Uses the Account page parts: .account-top-bar,
-   .account-title, .account-line
+   Also uses the Account page styles
    ============================================= */
 
 /* 80px avatar in the middle */
@@ -1040,8 +1034,7 @@
 
 /* =============================================
    Saved places page (account-saved.html)
-   Uses the Account page parts: .account-top-bar,
-   .account-title, .account-line
+   Also uses the Account page styles
    ============================================= */
 
 /* Purple circle with icon, name + address on the right */
@@ -1074,7 +1067,7 @@
 
 /* =============================================
    Ride history page (account-history.html)
-   Uses .account-title and the .trips-card from Your trips
+   Also uses .account-title and .trips-card
    ============================================= */
 
 /* back arrow in a 32px row, 8px above the title */
@@ -1235,7 +1228,7 @@
 }
 
 @media (min-width: 600px) {
-    /* 788px column under the 64px top nav */
+    /* 788px wide, in the middle */
     .chat-page {
         max-width: 836px;
         min-height: calc(100vh - 64px);

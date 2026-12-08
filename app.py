@@ -165,7 +165,7 @@ def d_publish_ride(ride_id):
     cursor.close()
     conn.close()
 
-    return render_template("driver-post-ride-view.html", ride=ride)
+    return render_template("driver-activity-posted.html", ride=ride)
 
 
 

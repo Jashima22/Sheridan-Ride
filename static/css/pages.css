@@ -402,7 +402,7 @@
 
 
 /* =============================================
-   Ride booked page (rider-already-booked.html), shown after Confirm
+   Ride booked page (rider-confirm-booked.html), shown after Confirm
    ============================================= */
 
 /* Everything in the middle of the screen */
@@ -462,7 +462,7 @@
 
 
 /* =============================================
-   Booked ride page (rider-booked.html)
+   Booked ride page (rider-activity-booked.html)
    ============================================= */
 
 .booked-seats {
@@ -670,7 +670,7 @@
 
 
 /* =============================================
-   Your trips page (driver-post-ride-view.html), shown after Post ride
+   Your trips page (driver-activity-posted.html), shown after Post ride
    ============================================= */
 
 /* Toast floats at the top middle of the screen */

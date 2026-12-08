@@ -627,6 +627,7 @@ button {
     padding: 10px 16px 14px;
     background-color: var(--light-grey); /* same grey as the card, no border */
     border-radius: 0 0 16px 16px;
+    box-shadow: 0 8px 16px rgba(59, 38, 5, 0.1); /* shadow only below */
 }
 
 /* Hide the box when there is nothing in it */

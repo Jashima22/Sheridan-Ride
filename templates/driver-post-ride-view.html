@@ -18,9 +18,9 @@
 
     <!-- ===== Top nav (web only, see layout.css) ===== -->
     <nav class="top-nav">
-        <a class="top-nav-logo" href="rider-home.html">Sheridan Ride</a>
+        <a class="top-nav-logo" href="driver-home.html">Sheridan Ride</a>
         <div class="top-nav-links">
-            <a class="top-nav-link" href="rider-home.html">
+            <a class="top-nav-link" href="driver-home.html">
                 <span class="icon icon-home"></span>
                 Home
             </a>
@@ -38,9 +38,6 @@
             </a>
         </div>
         <div class="top-nav-actions">
-            <button class="top-nav-bell" type="button" aria-label="Notifications">
-                <span class="icon icon-bell"></span>
-            </button>
             <span class="avatar">A</span>
         </div>
     </nav>
@@ -55,22 +52,27 @@
         </span>
     </div>
 
+    <!-- ===== Back arrow (web only, see layout.css) ===== -->
+    <a class="web-back" href="driver-post-confirm.html">
+        <span class="icon icon-back"></span>
+    </a>
+
+    <!-- ===== Toast (top middle of the screen) ===== -->
+    <p class="toast trips-toast">
+        <span class="icon icon-tick"></span>
+        Your ride is posted
+    </p>
+
     <div class="container">
 
         <main>
 
-            <!-- ===== Top bar with toast ===== -->
-            <div class="top-bar row top-bar-toast">
-                <a href="driver-post-confirm.html">
-                    <span class="icon icon-back"></span>
+            <!-- ===== Account bar (mobile only, see layout.css) ===== -->
+            <div class="account-bar">
+                <a class="account-link" href="#">
+                    <span class="avatar">Z</span>
+                    Zheng
                 </a>
-                <p class="toast">
-                    <span class="icon icon-tick"></span>
-                    Your ride is posted
-                </p>
-                <button type="button">
-                    <span class="icon icon-bell"></span>
-                </button>
             </div>
 
             <h1 class="title-large trips-title">Your Trips</h1>
@@ -78,7 +80,7 @@
             <!-- ===== Trip list ===== -->
             <div class="trips-list">
 
-                <!-- New trip (just posted): dark border + "new" tag -->
+                <!-- New trip (just posted): dark border -->
                 <div class="card card-dark trips-card">
                     <div class="row trips-card-main">
                         <p>8:00 AM, TODAY</p>
@@ -90,10 +92,9 @@
                     </div>
                     <div class="row trips-card-actions">
                         <div class="trips-tags">
-                            <p class="tag tag-gray trips-tag">1 request</p>
-                        <p class="tag tag-purple trips-tag">new</p>
+                            <p class="tag tag-gray trips-tag">0 requests</p>
                         </div>
-                        <button class="btn btn-primary" type="button" onclick="">See details</button>
+                        <a class="btn btn-primary" href="#">See details</a>
                     </div>
                 </div>
 
@@ -110,7 +111,7 @@
                         <div class="trips-tags">
                             <p class="tag tag-gray trips-tag">2 requests</p>
                         </div>
-                        <button class="btn btn-primary" type="button" onclick="">See details</button>
+                        <a class="btn btn-primary" href="#">See details</a>
                     </div>
                 </div>
 
@@ -120,15 +121,11 @@
 
     </div>
 
-    <!-- ===== Bottom tab bar ===== -->
+    <!-- ===== Bottom tab bar (driver: Home, Post, Activity) ===== -->
     <nav class="tab-bar">
-        <a class="tab" href="rider-home.html">
+        <a class="tab" href="driver-home.html">
             <span class="icon icon-home"></span>
             Home
-        </a>
-        <a class="tab" href="rider-search-results.html">
-            <span class="icon icon-search"></span>
-            Find
         </a>
         <a class="tab" href="driver-post.html">
             <span class="icon icon-add"></span>

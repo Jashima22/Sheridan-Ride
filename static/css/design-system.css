@@ -108,7 +108,7 @@ button {
    Icons
    Every SVG file is black. The shape comes from the file,
    the colour comes from background-color.
-   Use: <span class="icon icon-bell"></span>
+   Use: <span class="icon icon-back"></span>
    Other colour: set background-color on your own class.
    ============================================= */
 
@@ -146,13 +146,6 @@ button {
     background-color: var(--black);
     -webkit-mask-image: url("/static/images/icon-battery.svg");
     mask-image: url("/static/images/icon-battery.svg");
-}
-
-.icon-bell {
-    width: 18px;
-    height: 22px;
-    -webkit-mask-image: url("/static/images/icon-bell.svg");
-    mask-image: url("/static/images/icon-bell.svg");
 }
 
 .icon-calendar {
@@ -245,6 +238,14 @@ button {
     mask-image: url("/static/images/icon-search.svg");
 }
 
+.icon-send {
+    width: 20px;
+    height: 20px;
+    background-color: var(--brown);
+    -webkit-mask-image: url("/static/images/icon-send.svg");
+    mask-image: url("/static/images/icon-send.svg");
+}
+
 .icon-star {
     width: 15px;
     height: 15px;
@@ -334,26 +335,6 @@ button {
     background-color: var(--light-purple);
 }
 
-.tag-yellow {
-    background-color: var(--lime);
-}
-
-/* Yellow status tag with a tick ("Accepting requests").
-   width: fit-content keeps it as wide as its text */
-.status-tag {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    width: fit-content;
-    padding: 4px 8px;
-    font-weight: 600;
-}
-
-.status-tag .icon {
-    width: 11px;
-    height: 11px;
-}
-
 
 /* =============================================
    Buttons
@@ -404,6 +385,9 @@ button {
 
 /* White round button with a light border */
 .circle-btn {
+    display: inline-flex; /* icon in the middle, also for <a> */
+    align-items: center;
+    justify-content: center;
     width: 36px;
     height: 36px;
     vertical-align: middle;
@@ -702,11 +686,6 @@ button {
     height: 16px;
 }
 
-/* Empty field (e.g. "Departing"): light-brown text */
-.field-placeholder {
-    color: var(--light-brown);
-}
-
 /* White field with a brown border instead of grey (Post a ride) */
 .field-outline {
     background-color: var(--white);
@@ -738,7 +717,7 @@ button {
 
 
 /* =============================================
-   Ride header: status tag + big time + date
+   Ride header: big time + date
    (Booked ride result, Post ride details)
    ============================================= */
 
@@ -746,7 +725,6 @@ button {
     margin-bottom: 16px;
 }
 
-.ride-header .status-tag,
 .ride-header .title-large {
     margin-bottom: 4px;
 }

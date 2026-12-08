@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal info</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/css/design-system.css">
+    <link rel="stylesheet" href="/static/css/layout.css">
+    <link rel="stylesheet" href="/static/css/pages.css">
+</head>
+<body>
+
+    <!-- ===== Top nav (web only, see layout.css) ===== -->
+    <nav class="top-nav">
+        <a class="top-nav-logo" href="driver-home.html">Sheridan Ride</a>
+        <div class="top-nav-links">
+            <a class="top-nav-link active" href="driver-home.html">
+                <span class="icon icon-home"></span>
+                Home
+            </a>
+            <a class="top-nav-link" href="rider-search-results.html">
+                <span class="icon icon-search"></span>
+                Find
+            </a>
+            <a class="top-nav-link" href="driver-post.html">
+                <span class="icon icon-add"></span>
+                Post
+            </a>
+            <a class="top-nav-link" href="driver-post-ride-view.html">
+                <span class="icon icon-calendar"></span>
+                Activity
+            </a>
+        </div>
+        <div class="top-nav-actions">
+            <span class="avatar">A</span>
+        </div>
+    </nav>
+
+    <!-- ===== Phone status bar (mobile only, see layout.css) ===== -->
+    <div class="status-bar">
+        <span class="status-bar-time">9:41</span>
+        <span class="status-bar-levels">
+            <span class="icon icon-cellular"></span>
+            <span class="icon icon-wifi"></span>
+            <span class="icon icon-battery"></span>
+        </span>
+    </div>
+
+    <div class="container">
+
+        <!-- ===== Top bar ===== -->
+        <div class="top-bar row account-top-bar">
+            <a href="account.html">
+                <span class="icon icon-back"></span>
+            </a>
+        </div>
+
+        <main>
+
+            <h1 class="title-large account-title">Personal info</h1>
+
+            <!-- ===== Big avatar in the middle ===== -->
+            <div class="info-avatar-row">
+                <span class="avatar info-avatar">Z</span>
+            </div>
+
+            <!-- ===== Info list ===== -->
+            <div class="card">
+                <div class="info-row">
+                    <p class="small-text info-label">Name</p>
+                    <p class="info-value">Zheng</p>
+                </div>
+                <div class="account-line"></div>
+                <div class="info-row">
+                    <p class="small-text info-label">Email</p>
+                    <p class="info-value">zheng@sheridancollege.ca</p>
+                </div>
+                <div class="account-line"></div>
+                <div class="info-row">
+                    <p class="small-text info-label">Phone</p>
+                    <p class="info-value">(905) 555-0142</p>
+                </div>
+                <div class="account-line"></div>
+                <div class="info-row">
+                    <p class="small-text info-label">Program</p>
+                    <p class="info-value">Interactive Media Management</p>
+                </div>
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

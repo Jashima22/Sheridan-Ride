@@ -108,11 +108,8 @@
 }
 
 
-/* ===== Account bar: avatar + name, bell on the right (mobile only) ===== */
+/* ===== Account bar: avatar + name (mobile only) ===== */
 .account-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
     margin: 7px 0 8px; /* design: 71px from the top, 8px above the page */
 }
 
@@ -126,14 +123,7 @@
     text-decoration: none;
 }
 
-.account-bell {
-    width: 24px;
-    height: 24px;
-    background: none;
-    border: none;
-}
-
-/* web: the top nav already has the avatar and bell */
+/* web: the top nav already has the avatar */
 @media (min-width: 600px) {
     .account-bar {
         display: none;
@@ -141,20 +131,17 @@
 }
 
 
-/* ===== Top bar (back + bell) ===== */
+/* ===== Top bar (back) ===== */
 .top-bar {
     height: 44px;
     margin-bottom: 16px;
 }
 
-.top-bar a,
-.top-bar button {
+.top-bar a {
     width: 24px;
     height: 24px;
     line-height: 24px;
     text-align: center;
-    background: none;
-    border: none;
 }
 
 /* web: only the back arrow, top left */
@@ -170,10 +157,6 @@
 
     .top-bar a {
         width: 30px;
-    }
-
-    .top-bar button {
-        display: none;
     }
 
     .top-bar .icon-back {
@@ -212,7 +195,7 @@
     position: fixed;
     left: 50%;
     bottom: 22px;
-    transform: translateX(-50%);
+    transform: translateX(-50%); /* move left by half its width = centered */
     display: flex;
     width: 289px;
     height: 62px;
@@ -360,15 +343,5 @@
         justify-content: flex-end;
         gap: 16px;
         padding-right: 24px;
-    }
-
-    .top-nav-bell {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 24px;
-        height: 24px;
-        background: none;
-        border: none;
     }
 }

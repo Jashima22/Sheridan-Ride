@@ -103,7 +103,7 @@
 }
 
 /* ===== Search summary ===== */
-/* Route, time and Edit button side by side (uses .card .card-dark) */
+/* Route, time and Edit button side by side (uses .card) */
 .search-summary {
     display: flex;
     align-items: center;
@@ -148,22 +148,10 @@
     font-weight: 700;
 }
 
-/* One ride (uses .card): grey card, no border */
+/* One ride (uses .card) */
 .search-ride {
     margin-bottom: 16px; /* 16px between cards */
     padding: 16px;
-    background-color: var(--light-grey);
-    border-color: transparent;
-}
-
-/* The recommended ride (only one): dark border */
-.search-ride-best {
-    border-color: var(--brown);
-}
-
-/* White "Join trip" button, no border */
-.search-ride .btn-secondary {
-    border-color: transparent;
 }
 
 /* Time on the left, price on the right (uses .row) */
@@ -225,11 +213,6 @@
 .search-seats {
     padding: 4px 12px;
     font-weight: 600;
-}
-
-/* Seats tag is white on the grey card */
-.search-ride .tag-gray {
-    background-color: var(--white);
 }
 
 @media (min-width: 600px) {
@@ -436,7 +419,7 @@
     margin-bottom: 24px;
 }
 
-/* ===== Trip (uses .card .trip-card .trip-card-grey) ===== */
+/* ===== Trip (uses .card .trip-card .trip-card-compact) ===== */
 .ride-booked-trip {
     margin-bottom: 24px;
 }
@@ -489,13 +472,11 @@
 }
 
 /* ===== Driver ===== */
-/* Grey card: driver on the left, plate + message on the right */
+/* Driver on the left, plate + message on the right */
 .booked-driver {
     height: 71px;
     margin-bottom: 16px;
     padding: 14px 12px;
-    background-color: var(--light-grey);
-    border: none;
 }
 
 /* Avatar + name side by side */
@@ -1081,6 +1062,11 @@
     margin-bottom: 12px;
 }
 
+/* route is the last thing in the card, no space under it */
+.history-list .trips-card-route {
+    margin-bottom: 0;
+}
+
 @media (min-width: 600px) {
     .history-top-bar {
         margin: 0;
@@ -1207,7 +1193,8 @@
     font-family: inherit;
     font-size: 16px;
     color: var(--brown);
-    border: 1px solid var(--beige);
+    background-color: var(--light-grey); /* grey like the other inputs */
+    border: none;
     border-radius: 999px;
 }
 
@@ -1243,5 +1230,26 @@
 
     .chat-line {
         margin: 0;
+    }
+}
+
+
+/* =============================================
+   Ride details page (driver-post-detail.html)
+   Also uses the Confirm your ride styles
+   ============================================= */
+
+.post-detail-requests {
+    font-weight: 400;
+    color: var(--light-brown);
+}
+
+.post-detail-cancel {
+    font-size: 14px;
+}
+
+@media (min-width: 600px) {
+    .post-detail-cancel {
+        font-size: 12px;
     }
 }

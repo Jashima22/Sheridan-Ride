@@ -46,56 +46,51 @@ def home():
             "role": 2
         })
 # LOGIN
-@app.route("/login", methods=["POST","GET"])
+@app.route("/login", methods=["POST", "GET"])
 def login():
-        email = request.form["email"]
-        password = request.form["password"]
+    if request.method == "GET":
+        return jsonify({"status": "error", "message": "Please log in (POST email and password)"}), 401
 
-        conn = get_db_connection()
-        cursor = conn.cursor(dictionary=True)
+    email = request.form.get("email")
+    password = request.form.get("password")
+    if not email or not password:
+        return jsonify({"status": "error", "message": "email and password required"}), 400
 
-        cursor.execute(
-            "SELECT * FROM `users` WHERE `email` = %s AND `password` = %s",
-            (email, password),
-        )
-        user = cursor.fetchone()
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+    cursor.execute(
+        "SELECT * FROM `users` WHERE `email` = %s AND `password` = %s",
+        (email, password),
+    )
+    user = cursor.fetchone()
+    cursor.close()
+    conn.close()
 
-        cursor.close()
-        conn.close()
-
-        if user:
-           
-            session["user_id"] = user["user_id"]
-            session["name"] = user["name"]
-            session.pop("role", None)
-            return jsonify({
+    if user:
+        session["user_id"] = user["user_id"]
+        session["name"] = user["name"]
+        session.pop("role", None)
+        return jsonify({
             "status": "success",
             "message": "Logged in successfully, navigated to choose-role",
             "user_id": user["user_id"],
             "name": user["name"],
-          
         })
-        else:
-            return  jsonify({
-            "screen": "login",
-            "status": "error",
-            "message": "Invalid email or password"
-        }), 401
-
-    
+    return jsonify({"screen": "login", "status": "error", "message": "Invalid email or password"}), 401 
 
 @app.route("/choose-role", methods=["GET", "POST"])
 def choose_role():
-   
     if "user_id" not in session:
-        return redirect(url_for("login"))
-        
+        return jsonify({"status": "error", "message": "Not logged in (no session cookie received)"}), 401
 
     if request.method == "POST":
-        selected_role = int(request.form["role"])  # 1 = Driver, 2 = Rider
+        role = request.form.get("role")
+        if role not in ("1", "2"):
+            return jsonify({"status": "error", "message": "role must be 1 (Driver) or 2 (Rider)"}), 400
+
+        selected_role = int(role)
         session["role"] = selected_role
 
-        
         conn = get_db_connection()
         cursor = conn.cursor()
         cursor.execute(
@@ -106,14 +101,18 @@ def choose_role():
         cursor.close()
         conn.close()
 
-      
-        return redirect(url_for("home"))
+        return jsonify({
+            "status": "success",
+            "message": "Role saved",
+            "role": selected_role,
+            "navigated_to": "driver-home" if selected_role == 1 else "rider-home",
+        })
+
     return jsonify({
         "status": "awaiting_role",
         "user_id": session["user_id"],
-        "name": session["name"]
+        "name": session["name"],
     })
-  
 # PASSENGER ROUTES
 
 @app.route("/passenger/available-rides")

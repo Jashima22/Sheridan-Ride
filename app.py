@@ -20,28 +20,34 @@ def get_db_connection():
         port=int(os.getenv("MYSQL_PORT"))
     )
 
-
 # HOME
 @app.route("/")
 def home():
-    if "user_id" not in session:
+ if "user_id" not in session:
         return redirect(url_for("login"))
 
-    # If logged in but hasn't picked a role yet, send to Screen 2
-    if "role" not in session:
+ if "role" not in session:
         return redirect(url_for("choose_role"))
 
-    if session["role"] == 1:
-        # Driver Dashboard (Screen 3 bottom: "Nice to see you, Zheng / Post a new ride")
-        return render_template("driver-home.html", name=session["name"])
-    else:
-        # Rider Dashboard (Screen 3 top: "Nice to see you, Ashley / Search rides")
-        return render_template("rider-home.html", name=session["name"])
-
+ if session["role"] == 1:
+        return jsonify({
+            "status": "success",
+            "navigated_to": "driver-home",
+            "user_id": session["user_id"],
+            "name": session["name"],
+            "role": 1
+        })
+ else:
+        return jsonify({
+            "status": "success",
+            "navigated_to": "rider-home",
+            "user_id": session["user_id"],
+            "name": session["name"],
+            "role": 2
+        })
 # LOGIN
-@app.route("/login", methods=["GET", "POST"])
+@app.route("/login", methods=["POST","GET"])
 def login():
-    if request.method == "POST":
         email = request.form["email"]
         password = request.form["password"]
 
@@ -58,27 +64,38 @@ def login():
         conn.close()
 
         if user:
-            # User exists! Save identity in session and move to Screen 2 (Choose Role)
+           
             session["user_id"] = user["user_id"]
             session["name"] = user["name"]
             session.pop("role", None)
-            return redirect(url_for("choose_role"))
+            return jsonify({
+            "status": "success",
+            "message": "Logged in successfully, navigated to choose-role",
+            "user_id": user["user_id"],
+            "name": user["name"],
+          
+        })
         else:
-            return render_template("login.html", error="Invalid email or password")
+            return  jsonify({
+            "screen": "login",
+            "status": "error",
+            "message": "Invalid email or password"
+        }), 401
 
-    return render_template("login.html")
+    
 
 @app.route("/choose-role", methods=["GET", "POST"])
 def choose_role():
-    # Kick back to login if they haven't logged in yet
+   
     if "user_id" not in session:
         return redirect(url_for("login"))
+        
 
     if request.method == "POST":
-        selected_role = int(request.form["role"])  # 1 = Driver, 0 = Rider
+        selected_role = int(request.form["role"])  # 1 = Driver, 2 = Rider
         session["role"] = selected_role
 
-        # Optional: Also update their active role in the MySQL users table
+        
         conn = get_db_connection()
         cursor = conn.cursor()
         cursor.execute(
@@ -89,11 +106,14 @@ def choose_role():
         cursor.close()
         conn.close()
 
-        # Navigate to respective dashboard
+      
         return redirect(url_for("home"))
-
-    return render_template("choose-role.html", name=session.get("name"))
-
+    return jsonify({
+        "status": "awaiting_role",
+        "user_id": session["user_id"],
+        "name": session["name"]
+    })
+  
 # PASSENGER ROUTES
 
 @app.route("/passenger/available-rides")
@@ -120,32 +140,46 @@ def p_confirmed_rides():
 
 @app.route("/driver/post-ride", methods=["POST"])
 def d_post_rides():
-    if request.method == "POST":
-     
-        start = request.form["start"]
-        end = request.form["end"]
-        date = request.form["date"]
-        time = request.form["time"]
-        seats = int(request.form["seats"])
+    if "user_id" not in session:
+        return jsonify({"status": "error", "message": "Login required"}), 401
 
-        conn = get_db_connection()
-        cursor = conn.cursor()
-    
-        cursor.execute('''
-                    
+    if session.get("role") != 1:
+        return jsonify({"status": "error", "message": "Driver role required"}), 403
+
+    start = request.form["start"]
+    end = request.form["end"]
+    date = request.form["date"]
+    time = request.form["time"]
+    seats = int(request.form["seats"])
+    price = float(request.form.get("price", 12))
+    driver_id = session["user_id"]
+
+    conn = get_db_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
         INSERT INTO `rides` 
-    (`ride_id`, `driver_id`, `pickup_location`, `dropoff_location`, `ride_date`, `ride_time`, `total_seats`, `available_seats`, `price_per_seat`, `view_status`) 
-    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s);''', 
-    (None, 2, start, end, date, time, seats, seats, 12, 0)
-)
-        conn.commit()
-        ride_id = cursor.lastrowid
-        print("NEW RIDE ID:", ride_id)
-        cursor.close()
-        conn.close()
+        (`driver_id`, `pickup_location`, `dropoff_location`, `ride_date`, `ride_time`, `total_seats`, `available_seats`, `price_per_seat`, `view_status`) 
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+    """, (driver_id, start, end, date, time, seats, seats, price, 0))
 
-    return render_template("driver-post-confirm.html",ride_id=ride_id, start=start, end=end, date=date, time=time, seats=seats)
+    conn.commit()
+    ride_id = cursor.lastrowid
+    cursor.close()
+    conn.close()
 
+    return jsonify({
+        "status": "success",
+        "message": "Ride created as private (view_status = 0)",
+        "ride_id": ride_id,
+        "driver_id": driver_id,
+        "start": start,
+        "end": end,
+        "date": date,
+        "time": time,
+        "seats": seats,
+        "price_per_seat": price
+    })
 @app.route("/driver/publish-ride/<int:ride_id>")
 def d_publish_ride(ride_id):
     conn = get_db_connection()
@@ -215,4 +249,4 @@ def get_stops():
 @app.route("/logout")
 def logout():
     session.clear()
-    return redirect(url_for("home"))
+    return jsonify({"status": "logged_out", "message": "Session cleared"})

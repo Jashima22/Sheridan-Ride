@@ -1,0 +1,24 @@
+[
+    {
+        "_id": "bd00e6f6-9a79-47f5-9596-e7624c78f3ab",
+        "colId": "history",
+        "containerId": "",
+        "name": "http://127.0.0.1:5001/choose-role",
+        "url": "http://127.0.0.1:5001/choose-role",
+        "method": "POST",
+        "sortNum": 0,
+        "created": "2026-12-08T21:11:23.906Z",
+        "modified": "2026-12-08T21:11:23.906Z",
+        "headers": [],
+        "body": {
+            "type": "formencoded",
+            "raw": [],
+            "form": [
+                {
+                    "name": "role",
+                    "value": "2"
+                }
+            ]
+        }
+    }
+]

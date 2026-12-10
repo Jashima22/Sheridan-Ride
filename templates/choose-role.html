@@ -61,10 +61,10 @@
         </header>
 
         <!-- ===== Roles ===== -->
-        <form method="POST" action="/choose-role">
+        <form method="POST" action="/choose-role" id="roleForm">
             <div class="role-list">
                 <!-- Rider: value 0 -->
-                <input class="role-radio" type="radio" id="role-rider" name="role" value="0" checked>
+                <input class="role-radio" type="radio" id="role-rider" name="role" value="2" checked>
                 <label class="role-card" for="role-rider">
                     <span class="icon-circle">
                         <span class="icon icon-location"></span>
@@ -90,7 +90,7 @@
 
             <button class="btn btn-primary btn-large role-btn" type="submit">Continue</button>
         </form>
-
+<script src="/static/js/nav.js"></script>
     </main>
 
 </body>

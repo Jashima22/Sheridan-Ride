@@ -64,29 +64,30 @@
         </header>
 
         <!-- ===== Form ===== -->
-        <form method="POST" action="/login">
+        <form method="POST" action="/login" name="loginForm">
             <label class="login-label" for="email">Email</label>
             <div class="login-field">
                 <span class="icon icon-message"></span>
-                <input type="email" id="email" name="email"
+                <input type="email" id="email" name="email" value="jes.driver@gmail.com"
                        placeholder="name@sheridancollege.ca" required>
             </div>
 
             <label class="login-label" for="password">Password</label>
             <div class="login-field">
                 <span class="icon icon-lock"></span>
-                <input type="password" id="password" name="password"
+                <input type="password" id="password" name="password" value="jes12"
                        placeholder="••••••••" required>
             </div>
 
-            <button class="btn btn-primary btn-large login-btn" type="submit">Log in</button>
+            <input class="btn btn-primary btn-large login-btn" type="submit" value="Log in">
 
             <div class="text-links login-links">
                 <a href="#">Sign up</a>
             </div>
         </form>
 
-    </main>
+        <section id="error"></section>
+<script src="/static/js/login.js"></script>
 
 </body>
 </html>

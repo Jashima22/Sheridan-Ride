@@ -108,27 +108,173 @@ def choose_role():
 def p_available_rides():
     return "Passenger - Available Rides"
 
-@app.route("/passenger/search_rides", methods=["GET"])
-def p_search_rides():
-    return "Passenger - Search Rides"
 
 @app.route("/passenger/ride/<int:ride_id>")
 def p_ride_details(ride_id):
-    return f"Passenger - Ride Details: {ride_id}"
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+    cursor.execute("""
+        SELECT r.ride_id, r.date, r.time, r.available_seats, r.price_per_seat,
+               s1.stopName AS start_name, s2.stopName AS end_name,
+               u.name AS driver_name
+        FROM `rides` r
+        JOIN `stops` s1 ON r.start_ride = s1.stopId
+        JOIN `stops` s2 ON r.stop_ride = s2.stopId
+        JOIN `users` u ON r.driver_id = u.user_id
+        WHERE r.ride_id = %s AND r.view_status = 1
+    """, (ride_id,))
+    ride = cursor.fetchone()
+    cursor.close()
+    conn.close()
+
+    if ride is None:
+        return redirect(url_for("find_page"))
+
+    ride["time"] = str(ride["time"])[:-3]
+    return render_template("rider-confirm-ride.html", name=session["name"], ride=ride)
 
 
 @app.route("/passenger/book-ride/<int:ride_id>", methods=["POST"])
+# In app.py, replace your whole p_book_ride() with this
+
+@app.route("/passenger/book-ride/<int:ride_id>", methods=["POST"])
 def p_book_ride(ride_id):
-    return f"Booking Ride: {ride_id}"
+    if session.get("role") != 2:
+        return jsonify({"status": "error", "message": "Log in as a rider to book"}), 403
+
+    seats = request.form.get("seats", type=int)
+    if not seats or seats < 1:
+        return jsonify({"status": "error", "message": "Choose at least 1 seat"}), 400
+
+    conn = get_db_connection()
+    cursor = conn.cursor()
+
+    # has this rider already booked this ride?
+    cursor.execute("SELECT `booking_id` FROM `ride_bookings` WHERE `ride_id` = %s AND `passenger_id` = %s",
+                   (ride_id, session["user_id"]))
+
+    if cursor.fetchone():
+        cursor.close()
+        conn.close()
+        return jsonify({"status": "error", "message": "You already booked this ride"}), 400
+
+    # take the seats only if enough are still free
+    cursor.execute("""
+        UPDATE `rides` SET `available_seats` = `available_seats` - %s
+        WHERE `ride_id` = %s AND `available_seats` >= %s
+    """, (seats, ride_id, seats))
+
+    if cursor.rowcount == 0:
+        cursor.close()
+        conn.close()
+        return jsonify({"status": "error", "message": "Not enough seats left"}), 400
+
+    # save the booking
+    cursor.execute("""
+        INSERT INTO `ride_bookings` (`ride_id`, `passenger_id`, `seats_booked`)
+        VALUES (%s, %s, %s)
+    """, (ride_id, session["user_id"], seats))
+    conn.commit()
+    booking_id = cursor.lastrowid
+
+    cursor.close()
+    conn.close()
+
+    return jsonify({"status": "success", "booking_id": booking_id})
+
+@app.route("/rider/activity")
+def p_activity_page():
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+    return render_template("rider-activity-booked.html", name=session["name"])
+
+@app.route("/rider/booked/<int:booking_id>")
+def p_booked_page(booking_id):
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+    cursor.execute("""
+        SELECT b.booking_id, r.time,
+               s1.stopName AS start_name, s2.stopName AS end_name
+        FROM `ride_bookings` b
+        JOIN `rides` r ON b.ride_id = r.ride_id
+        JOIN `stops` s1 ON r.start_ride = s1.stopId
+        JOIN `stops` s2 ON r.stop_ride = s2.stopId
+        WHERE b.booking_id = %s AND b.passenger_id = %s
+    """, (booking_id, session["user_id"]))
+    ride = cursor.fetchone()
+    cursor.close()
+    conn.close()
+
+    if ride is None:
+        return redirect(url_for("p_activity_page"))
+
+    ride["time"] = str(ride["time"])[:-3]
+    return render_template("rider-confirm-booked.html", name=session["name"], ride=ride)
 
 
 @app.route("/passenger/confirmed-rides")
 def p_confirmed_rides():
-    return "Passenger - Confirmed Rides"
+    if "user_id" not in session:
+        return jsonify({"status": "error", "message": "Login required"}), 401
+
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+    cursor.execute("""
+        SELECT b.booking_id, b.seats_booked, r.date, r.time,
+               s1.stopName AS start_name, s2.stopName AS end_name,
+               u.name AS driver_name,
+               (SELECT COUNT(*) FROM `ride_bookings` o
+                WHERE o.ride_id = r.ride_id AND o.passenger_id != b.passenger_id) AS other_riders
+        FROM `ride_bookings` b
+        JOIN `rides` r ON b.ride_id = r.ride_id
+        JOIN `stops` s1 ON r.start_ride = s1.stopId
+        JOIN `stops` s2 ON r.stop_ride = s2.stopId
+        JOIN `users` u ON r.driver_id = u.user_id
+        WHERE b.passenger_id = %s AND r.date >= CURDATE()
+        ORDER BY r.date, r.time
+    """, (session["user_id"],))
+    rides = cursor.fetchall()
+    cursor.close()
+    conn.close()
+
+    for r in rides:
+        r["date"] = str(r["date"])
+        r["time"] = str(r["time"])
+    return jsonify({"status": "success", "rides": rides})
+
+
+@app.route("/passenger/cancel-booking/<int:booking_id>", methods=["POST"])
+def p_cancel_booking(booking_id):
+    conn = get_db_connection()
+    cursor = conn.cursor()
+
+    # give the seats back to the ride
+    cursor.execute("""
+        UPDATE `rides` r JOIN `ride_bookings` b ON r.ride_id = b.ride_id
+        SET r.available_seats = r.available_seats + b.seats_booked
+        WHERE b.booking_id = %s AND b.passenger_id = %s
+    """, (booking_id, session.get("user_id")))
+
+    cursor.execute("DELETE FROM `ride_bookings` WHERE `booking_id` = %s AND `passenger_id` = %s",
+                   (booking_id, session.get("user_id")))
+    conn.commit()
+    cursor.close()
+    conn.close()
+    return jsonify({"status": "success"})
+
+    cursor.execute("""
+        DELETE b FROM `ride_bookings` b JOIN `rides` r ON b.ride_id = r.ride_id
+        WHERE r.ride_id = %s AND r.driver_id = %s
+    """, (ride_id, session.get("user_id")))
 
 
 # DRIVER ROUTES
-# Paste into app.py, under "# DRIVER ROUTES"
 
 def driver_page(template):
     if session.get("role") != 1:
@@ -157,7 +303,6 @@ def find_page():
         return redirect(url_for("login"))
     return render_template("rider-search-results.html", name=session["name"])
 
-    # Paste into app.py, under "# DRIVER ROUTES"
 
 @app.route("/driver/post-confirm/<int:ride_id>")
 def d_post_confirm_page(ride_id):
@@ -193,8 +338,6 @@ def d_post_confirm_page(ride_id):
         end=ride["end_name"],
     )
 
-# In app.py, REPLACE your old p_search_rides() with this
-
 @app.route("/passenger/search_rides")
 def p_search_rides():
     if "user_id" not in session:
@@ -217,7 +360,7 @@ def p_search_rides():
     """
     values = []
 
-    # only filter by the boxes the rider filled in
+   
     if start:
         sql += " AND s1.stopName = %s"
         values.append(start)

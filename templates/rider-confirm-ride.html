@@ -18,19 +18,15 @@
 
     <!-- ===== Top nav (web only, see layout.css) ===== -->
     <nav class="top-nav">
-        <a class="top-nav-logo" href="rider-home.html">Sheridan Ride</a>
+        <a class="top-nav-logo" href="/">Sheridan Ride</a>
         <div class="top-nav-links">
-            <a class="top-nav-link" href="rider-home.html">
+            <a class="top-nav-link" href="/">
                 <span class="icon icon-home"></span>
                 Home
             </a>
-            <a class="top-nav-link active" href="rider-search-results.html">
+            <a class="top-nav-link active" href="/find">
                 <span class="icon icon-search"></span>
                 Find
-            </a>
-            <a class="top-nav-link" href="driver-post.html">
-                <span class="icon icon-add"></span>
-                Post
             </a>
             <a class="top-nav-link" href="#">
                 <span class="icon icon-calendar"></span>
@@ -38,12 +34,12 @@
             </a>
         </div>
         <div class="top-nav-actions">
-            <span class="avatar">A</span>
+            <span class="avatar">{{ name[0]|upper }}</span>
         </div>
     </nav>
 
     <!-- ===== Back arrow (web only, see layout.css) ===== -->
-    <a class="web-back" href="rider-search-results.html" aria-label="Back">
+    <a class="web-back" href="/find" aria-label="Back">
         <span class="icon icon-back"></span>
     </a>
 
@@ -63,7 +59,7 @@
         <div class="confirm-map">
             <img src="/static/images/map.png" alt="">
 
-            <a class="map-btn confirm-back-btn" href="rider-search-results.html">
+            <a class="map-btn confirm-back-btn" href="/find">
                 <span class="icon icon-back"></span>
             </a>
         </div>
@@ -76,12 +72,12 @@
 
                 <!-- Time + price -->
                 <div class="row confirm-headline">
-                    <p>7:45 AM</p>
-                    <p>$10</p>
+                    <p>{{ ride.time }}</p>
+                    <p>${{ ride.price_per_seat }}</p>
                 </div>
 
                 <p class="confirm-meta">
-                    Sat, Oct 24 · Jason <img src="/static/images/icon-verified.svg" alt="">
+                    {{ ride.date }} · {{ ride.driver_name }} <img src="/static/images/icon-verified.svg" alt="">
                 </p>
 
                 <!-- Route -->
@@ -89,16 +85,14 @@
                     <div class="stop">
                         <span class="icon icon-marker stop-marker"></span>
                         <div>
-                            <p class="stop-name">Lakeside Apartment</p>
-                            <p class="small-text">144 Front St, Oakville</p>
+                            <p class="stop-name">{{ ride.start_name }}</p>
                         </div>
                     </div>
 
                     <div class="stop">
                         <span class="marker-square stop-square"></span>
                         <div>
-                            <p class="stop-name">Sheridan College</p>
-                            <p class="small-text">Trafalgar Rd campus</p>
+                            <p class="stop-name">{{ ride.end_name }}</p>
                         </div>
                     </div>
                 </div>
@@ -107,7 +101,7 @@
                 <div class="row confirm-seats">
                     <div>
                         <p class="list-label">Seats</p>
-                        <p class="list-hint">3 seats available</p>
+                        <p class="list-hint">{{ ride.available_seats }} seats available</p>
                     </div>
                     <div class="stepper">
                         <button class="circle-btn" type="button">−</button>
@@ -122,7 +116,13 @@
                     <a class="confirm-change" href="#">Change</a>
                 </div>
 
-                <button class="btn btn-primary btn-large" type="button" onclick="">Confirm · $10</button>
+                <!-- message from rider-confirm.js -->
+                <p id="book-message"></p>
+
+                <button class="btn btn-primary btn-large" type="button" id="book-button"
+                        data-ride-id="{{ ride.ride_id }}"
+                        data-price="{{ ride.price_per_seat }}"
+                        data-available="{{ ride.available_seats }}">Confirm · ${{ ride.price_per_seat }}</button>
             </div>
 
         </main>
@@ -131,17 +131,13 @@
 
     <!-- ===== Bottom tab bar ===== -->
     <nav class="tab-bar">
-        <a class="tab" href="rider-home.html">
+        <a class="tab" href="/">
             <span class="icon icon-home"></span>
             Home
         </a>
-        <a class="tab active" href="rider-search-results.html">
+        <a class="tab active" href="/find">
             <span class="icon icon-search"></span>
             Find
-        </a>
-        <a class="tab" href="driver-post.html">
-            <span class="icon icon-add"></span>
-            Post
         </a>
         <a class="tab" href="#">
             <span class="icon icon-calendar"></span>
@@ -149,5 +145,6 @@
         </a>
     </nav>
 
+    <script src="/static/js/rider-confirm.js"></script>
 </body>
 </html>

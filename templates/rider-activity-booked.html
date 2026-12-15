@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Booked ride result</title>
+    <title>Your booked ride</title>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,27 +18,23 @@
 
     <!-- ===== Top nav (web only, see layout.css) ===== -->
     <nav class="top-nav">
-        <a class="top-nav-logo" href="rider-home.html">Sheridan Ride</a>
+        <a class="top-nav-logo" href="/">Sheridan Ride</a>
         <div class="top-nav-links">
-            <a class="top-nav-link" href="rider-home.html">
+            <a class="top-nav-link" href="/">
                 <span class="icon icon-home"></span>
                 Home
             </a>
-            <a class="top-nav-link" href="rider-search-results.html">
+            <a class="top-nav-link" href="/find">
                 <span class="icon icon-search"></span>
                 Find
             </a>
-            <a class="top-nav-link" href="driver-post.html">
-                <span class="icon icon-add"></span>
-                Post
-            </a>
-            <a class="top-nav-link active" href="#">
+            <a class="top-nav-link active" href="/rider/activity">
                 <span class="icon icon-calendar"></span>
                 Activity
             </a>
         </div>
         <div class="top-nav-actions">
-            <span class="avatar">A</span>
+            <span class="avatar">{{ name[0]|upper }}</span>
         </div>
     </nav>
 
@@ -56,116 +52,115 @@
 
         <main>
 
-            <!-- ===== Account bar (mobile only, see layout.css) ===== -->
             <div class="account-bar">
                 <a class="account-link" href="#">
-                    <span class="avatar">A</span>
-                    Ashley
+                    <span class="avatar">{{ name[0]|upper }}</span>
+                    {{ name }}
                 </a>
             </div>
 
-            <!-- ===== Status ===== -->
-            <div class="ride-header">
-                <p class="title-large">7:45 AM</p>
-                <p class="ride-header-date">
-                    <span class="icon icon-calendar"></span>
-                    Saturday, Oct 24 · in 2 days
-                </p>
+            <p class="toast trips-toast" id="toast" style="display:none">
+                <span class="icon icon-tick"></span>
+                Booking cancelled
+            </p>
+
+            <p id="activity-message">Loading...</p>
+
+            <!-- list of all booked rides -->
+            <div id="trips" style="display:none">
+                <h1 class="title-large trips-title">Your Trips</h1>
+                <div class="trips-list" id="trips-list"></div>
+                <p><a class="btn btn-secondary btn-large" href="/find">Find a ride</a></p>
             </div>
 
-            <!-- ===== Trip ===== -->
-            <div class="card trip-card trip-card-compact">
-                <div class="stop">
-                    <p class="stop-time">7:45</p>
-                    <span class="icon icon-marker stop-marker"></span>
-                    <div class="row stop-body">
-                        <p class="trip-place">Lakeside Apartment</p>
-                        <button class="btn btn-secondary" type="button" onclick="">Route</button>
+            <template id="trip-template">
+                <div class="card trips-card">
+                    <div class="row trips-card-main">
+                        <p class="trip-time"></p>
+                        <p class="trips-card-date"></p>
                     </div>
+                    <p class="trip-start"></p>
+                    <p class="trip-end"></p>
+                    <a class="btn btn-primary">See details</a>
+                </div>
+            </template>
+
+            <div id="booking" style="display:none">
+                <div class="ride-header">
+                    <p class="title-large" id="ride-time"></p>
+                    <p class="ride-header-date">
+                        <span class="icon icon-calendar"></span>
+                        <span id="ride-date"></span>
+                    </p>
                 </div>
 
-                <div class="stop">
-                    <p class="stop-time">8:00</p>
-                    <span class="marker-square stop-square"></span>
-                    <p class="trip-place">Sheridan College</p>
+                <div class="card trip-card trip-card-compact">
+                    <div class="stop">
+                        <p class="stop-time" id="start-time"></p>
+                        <span class="icon icon-marker stop-marker"></span>
+                        <div class="row stop-body">
+                            <p class="trip-place" id="ride-start"></p>
+                            <button class="btn btn-secondary" type="button">Route</button>
+                        </div>
+                    </div>
+                    <div class="stop">
+                        <p class="stop-time"></p>
+                        <span class="marker-square stop-square"></span>
+                        <p class="trip-place" id="ride-end"></p>
+                    </div>
+                    <span class="trip-line"></span>
                 </div>
 
-                <!-- Grey line between the two stops -->
-                <span class="trip-line"></span>
-            </div>
+                <p class="booked-seats" id="ride-seats"></p>
 
-            <p class="booked-seats">1 seat</p>
-
-            <!-- ===== Driver ===== -->
-            <div class="row card booked-driver">
-                <div class="booked-driver-info">
-                    <span class="icon icon-profile booked-avatar"></span>
-                    <div>
+                <div class="row card booked-driver">
+                    <div class="booked-driver-info">
+                        <span class="icon icon-profile booked-avatar"></span>
                         <p class="booked-driver-name">
-                            Jason
+                            <span id="driver-name"></span>
                             <img class="booked-verified" src="/static/images/icon-verified.svg" alt="">
                         </p>
-                        <p class="booked-car">White Honda Civic</p>
                     </div>
                 </div>
 
-                <div class="booked-driver-actions">
-                    <span class="booked-plate">BXKT 482</span>
-                    <a class="circle-btn" href="chat.html">
-                        <span class="icon icon-message"></span>
-                    </a>
-                </div>
-            </div>
+                <div class="booked-riders" id="other-riders"></div>
 
-            <!-- ===== Riders ===== -->
-            <div class="booked-riders">
-                <span class="booked-rider-avatars">
-                    <span class="booked-rider-avatar"><span class="icon icon-profile"></span></span>
-                    <span class="booked-rider-avatar"><span class="icon icon-profile"></span></span>
-                    <span class="booked-rider-avatar"><span class="icon icon-profile"></span></span>
-                </span>
-                You + 2 Sheridan riders
+                <p class="bottom-actions text-links booked-cancel">
+                    <a class="link-cancel" href="#cancel-sheet">Cancel booking</a>
+                </p>
             </div>
-
-            <!-- ===== Cancel (pushed to the bottom) ===== -->
-            <p class="bottom-actions text-links booked-cancel">
-                <a class="link-cancel" href="#cancel-sheet">Cancel booking</a>
-            </p>
 
         </main>
 
     </div>
 
-    <!-- ===== Bottom tab bar ===== -->
-    <nav class="tab-bar">
-        <a class="tab" href="rider-home.html">
-            <span class="icon icon-home"></span>
-            Home
-        </a>
-        <a class="tab" href="rider-search-results.html">
-            <span class="icon icon-search"></span>
-            Find
-        </a>
-        <a class="tab" href="driver-post.html">
-            <span class="icon icon-add"></span>
-            Post
-        </a>
-        <a class="tab active" href="#">
-            <span class="icon icon-calendar"></span>
-            Activity
-        </a>
-    </nav>
-
-    <!-- ===== Cancel booking sheet (opens from the Cancel booking link above) ===== -->
+    <!-- ===== Cancel booking sheet ===== -->
     <div class="sheet-overlay" id="cancel-sheet">
         <a class="sheet-backdrop" href="#" aria-label="Close"></a>
         <div class="sheet">
             <div class="grabber"></div>
             <h2 class="sheet-title">Cancel booking?</h2>
-            <a class="btn btn-danger btn-large" href="#">Cancel booking</a>
+            <a class="btn btn-danger btn-large" href="#" id="cancel-button">Cancel booking</a>
             <a class="btn btn-secondary btn-large" href="#">Keep booking</a>
         </div>
     </div>
 
+    <!-- ===== Bottom tab bar ===== -->
+    <nav class="tab-bar">
+        <a class="tab" href="/">
+            <span class="icon icon-home"></span>
+            Home
+        </a>
+        <a class="tab" href="/find">
+            <span class="icon icon-search"></span>
+            Find
+        </a>
+        <a class="tab active" href="/rider/activity">
+            <span class="icon icon-calendar"></span>
+            Activity
+        </a>
+    </nav>
+
+    <script src="/static/js/rider-activity.js"></script>
 </body>
 </html>

@@ -18,19 +18,15 @@
 
     <!-- ===== Top nav (web only, see layout.css) ===== -->
     <nav class="top-nav">
-        <a class="top-nav-logo" href="rider-home.html">Sheridan Ride</a>
+        <a class="top-nav-logo" href="/">Sheridan Ride</a>
         <div class="top-nav-links">
-            <a class="top-nav-link" href="rider-home.html">
+            <a class="top-nav-link" href="/">
                 <span class="icon icon-home"></span>
                 Home
             </a>
-            <a class="top-nav-link active" href="rider-search-results.html">
+            <a class="top-nav-link active" href="/find">
                 <span class="icon icon-search"></span>
                 Find
-            </a>
-            <a class="top-nav-link" href="driver-post.html">
-                <span class="icon icon-add"></span>
-                Post
             </a>
             <a class="top-nav-link" href="#">
                 <span class="icon icon-calendar"></span>
@@ -38,7 +34,7 @@
             </a>
         </div>
         <div class="top-nav-actions">
-            <span class="avatar">A</span>
+            <span class="avatar">{{ name[0]|upper }}</span>
         </div>
     </nav>
 
@@ -52,47 +48,40 @@
         </span>
     </div>
 
-    <div class="container ride-booked-page">
+    <div class="container">
 
-        <main class="ride-booked">
+        <main>
 
-            <!-- ===== Header ===== -->
-            <div class="center-header ride-booked-header">
-                <span class="circle-icon">
-                    <span class="icon icon-tick"></span>
-                </span>
-                <div>
-                    <h1 class="center-title">Ride booked</h1>
-                    <p class="center-subtitle">Find it anytime in Activity.</p>
-                </div>
+            <!-- ===== Success message ===== -->
+            <div style="text-align: center; margin: 40px 0 24px;">
+                <span class="icon icon-tick"></span>
+                <h1 class="title-large">Ride booked</h1>
+                <p class="list-hint">Find it anytime in Activity</p>
             </div>
 
             <!-- ===== Trip ===== -->
-            <div class="card trip-card trip-card-compact ride-booked-trip">
+            <div class="card trip-card trip-card-compact">
                 <div class="stop">
-                    <p class="stop-time">7:45</p>
+                    <p class="stop-time">{{ ride.time }}</p>
                     <span class="icon icon-marker stop-marker"></span>
                     <div class="row stop-body">
-                        <p class="trip-place">Lakeside Apartment</p>
-                        <button class="btn btn-secondary" type="button" onclick="">Route</button>
+                        <p class="trip-place">{{ ride.start_name }}</p>
+                        <button class="btn btn-secondary" type="button">Route</button>
                     </div>
                 </div>
 
                 <div class="stop">
-                    <p class="stop-time">8:00</p>
+                    <p class="stop-time"></p>
                     <span class="marker-square stop-square"></span>
-                    <p class="trip-place">Sheridan College</p>
+                    <p class="trip-place">{{ ride.end_name }}</p>
                 </div>
 
-                <!-- Grey line between the two stops -->
                 <span class="trip-line"></span>
             </div>
 
             <!-- ===== Buttons ===== -->
-            <div class="ride-booked-actions">
-                <button class="btn btn-primary btn-large" type="button" onclick="">See details</button>
-                <a class="btn btn-secondary btn-large" href="rider-search-results.html">Find another ride</a>
-            </div>
+            <p><a class="btn btn-primary btn-large" href="/rider/activity?booking={{ ride.booking_id }}">See details</a></p>
+            <p><a class="btn btn-secondary btn-large" href="/find">Find another ride</a></p>
 
         </main>
 
@@ -100,17 +89,13 @@
 
     <!-- ===== Bottom tab bar ===== -->
     <nav class="tab-bar">
-        <a class="tab" href="rider-home.html">
+        <a class="tab" href="/">
             <span class="icon icon-home"></span>
             Home
         </a>
-        <a class="tab active" href="rider-search-results.html">
+        <a class="tab active" href="/find">
             <span class="icon icon-search"></span>
             Find
-        </a>
-        <a class="tab" href="driver-post.html">
-            <span class="icon icon-add"></span>
-            Post
         </a>
         <a class="tab" href="#">
             <span class="icon icon-calendar"></span>

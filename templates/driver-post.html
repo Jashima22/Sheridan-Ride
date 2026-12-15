@@ -18,32 +18,32 @@
 
     <!-- ===== Top nav (web only, see layout.css) ===== -->
     <nav class="top-nav">
-        <a class="top-nav-logo" href="driver-home.html">Sheridan Ride</a>
+        <a class="top-nav-logo" href="/">Sheridan Ride</a>
         <div class="top-nav-links">
-            <a class="top-nav-link" href="driver-home.html">
+            <a class="top-nav-link" href="/">
                 <span class="icon icon-home"></span>
                 Home
             </a>
-            <a class="top-nav-link" href="rider-search-results.html">
+            <a class="top-nav-link" href="/find">
                 <span class="icon icon-search"></span>
                 Find
             </a>
-            <a class="top-nav-link active" href="driver-post.html">
+            <a class="top-nav-link active" href="/driver/post-ride">
                 <span class="icon icon-add"></span>
                 Post
             </a>
-            <a class="top-nav-link" href="#">
+            <a class="top-nav-link" href="/driver/my-rides">
                 <span class="icon icon-calendar"></span>
                 Activity
             </a>
         </div>
         <div class="top-nav-actions">
-            <span class="avatar">A</span>
+            <span class="avatar">{{ name[0]|upper }}</span>
         </div>
     </nav>
 
     <!-- ===== Back arrow (web only, see layout.css) ===== -->
-    <a class="web-back" href="driver-home.html" aria-label="Back">
+    <a class="web-back" href="/" aria-label="Back">
         <span class="icon icon-back"></span>
     </a>
 
@@ -62,7 +62,7 @@
         <main>
 
             <h1 class="title-large post-title">Post a ride</h1>
-            <form action="/driver/post-ride" method="POST">
+            <form id="post-form" action="/driver/post-ride" method="POST">
 
                 <!-- ===== Route card ===== -->
                 <div class="card route-card route-input">
@@ -110,8 +110,7 @@
                     </div>
                 </div>
                 <!-- the stepper doesn't work yet, so always send 1 seat -->
-                <input type="hidden" name="seats" value="1">
-
+                <input type="hidden" name="seats" id="seats-input" value="1">
                 <hr class="post-divider">
 
                 <!-- ===== Price ===== -->
@@ -120,8 +119,12 @@
                         <p class="list-label">Price per seat</p>
                         <p class="list-hint">Set by distance · 38 km</p>
                     </div>
-                    <p class="post-price">$12</p>
+                    <input class="post-price" type="number" name="price" value="12" min="1">
                 </div>
+                <input type="hidden" name="price" value="12">
+
+                <!-- message from post-ride.js -->
+                <p id="post-message"></p>
 
                 <div class="bottom-actions">
                     <button class="btn btn-primary btn-large" type="submit">Confirm</button>
@@ -135,24 +138,26 @@
 
     <!-- ===== Bottom tab bar ===== -->
     <nav class="tab-bar">
-        <a class="tab" href="driver-home.html">
+        <a class="tab" href="/">
             <span class="icon icon-home"></span>
             Home
         </a>
-        <a class="tab" href="rider-search-results.html">
+        <a class="tab" href="/find">
             <span class="icon icon-search"></span>
             Find
         </a>
-        <a class="tab active" href="driver-post.html">
+        <a class="tab active" href="/driver/post-ride">
             <span class="icon icon-add"></span>
             Post
         </a>
-        <a class="tab" href="#">
+        <a class="tab" href="/driver/my-rides">
             <span class="icon icon-calendar"></span>
             Activity
         </a>
     </nav>
 
     <script src="/static/js/stop-search.js"></script>
+    <script src="/static/js/post-ride.js"></script>
+    <script src="/static/js/seats.js"></script>
 </body>
 </html>

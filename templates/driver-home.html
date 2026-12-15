@@ -16,33 +16,33 @@
 </head>
 <body>
 
-    <!-- ===== Top nav (web only, see layout.css) ===== -->
+    <!-- ===== Top nav (web only) ===== -->
     <nav class="top-nav">
-        <a class="top-nav-logo" href="driver-home.html">Sheridan Ride</a>
+        <a class="top-nav-logo" href="/">Sheridan Ride</a>
         <div class="top-nav-links">
-            <a class="top-nav-link active" href="driver-home.html">
+            <a class="top-nav-link active" href="/">
                 <span class="icon icon-home"></span>
                 Home
             </a>
-            <a class="top-nav-link" href="rider-search-results.html">
+            <a class="top-nav-link" href="/find">
                 <span class="icon icon-search"></span>
                 Find
             </a>
-            <a class="top-nav-link" href="driver-post.html">
+            <a class="top-nav-link" href="/driver/post-ride">
                 <span class="icon icon-add"></span>
                 Post
             </a>
-            <a class="top-nav-link" href="#">
+            <a class="top-nav-link" href="/driver/my-rides">
                 <span class="icon icon-calendar"></span>
                 Activity
             </a>
         </div>
         <div class="top-nav-actions">
-            <span class="avatar">A</span>
+            <span class="avatar">{{ name[0]|upper }}</span>
         </div>
     </nav>
 
-    <!-- ===== Phone status bar (mobile only, see layout.css) ===== -->
+    <!-- ===== Phone status bar (mobile only) ===== -->
     <div class="status-bar">
         <span class="status-bar-time">9:41</span>
         <span class="status-bar-levels">
@@ -56,34 +56,31 @@
 
         <main>
 
-            <!-- ===== Header ===== -->
-            <h1 class="title-large driver-title">Nice to see you,<br>Zheng</h1>
-            <h2 class="driver-subtitle">Upcoming ride</h2>
+            <h1 class="title-large">Nice to see you,<br>{{ name }}</h1>
 
-            <!-- ===== Upcoming ride (same card as Your trips) ===== -->
-            <div class="card trips-card">
-                <div class="row trips-card-main">
-                    <p>8:00 AM, TOMORROW</p>
-                    <p class="trips-card-date">Sun, Oct 25</p>
+            <p>Upcoming ride</p>
+            <p id="upcoming-status">Loading...</p>
+
+            <!-- ===== Upcoming ride (filled by driver-home.js) ===== -->
+            <div class="card" id="upcoming-card" style="display:none">
+                <div class="row">
+                    <p class="list-label" id="upcoming-when"></p>
+                    <p class="list-hint" id="upcoming-date"></p>
                 </div>
-                <div class="trips-card-route">
-                    <p class="trips-card-stop"><span class="icon icon-marker marker-small"></span>Sheridan College</p>
-                    <p class="trips-card-stop"><span class="marker-square marker-square-small"></span>Downtown Toronto</p>
-                </div>
-                <div class="row trips-card-actions">
-                    <div class="trips-tags">
-                        <p class="tag tag-gray trips-tag">2 requests</p>
-                    </div>
-                    <a class="btn btn-primary" href="driver-post-confirm.html">See details</a>
+
+                <p><span class="icon icon-marker"></span> <span id="upcoming-start"></span></p>
+                <p><span class="marker-square"></span> <span id="upcoming-end"></span></p>
+
+                <div class="row">
+                    <p class="list-hint" id="upcoming-booked"></p>
+                    <a class="btn btn-primary" id="upcoming-link" href="#">See details</a>
                 </div>
             </div>
 
             <!-- ===== Post a new ride ===== -->
-            <a class="card action-row" href="driver-post.html">
-                <span class="icon-circle">
-                    <span class="icon icon-add"></span>
-                </span>
-                <span class="action-row-text">Post a new ride</span>
+            <a class="card row" href="/driver/post-ride">
+                <span class="icon icon-add"></span>
+                <span>Post a new ride</span>
                 <span class="icon icon-arrow-right"></span>
             </a>
 
@@ -93,23 +90,24 @@
 
     <!-- ===== Bottom tab bar ===== -->
     <nav class="tab-bar">
-        <a class="tab active" href="driver-home.html">
+        <a class="tab active" href="/">
             <span class="icon icon-home"></span>
             Home
         </a>
-        <a class="tab" href="rider-search-results.html">
+        <a class="tab" href="/find">
             <span class="icon icon-search"></span>
             Find
         </a>
-        <a class="tab" href="driver-post.html">
+        <a class="tab" href="/driver/post-ride">
             <span class="icon icon-add"></span>
             Post
         </a>
-        <a class="tab" href="#">
+        <a class="tab" href="/driver/my-rides">
             <span class="icon icon-calendar"></span>
             Activity
         </a>
     </nav>
 
+    <script src="/static/js/driver-home.js"></script>
 </body>
 </html>

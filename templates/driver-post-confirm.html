@@ -18,27 +18,27 @@
 
     <!-- ===== Top nav (web only, see layout.css) ===== -->
     <nav class="top-nav">
-        <a class="top-nav-logo" href="driver-home.html">Sheridan Ride</a>
+        <a class="top-nav-logo" href="/">Sheridan Ride</a>
         <div class="top-nav-links">
-            <a class="top-nav-link" href="driver-home.html">
+            <a class="top-nav-link" href="/">
                 <span class="icon icon-home"></span>
                 Home
             </a>
-            <a class="top-nav-link" href="rider-search-results.html">
+            <a class="top-nav-link" href="/find">
                 <span class="icon icon-search"></span>
                 Find
             </a>
-            <a class="top-nav-link active" href="driver-post.html">
+            <a class="top-nav-link active" href="/driver/post-ride">
                 <span class="icon icon-add"></span>
                 Post
             </a>
-            <a class="top-nav-link" href="#">
+            <a class="top-nav-link" href="/driver/my-rides">
                 <span class="icon icon-calendar"></span>
                 Activity
             </a>
         </div>
         <div class="top-nav-actions">
-            <span class="avatar">A</span>
+            <span class="avatar">{{ name[0]|upper }}</span>
         </div>
     </nav>
 
@@ -58,7 +58,7 @@
 
             <!-- ===== Top bar (on web only the back arrow shows) ===== -->
             <div class="top-bar row post-confirm-top">
-                <a href="driver-post.html" aria-label="Back">
+                <a href="/driver/post-ride" aria-label="Back">
                     <span class="icon icon-back"></span>
                 </a>
             </div>
@@ -68,11 +68,11 @@
                 <h1 class="title-large">Confirm your ride</h1>
                 <p class="ride-header-date">
                     <span class="icon icon-calendar"></span>
-                    {{ date }} · in 2 days
+                    {{ date }}
                 </p>
             </div>
 
-            <p class="post-confirm-seats">{{ seats }} seat · $12 each</p>
+            <p class="post-confirm-seats">{{ seats }} seat · ${{ price }} each</p>
 
             <!-- ===== Trip ===== -->
             <div class="card trip-card trip-card-compact">
@@ -81,12 +81,12 @@
                     <span class="icon icon-marker stop-marker"></span>
                     <div class="row stop-body">
                         <p class="trip-place">{{ start }}</p>
-                        <button class="btn btn-secondary" type="button" onclick="">Route</button>
+                        <button class="btn btn-secondary" type="button">Route</button>
                     </div>
                 </div>
 
                 <div class="stop">
-                    <p class="stop-time">8:50</p>
+                    <p class="stop-time"></p>
                     <span class="marker-square stop-square"></span>
                     <p class="trip-place">{{ end }}</p>
                 </div>
@@ -95,9 +95,12 @@
                 <span class="trip-line"></span>
             </div>
 
+            <!-- message from post-confirm.js -->
+            <p id="publish-message"></p>
+
             <!-- ===== Button ===== -->
             <div class="bottom-actions">
-                <a class="btn btn-primary btn-large" href="/driver/publish-ride/{{ ride_id }}">Post ride</a>
+                <button class="btn btn-primary btn-large" type="button" id="post-button" data-ride-id="{{ ride_id }}">Post ride</button>
             </div>
 
         </main>
@@ -106,23 +109,24 @@
 
     <!-- ===== Bottom tab bar ===== -->
     <nav class="tab-bar">
-        <a class="tab" href="driver-home.html">
+        <a class="tab" href="/">
             <span class="icon icon-home"></span>
             Home
         </a>
-        <a class="tab" href="rider-search-results.html">
+        <a class="tab" href="/find">
             <span class="icon icon-search"></span>
             Find
         </a>
-        <a class="tab active" href="driver-post.html">
+        <a class="tab active" href="/driver/post-ride">
             <span class="icon icon-add"></span>
             Post
         </a>
-        <a class="tab" href="#">
+        <a class="tab" href="/driver/my-rides">
             <span class="icon icon-calendar"></span>
             Activity
         </a>
     </nav>
 
+    <script src="/static/js/post-confirm.js"></script>
 </body>
 </html>

@@ -38,7 +38,7 @@
             </a>
         </div>
         <div class="top-nav-actions">
-            <span class="avatar">A</span>
+            <span class="avatar">{{ name[0]|upper}}</span>
         </div>
     </nav>
 
@@ -56,12 +56,12 @@
 
         <!-- ===== Header ===== -->
         <header class="home-header">
-            <h1 class="page-title">Nice to see you, <span class="page-title-name">Ashley</span></h1>
+            <h1 class="page-title">Nice to see you, <span class="page-title-name">{{ name }}</span></h1>
         </header>
 
         <main>
 
-            <form action="/passenger/available-rides" method="GET">
+           <form action="/find" method="GET">
 
                 <!-- ===== Route card ===== -->
                 <div class="card route-card route-input">
@@ -131,11 +131,11 @@
 
     <!-- ===== Bottom tab bar ===== -->
     <nav class="tab-bar">
-        <a class="tab active" href="rider-home.html">
+        <a class="tab active" href="/">
             <span class="icon icon-home"></span>
             Home
         </a>
-        <a class="tab" href="rider-search-results.html">
+        <a class="tab" href="r/find">
             <span class="icon icon-search"></span>
             Find
         </a>

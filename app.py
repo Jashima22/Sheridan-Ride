@@ -128,6 +128,123 @@ def p_confirmed_rides():
 
 
 # DRIVER ROUTES
+# Paste into app.py, under "# DRIVER ROUTES"
+
+def driver_page(template):
+    if session.get("role") != 1:
+        return redirect(url_for("home"))   # home() handles login / choose role
+    return render_template(template, name=session["name"])
+
+
+@app.route("/driver/post-ride", methods=["GET"])
+def d_post_ride_page():
+    return driver_page("driver-post.html")
+
+
+@app.route("/driver/my-rides")
+def d_my_rides_page():
+    return driver_page("driver-activity-posted.html")
+
+
+@app.route("/driver/ride/<int:ride_id>")
+def d_ride_page(ride_id):
+    return driver_page("driver-post-detail.html")
+
+
+@app.route("/find")
+def find_page():
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+    return render_template("rider-search-results.html", name=session["name"])
+
+    # Paste into app.py, under "# DRIVER ROUTES"
+
+@app.route("/driver/post-confirm/<int:ride_id>")
+def d_post_confirm_page(ride_id):
+    if session.get("role") != 1:
+        return redirect(url_for("home"))
+
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+    cursor.execute("""
+        SELECT r.date, r.time, r.total_seats, r.price_per_seat,
+               s1.stopName AS start_name, s2.stopName AS end_name
+        FROM `rides` r
+        JOIN `stops` s1 ON r.start_ride = s1.stopId
+        JOIN `stops` s2 ON r.stop_ride = s2.stopId
+        WHERE r.ride_id = %s AND r.driver_id = %s
+    """, (ride_id, session["user_id"]))
+    ride = cursor.fetchone()
+    cursor.close()
+    conn.close()
+
+    if ride is None:
+        return redirect(url_for("d_post_ride_page"))
+
+    return render_template(
+        "driver-post-confirm.html",
+        name=session["name"],
+        ride_id=ride_id,
+        date=ride["date"],
+        time=str(ride["time"])[:-3],
+        seats=ride["total_seats"],
+        price=ride["price_per_seat"],
+        start=ride["start_name"],
+        end=ride["end_name"],
+    )
+
+# In app.py, REPLACE your old p_search_rides() with this
+
+@app.route("/passenger/search_rides")
+def p_search_rides():
+    if "user_id" not in session:
+        return jsonify({"status": "error", "message": "Login required"}), 401
+
+    start = request.args.get("start")
+    end = request.args.get("end")
+    date = request.args.get("date")
+    time = request.args.get("time")
+
+    sql = """
+        SELECT r.ride_id, r.date, r.time, r.available_seats, r.price_per_seat,
+               s1.stopName AS start_name, s2.stopName AS end_name,
+               u.name AS driver_name
+        FROM `rides` r
+        JOIN `stops` s1 ON r.start_ride = s1.stopId
+        JOIN `stops` s2 ON r.stop_ride = s2.stopId
+        JOIN `users` u ON r.driver_id = u.user_id
+        WHERE r.view_status = 1 AND r.available_seats > 0 AND r.date >= CURDATE()
+    """
+    values = []
+
+    # only filter by the boxes the rider filled in
+    if start:
+        sql += " AND s1.stopName = %s"
+        values.append(start)
+    if end:
+        sql += " AND s2.stopName = %s"
+        values.append(end)
+    if date:
+        sql += " AND r.date = %s"
+        values.append(date)
+    if time:
+        sql += " AND r.time >= %s"
+        values.append(time)
+
+    sql += " ORDER BY r.date, r.time"
+
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+    cursor.execute(sql, values)
+    rides = cursor.fetchall()
+    cursor.close()
+    conn.close()
+
+    for r in rides:
+        r["date"] = str(r["date"])
+        r["time"] = str(r["time"])
+    return jsonify({"status": "success", "rides": rides})
+
 
 @app.route("/driver/post-ride", methods=["POST"])
 def d_post_rides():

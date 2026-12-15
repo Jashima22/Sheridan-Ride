@@ -18,19 +18,15 @@
 
     <!-- ===== Top nav (web only, see layout.css) ===== -->
     <nav class="top-nav">
-        <a class="top-nav-logo" href="rider-home.html">Sheridan Ride</a>
+        <a class="top-nav-logo" href="/">Sheridan Ride</a>
         <div class="top-nav-links">
-            <a class="top-nav-link" href="rider-home.html">
+            <a class="top-nav-link" href="/">
                 <span class="icon icon-home"></span>
                 Home
             </a>
-            <a class="top-nav-link active" href="rider-search-results.html">
+            <a class="top-nav-link active" href="/find">
                 <span class="icon icon-search"></span>
                 Find
-            </a>
-            <a class="top-nav-link" href="driver-post.html">
-                <span class="icon icon-add"></span>
-                Post
             </a>
             <a class="top-nav-link" href="#">
                 <span class="icon icon-calendar"></span>
@@ -38,7 +34,7 @@
             </a>
         </div>
         <div class="top-nav-actions">
-            <span class="avatar">A</span>
+            <span class="avatar">{{ name[0]|upper }}</span>
         </div>
     </nav>
 
@@ -56,7 +52,7 @@
 
         <!-- ===== Top bar ===== -->
         <div class="top-bar row search-top-bar">
-            <a href="rider-home.html">
+            <a href="/">
                 <span class="icon icon-back"></span>
             </a>
         </div>
@@ -66,195 +62,57 @@
             <div class="search-summary-route">
                 <div class="search-summary-stop">
                     <span class="icon icon-marker"></span>
-                    Lakeside Apartment
+                    <span id="summary-start"></span>
                 </div>
                 <div class="search-summary-stop">
                     <span class="marker-square search-summary-square"></span>
-                    Sheridan College
+                    <span id="summary-end"></span>
                 </div>
             </div>
 
             <div class="search-summary-when">
-                <p class="search-summary-time">7:45 AM</p>
-                <p class="small-text">Sat, Oct 24</p>
+                <p class="search-summary-time" id="summary-time"></p>
+                <p class="small-text" id="summary-date"></p>
             </div>
 
-            <button class="btn btn-secondary" type="button" onclick="">Edit</button>
+            <a class="btn btn-secondary" href="/">Edit</a>
         </div>
 
         <main>
-            <h2 class="search-title">6 rides available</h2>
+            <h2 class="search-title" id="search-title">Loading...</h2>
 
-            <div class="search-rides">
-
-                <!-- ===== Ride 1 ===== -->
-                <div class="card search-ride">
-                    <div class="row search-ride-main">
-                        <p>7:45 AM</p>
-                        <p class="search-price">$10<span>/ seat</span></p>
-                    </div>
-                    <div class="search-ride-route">
-                        <span class="icon icon-marker marker-small"></span>
-                        Lakeside Apartment
-                        <span class="search-arrow">→</span>
-                        <span class="marker-square marker-square-small"></span>
-                        Sheridan College
-                    </div>
-                    <div class="search-driver">
-                        <span class="icon icon-profile"></span>
-                        Jason
-                        <img src="/static/images/icon-verified.svg" alt="">
-                        <span class="search-rating"><span class="icon icon-star-small"></span>4.8</span>
-                    </div>
-                    <div class="row search-ride-bottom">
-                        <p class="tag tag-gray search-seats">3 seats available</p>
-                        <button class="btn btn-primary" type="button" onclick="">Join trip</button>
-                    </div>
-                </div>
-
-                <!-- ===== Ride 2 ===== -->
-                <div class="card search-ride">
-                    <div class="row search-ride-main">
-                        <p>8:00 AM</p>
-                        <p class="search-price">$12<span>/ seat</span></p>
-                    </div>
-                    <div class="search-ride-route">
-                        <span class="icon icon-marker marker-small"></span>
-                        Oakville GO Station
-                        <span class="search-arrow">→</span>
-                        <span class="marker-square marker-square-small"></span>
-                        Sheridan College
-                    </div>
-                    <div class="search-driver">
-                        <span class="icon icon-profile"></span>
-                        Steven
-                        <img src="/static/images/icon-verified.svg" alt="">
-                        <span class="search-rating"><span class="icon icon-star-small"></span>4.9</span>
-                    </div>
-                    <div class="row search-ride-bottom">
-                        <p class="tag tag-gray search-seats">2 seats available</p>
-                        <button class="btn btn-secondary" type="button" onclick="">Join trip</button>
-                    </div>
-                </div>
-
-                <!-- ===== Ride 3 ===== -->
-                <div class="card search-ride">
-                    <div class="row search-ride-main">
-                        <p>8:10 AM</p>
-                        <p class="search-price">$11<span>/ seat</span></p>
-                    </div>
-                    <div class="search-ride-route">
-                        <span class="icon icon-marker marker-small"></span>
-                        Kerr St &amp; Speers Rd
-                        <span class="search-arrow">→</span>
-                        <span class="marker-square marker-square-small"></span>
-                        Sheridan College
-                    </div>
-                    <div class="search-driver">
-                        <span class="icon icon-profile"></span>
-                        Amanda Liu
-                        <img src="/static/images/icon-verified.svg" alt="">
-                        <span class="search-rating"><span class="icon icon-star-small"></span>5.0</span>
-                    </div>
-                    <div class="row search-ride-bottom">
-                        <p class="tag tag-purple search-seats">1 seat available</p>
-                        <button class="btn btn-secondary" type="button" onclick="">Join trip</button>
-                    </div>
-                </div>
-
-                <!-- ===== Ride 4 ===== -->
-                <div class="card search-ride">
-                    <div class="row search-ride-main">
-                        <p>8:30 AM</p>
-                        <p class="search-price">$9<span>/ seat</span></p>
-                    </div>
-                    <div class="search-ride-route">
-                        <span class="icon icon-marker marker-small"></span>
-                        Bronte Village
-                        <span class="search-arrow">→</span>
-                        <span class="marker-square marker-square-small"></span>
-                        Sheridan College
-                    </div>
-                    <div class="search-driver">
-                        <span class="icon icon-profile"></span>
-                        Mark
-                        <img src="/static/images/icon-verified.svg" alt="">
-                        <span class="search-rating"><span class="icon icon-star-small"></span>4.7</span>
-                    </div>
-                    <div class="row search-ride-bottom">
-                        <p class="tag tag-gray search-seats">3 seats available</p>
-                        <button class="btn btn-secondary" type="button" onclick="">Join trip</button>
-                    </div>
-                </div>
-
-                <!-- ===== Ride 5 ===== -->
-                <div class="card search-ride">
-                    <div class="row search-ride-main">
-                        <p>8:45 AM</p>
-                        <p class="search-price">$13<span>/ seat</span></p>
-                    </div>
-                    <div class="search-ride-route">
-                        <span class="icon icon-marker marker-small"></span>
-                        Glen Abbey
-                        <span class="search-arrow">→</span>
-                        <span class="marker-square marker-square-small"></span>
-                        Sheridan College
-                    </div>
-                    <div class="search-driver">
-                        <span class="icon icon-profile"></span>
-                        Priya Shah
-                        <img src="/static/images/icon-verified.svg" alt="">
-                        <span class="search-rating"><span class="icon icon-star-small"></span>4.9</span>
-                    </div>
-                    <div class="row search-ride-bottom">
-                        <p class="tag tag-gray search-seats">2 seats available</p>
-                        <button class="btn btn-secondary" type="button" onclick="">Join trip</button>
-                    </div>
-                </div>
-
-                <!-- ===== Ride 6 ===== -->
-                <div class="card search-ride">
-                    <div class="row search-ride-main">
-                        <p>9:05 AM</p>
-                        <p class="search-price">$8<span>/ seat</span></p>
-                    </div>
-                    <div class="search-ride-route">
-                        <span class="icon icon-marker marker-small"></span>
-                        Hopedale Mall
-                        <span class="search-arrow">→</span>
-                        <span class="marker-square marker-square-small"></span>
-                        Sheridan College
-                    </div>
-                    <div class="search-driver">
-                        <span class="icon icon-profile"></span>
-                        Daniel Kim
-                        <img src="/static/images/icon-verified.svg" alt="">
-                        <span class="search-rating"><span class="icon icon-star-small"></span>4.6</span>
-                    </div>
-                    <div class="row search-ride-bottom">
-                        <p class="tag tag-purple search-seats">1 seat available</p>
-                        <button class="btn btn-secondary" type="button" onclick="">Join trip</button>
-                    </div>
-                </div>
-
-            </div>
+            <div class="search-rides" id="ride-list"></div>
         </main>
 
     </div>
 
+    <!-- one ride card, copied for every ride -->
+    <template id="ride-template">
+        <div class="card trips-card">
+            <div class="row trips-card-main">
+                <p class="ride-time"></p>
+                <p class="trips-card-date ride-date"></p>
+            </div>
+            <div class="trips-card-route">
+                <p class="trips-card-stop"><span class="icon icon-marker marker-small"></span><span class="ride-start"></span></p>
+                <p class="trips-card-stop"><span class="marker-square marker-square-small"></span><span class="ride-end"></span></p>
+            </div>
+            <div class="row trips-card-actions">
+                <p class="ride-info"></p>
+                <a class="btn btn-primary">See details</a>
+            </div>
+        </div>
+    </template>
+
     <!-- ===== Bottom tab bar ===== -->
     <nav class="tab-bar">
-        <a class="tab" href="rider-home.html">
+        <a class="tab" href="/">
             <span class="icon icon-home"></span>
             Home
         </a>
-        <a class="tab active" href="rider-search-results.html">
+        <a class="tab active" href="/find">
             <span class="icon icon-search"></span>
             Find
-        </a>
-        <a class="tab" href="driver-post.html">
-            <span class="icon icon-add"></span>
-            Post
         </a>
         <a class="tab" href="#">
             <span class="icon icon-calendar"></span>
@@ -262,5 +120,6 @@
         </a>
     </nav>
 
+    <script src="/static/js/rider-search.js"></script>
 </body>
 </html>

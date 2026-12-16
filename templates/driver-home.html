@@ -38,7 +38,7 @@
             </a>
         </div>
         <div class="top-nav-actions">
-            <span class="avatar">{{ name[0]|upper }}</span>
+            <a class="avatar" href="/account">{{ name[0]|upper }}</a>
         </div>
     </nav>
 
@@ -62,25 +62,27 @@
             <p id="upcoming-status">Loading...</p>
 
             <!-- ===== Upcoming ride (filled by driver-home.js) ===== -->
-            <div class="card" id="upcoming-card" style="display:none">
+            <div class="card home-card" id="upcoming-card" style="display:none">
                 <div class="row">
-                    <p class="list-label" id="upcoming-when"></p>
-                    <p class="list-hint" id="upcoming-date"></p>
+                    <p class="home-time" id="upcoming-when"></p>
+                    <p class="home-date" id="upcoming-date"></p>
                 </div>
 
-                <p><span class="icon icon-marker"></span> <span id="upcoming-start"></span></p>
-                <p><span class="marker-square"></span> <span id="upcoming-end"></span></p>
+                <p class="home-stop"><span class="icon icon-marker"></span><span id="upcoming-start"></span></p>
+                <p class="home-stop"><span class="marker-square"></span><span id="upcoming-end"></span></p>
 
-                <div class="row">
-                    <p class="list-hint" id="upcoming-booked"></p>
+                <div class="row home-bottom">
+                    <p class="tag tag-gray" id="upcoming-booked"></p>
                     <a class="btn btn-primary" id="upcoming-link" href="#">See details</a>
                 </div>
             </div>
 
             <!-- ===== Post a new ride ===== -->
-            <a class="card row" href="/driver/post-ride">
-                <span class="icon icon-add"></span>
-                <span>Post a new ride</span>
+            <a class="card post-new" href="/driver/post-ride">
+                <span class="post-new-icon">
+                    <span class="icon icon-add"></span>
+                </span>
+                <span class="post-new-text">Post a new ride</span>
                 <span class="icon icon-arrow-right"></span>
             </a>
 

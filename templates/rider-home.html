@@ -18,27 +18,26 @@
 
     <!-- ===== Top nav (web only, see layout.css) ===== -->
     <nav class="top-nav">
-        <a class="top-nav-logo" href="rider-home.html">Sheridan Ride</a>
+        <a class="top-nav-logo" href="/rider/home">Sheridan Ride</a>
         <div class="top-nav-links">
-            <a class="top-nav-link active" href="rider-home.html">
+            <a class="top-nav-link active" href="/rider/home">
                 <span class="icon icon-home"></span>
                 Home
             </a>
-            <a class="top-nav-link" href="rider-search-results.html">
+            <a class="top-nav-link" href="/find">
                 <span class="icon icon-search"></span>
                 Find
             </a>
-            <a class="top-nav-link" href="driver-post.html">
-                <span class="icon icon-add"></span>
-                Post
-            </a>
+          
             <a class="top-nav-link" href="/rider/activity">
                 <span class="icon icon-calendar"></span>
                 Activity
             </a>
         </div>
         <div class="top-nav-actions">
-            <span class="avatar">{{ name[0]|upper}}</span>
+       
+            <a class="avatar" href="/account">{{ name[0]|upper }}</a>
+        </div>
         </div>
     </nav>
 

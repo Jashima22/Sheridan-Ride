@@ -296,6 +296,19 @@ def d_my_rides_page():
 def d_ride_page(ride_id):
     return driver_page("driver-post-detail.html")
 
+@app.route("/account")
+def account():
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+    cursor.execute("SELECT `name`, `email` FROM `users` WHERE `user_id` = %s", (session["user_id"],))
+    user = cursor.fetchone()
+    cursor.close()
+    conn.close()
+
+    return render_template("account.html", name=user["name"], email=user["email"])
 
 @app.route("/find")
 def find_page():
